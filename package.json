@@ -18,6 +18,13 @@
       "version": "1.0.9c",
       "type": "command"
     }
+    {
+      "path": "plugins/international-days-unesco-un",
+      "name": "International Days from Unesco and the United Nations",
+      "description": "Displays today's UNESCO and/or United Nations international days in the sidebar.",
+      "version": "1.0.0",
+      "type": "slot"
+    }
   ],
   "themes": [],
   "engines": [],
