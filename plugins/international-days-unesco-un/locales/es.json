@@ -1,0 +1,1709 @@
+{
+  "panelTitle": "Día internacional",
+  "heading": "Hoy, {date}: día internacional",
+  "searchTooltip": "Buscar este día internacional",
+  "days": [
+    {
+      "date": "01-04",
+      "title": "Día Mundial del Braille (UN)",
+      "description": "Sensibiliza sobre los derechos y la inclusión de las personas ciegas y con baja visión."
+    },
+    {
+      "date": "01-14",
+      "title": "Día Mundial de la Lógica (UNESCO)",
+      "description": "Celebrar la lógica y su papel en la ciencia, la filosofía y la tecnología."
+    },
+    {
+      "date": "01-24",
+      "title": "Día Internacional de la Educación (UN, UNESCO)",
+      "description": "Celebrar el papel de la educación en la paz y el desarrollo."
+    },
+    {
+      "date": "01-24",
+      "title": "Día Mundial de la Cultura Africana y Afrodescendiente (UNESCO)",
+      "description": "Celebrar las culturas africanas y afrodescendientes."
+    },
+    {
+      "date": "01-25",
+      "title": "Día Internacional de las Mujeres en el Multilateralismo (UNESCO)",
+      "description": "Reconocer el papel de las mujeres en la cooperación multilateral."
+    },
+    {
+      "date": "01-26",
+      "title": "Día Internacional de la Energía Limpia (UN)",
+      "description": "Promover el acceso a una energía limpia asequible, fiable y sostenible."
+    },
+    {
+      "date": "01-27",
+      "title": "Día Internacional de Conmemoración en Memoria de las Víctimas del Holocausto (UN, UNESCO)",
+      "description": "Honrar a las víctimas del Holocausto y promover el recuerdo y la educación."
+    },
+    {
+      "date": "01-28",
+      "title": "Día Internacional de la Convivencia Pacífica (UN)",
+      "description": "Promover la tolerancia, el diálogo y la convivencia pacífica entre los pueblos."
+    },
+    {
+      "date": "02-01",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-02",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-02",
+      "title": "Día Mundial de los Humedales (UN)",
+      "description": "Sensibilizar sobre el valor y la protección de los humedales."
+    },
+    {
+      "date": "02-03",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-04",
+      "title": "✨🎉 ¡Feliz cumpleaños, dynacat! 🥳🎂",
+      "description": "¡En este glorioso día de 2026, se creó el repositorio de dynacat!",
+      "url": "https://github.com/Panonim/dynacat"
+    },
+    {
+      "date": "02-04",
+      "title": "Día Internacional de la Fraternidad Humana (UN)",
+      "description": "Promover la tolerancia, el diálogo y la fraternidad humana."
+    },
+    {
+      "date": "02-04",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-05",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-06",
+      "title": "Día Internacional de Tolerancia Cero con la Mutilación Genital Femenina (UN)",
+      "description": "Sensibilizar sobre la necesidad de eliminar la mutilación genital femenina."
+    },
+    {
+      "date": "02-06",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-07",
+      "title": "Semana Mundial de la Armonía Interreligiosa (UN)",
+      "description": "Promover el entendimiento mutuo y la cooperación entre las distintas confesiones."
+    },
+    {
+      "date": "02-10",
+      "title": "Día Internacional del Leopardo de Arabia (UN)",
+      "description": "Sensibilizar sobre la conservación del leopardo de Arabia."
+    },
+    {
+      "date": "02-10",
+      "title": "Día Mundial de las Legumbres (UN)",
+      "description": "Destacar los beneficios nutricionales y ambientales de las legumbres."
+    },
+    {
+      "date": "02-11",
+      "title": "Día Internacional de la Mujer y la Niña en la Ciencia (UN, UNESCO)",
+      "description": "Promover el acceso y la participación plenos y equitativos de las mujeres y las niñas en la ciencia."
+    },
+    {
+      "date": "02-12",
+      "title": "Día Internacional de Prevención del Extremismo Violento que Puede Conducir al Terrorismo (UN)",
+      "description": "Promover los esfuerzos para prevenir el extremismo violento."
+    },
+    {
+      "date": "02-13",
+      "title": "Día Mundial de la Radio (UN, UNESCO)",
+      "description": "Celebrar la radio como medio de información, diálogo y diversidad."
+    },
+    {
+      "date": "02-17",
+      "title": "Día Mundial de la Resiliencia del Turismo (UN)",
+      "description": "Destacar la resiliencia y la sostenibilidad del turismo mundial."
+    },
+    {
+      "date": "02-20",
+      "title": "Día Mundial de la Justicia Social (UN)",
+      "description": "Promover la justicia social, incluida la erradicación de la pobreza y la desigualdad."
+    },
+    {
+      "date": "02-21",
+      "title": "Día Internacional de la Lengua Materna (UN, UNESCO)",
+      "description": "Promover la diversidad lingüística y cultural y el multilingüismo."
+    },
+    {
+      "date": "03-01",
+      "title": "Día Mundial de las Praderas Marinas (UN)",
+      "description": "Sensibilizar sobre la importancia de los ecosistemas de praderas marinas."
+    },
+    {
+      "date": "03-01",
+      "title": "Día Mundial contra la Discriminación (UN)",
+      "description": "Promover la igualdad de derechos y el fin de la discriminación."
+    },
+    {
+      "date": "03-03",
+      "title": "Día Mundial de la Vida Silvestre (UN)",
+      "description": "Celebrar la fauna y la flora silvestres y sensibilizar sobre su conservación."
+    },
+    {
+      "date": "03-04",
+      "title": "✨🎉 ¡Feliz cumpleaños, degoog! 🥳🎂",
+      "description": "¡En este glorioso día de 2026, se creó el repositorio de degoog!",
+      "url": "https://github.com/degoog-org/degoog"
+    },
+    {
+      "date": "03-04",
+      "title": "Día Mundial de la Ingeniería para el Desarrollo Sostenible (UNESCO)",
+      "description": "Destacar el papel de la ingeniería en el desarrollo sostenible."
+    },
+    {
+      "date": "03-05",
+      "title": "Día Internacional de Sensibilización sobre el Desarme y la No Proliferación (UN)",
+      "description": "Promover la sensibilización sobre el desarme y la no proliferación."
+    },
+    {
+      "date": "03-06",
+      "title": "En este día nació degoog",
+      "description": "En este glorioso día de 2026 se publicó la versión 0.1.0, la primera versión de degoog."
+    },
+    {
+      "date": "03-08",
+      "title": "Día Internacional de la Mujer (UN, UNESCO)",
+      "description": "Celebrar los logros de las mujeres y promover la igualdad de género."
+    },
+    {
+      "date": "03-10",
+      "title": "Día Internacional de las Mujeres Jueces (UN)",
+      "description": "Destacar el papel y la representación de las mujeres en la judicatura."
+    },
+    {
+      "date": "03-14",
+      "title": "Día Internacional de las Matemáticas (UNESCO)",
+      "description": "Celebrar la importancia de las matemáticas en la vida cotidiana y la ciencia."
+    },
+    {
+      "date": "03-15",
+      "title": "Día Internacional de Lucha contra la Islamofobia (UN)",
+      "description": "Sensibilizar sobre la discriminación y la violencia contra los musulmanes."
+    },
+    {
+      "date": "03-19",
+      "title": "Día Internacional del Aprendizaje Digital (UNESCO)",
+      "description": "Promover el aprendizaje digital y las competencias digitales."
+    },
+    {
+      "date": "03-20",
+      "title": "Día de la Lengua Francesa (UN)",
+      "description": "Celebrar la lengua francesa y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "03-20",
+      "title": "Día Internacional de la Felicidad (UN)",
+      "description": "Reconocer la felicidad y el bienestar como objetivos universales."
+    },
+    {
+      "date": "03-20",
+      "title": "Día Internacional de la Francofonía (UNESCO)",
+      "description": "Celebrar la lengua francesa y las culturas francófonas."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Internacional de la Eliminación de la Discriminación Racial (UN, UNESCO)",
+      "description": "Promover la acción para eliminar todas las formas de discriminación racial."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Internacional de los Bosques (UN)",
+      "description": "Sensibilizar sobre la importancia de todos los tipos de bosques."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Internacional del Nowruz (UN, UNESCO)",
+      "description": "Celebrar el Nowruz y su mensaje de paz, renovación y patrimonio cultural."
+    },
+    {
+      "date": "03-21",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Mundial de los Glaciares (UN, UNESCO)",
+      "description": "Sensibilizar sobre los glaciares y el cambio climático."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Mundial del Síndrome de Down (UN)",
+      "description": "Sensibilizar sobre el síndrome de Down y los derechos de las personas con esta condición."
+    },
+    {
+      "date": "03-21",
+      "title": "Día Mundial de la Poesía (UN, UNESCO)",
+      "description": "Celebrar la poesía y la diversidad de la expresión poética."
+    },
+    {
+      "date": "03-22",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-22",
+      "title": "Día Mundial del Agua (UN, UNESCO)",
+      "description": "Sensibilizar sobre la crisis mundial del agua y el acceso al agua potable."
+    },
+    {
+      "date": "03-23",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-23",
+      "title": "Día Meteorológico Mundial (UN)",
+      "description": "Destacar la importancia de la meteorología y los servicios meteorológicos."
+    },
+    {
+      "date": "03-24",
+      "title": "Día Internacional del Derecho a la Verdad en relación con las Violaciones Graves de los Derechos Humanos y para la Dignidad de las Víctimas (UN)",
+      "description": "Promover el derecho a la verdad y la dignidad de las víctimas de violaciones de los derechos humanos."
+    },
+    {
+      "date": "03-24",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-24",
+      "title": "Día Mundial de la Tuberculosis (UN)",
+      "description": "Sensibilizar sobre la tuberculosis y los esfuerzos para poner fin a la epidemia."
+    },
+    {
+      "date": "03-25",
+      "title": "Día Internacional de Recuerdo de las Víctimas de la Esclavitud y la Trata Transatlántica de Esclavos (UN)",
+      "description": "Honrar a las víctimas de la esclavitud y la trata transatlántica de esclavos."
+    },
+    {
+      "date": "03-25",
+      "title": "Día Internacional de Solidaridad con los Miembros del Personal Detenidos o Desaparecidos (UN)",
+      "description": "Honrar a los miembros del personal de las Naciones Unidas detenidos o desaparecidos."
+    },
+    {
+      "date": "03-25",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-26",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-27",
+      "title": "Semana de Solidaridad con los Pueblos que Luchan contra el Racismo y la Discriminación Racial (UN)",
+      "description": "Promover la solidaridad en la lucha contra el racismo y la discriminación racial."
+    },
+    {
+      "date": "03-30",
+      "title": "Día Internacional de Cero Residuos (UN)",
+      "description": "Promover el consumo responsable y la reducción de residuos."
+    },
+    {
+      "date": "04-02",
+      "title": "Día Mundial de Concienciación sobre el Autismo (UN)",
+      "description": "Sensibilizar sobre el autismo y promover la aceptación y la inclusión."
+    },
+    {
+      "date": "04-04",
+      "title": "Día Internacional de Sensibilización sobre las Minas y de Asistencia para la Acción contra las Minas (UN)",
+      "description": "Sensibilizar sobre las minas terrestres y apoyar las acciones contra las minas."
+    },
+    {
+      "date": "04-05",
+      "title": "Día Internacional de la Conciencia (UN, UNESCO)",
+      "description": "Promover la conciencia como fuerza para la paz, la tolerancia y la solidaridad."
+    },
+    {
+      "date": "04-06",
+      "title": "Día Internacional del Deporte para el Desarrollo y la Paz (UN, UNESCO)",
+      "description": "Celebrar el deporte como herramienta para el desarrollo y la paz."
+    },
+    {
+      "date": "04-07",
+      "title": "Día Internacional de Reflexión sobre el Genocidio de 1994 contra los Tutsi en Rwanda (UN, UNESCO)",
+      "description": "Honrar a las víctimas del genocidio de 1994 en Rwanda y promover la prevención."
+    },
+    {
+      "date": "04-07",
+      "title": "Día Mundial de la Salud (UN)",
+      "description": "Conmemorar la fundación de la Organización Mundial de la Salud y promover la salud para todos."
+    },
+    {
+      "date": "04-12",
+      "title": "Día Internacional del Vuelo Espacial Humano (UN)",
+      "description": "Celebrar el primer vuelo espacial tripulado y la contribución de la exploración espacial."
+    },
+    {
+      "date": "04-14",
+      "title": "Día Mundial de la Enfermedad de Chagas (UN)",
+      "description": "Sensibilizar sobre la enfermedad de Chagas y las comunidades afectadas."
+    },
+    {
+      "date": "04-15",
+      "title": "Día Internacional del Bienestar (UN)",
+      "description": "Promover el bienestar físico, mental y social."
+    },
+    {
+      "date": "04-15",
+      "title": "Día Mundial del Arte (UNESCO)",
+      "description": "Celebrar el arte y la creatividad."
+    },
+    {
+      "date": "04-20",
+      "title": "Día de la Lengua China (UN)",
+      "description": "Celebrar la lengua china y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "04-21",
+      "title": "Día Mundial de la Creatividad y la Innovación (UN)",
+      "description": "Fomentar la creatividad y la innovación para el desarrollo sostenible."
+    },
+    {
+      "date": "04-22",
+      "title": "Día Internacional del Verde del Planeta (UN)",
+      "description": "Promover la restauración ambiental y las iniciativas de reverdecimiento."
+    },
+    {
+      "date": "04-22",
+      "title": "Día Internacional de la Madre Tierra (UN)",
+      "description": "Promover la armonía con la naturaleza y la protección del planeta."
+    },
+    {
+      "date": "04-23",
+      "title": "Día de la Lengua Inglesa (UN)",
+      "description": "Celebrar la lengua inglesa y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "04-23",
+      "title": "Día Internacional de las Niñas en las TIC (UN)",
+      "description": "Fomentar que las niñas y las jóvenes sigan carreras en las tecnologías de la información y la comunicación."
+    },
+    {
+      "date": "04-23",
+      "title": "Día de la Lengua Española (UN)",
+      "description": "Celebrar la lengua española y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "04-23",
+      "title": "Día Mundial del Libro y del Derecho de Autor (UN, UNESCO)",
+      "description": "Promover la lectura, la edición y el derecho de autor."
+    },
+    {
+      "date": "04-24",
+      "title": "Día Internacional del Multilateralismo y la Diplomacia para la Paz (UN)",
+      "description": "Promover el multilateralismo y la diplomacia pacífica."
+    },
+    {
+      "date": "04-24",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-25",
+      "title": "Día Internacional de los Pequeños Estados Insulares en Desarrollo (UNESCO)",
+      "description": "Reconocer los desafíos y prioridades de los pequeños Estados insulares en desarrollo."
+    },
+    {
+      "date": "04-25",
+      "title": "Día Internacional de los Delegados (UN)",
+      "description": "Conmemorar la primera reunión de la Asamblea General de las Naciones Unidas y honrar a los delegados."
+    },
+    {
+      "date": "04-25",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-25",
+      "title": "Día Mundial del Paludismo (UN)",
+      "description": "Sensibilizar sobre el paludismo y los esfuerzos para poner fin a la enfermedad."
+    },
+    {
+      "date": "04-26",
+      "title": "Día Internacional de Recuerdo de la Catástrofe de Chernóbil (UN)",
+      "description": "Conmemorar a las víctimas y las consecuencias de la catástrofe de Chernóbil."
+    },
+    {
+      "date": "04-26",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-26",
+      "title": "Día Mundial de la Propiedad Intelectual (UN)",
+      "description": "Sensibilizar sobre la propiedad intelectual y la innovación."
+    },
+    {
+      "date": "04-27",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-28",
+      "title": "Día Mundial por la Seguridad y la Salud en el Trabajo (UN)",
+      "description": "Promover condiciones de trabajo seguras y saludables."
+    },
+    {
+      "date": "04-28",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-29",
+      "title": "Día Internacional en Memoria de las Víctimas de los Terremotos (UN)",
+      "description": "Honrar a las víctimas de los terremotos y promover la preparación."
+    },
+    {
+      "date": "04-29",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "04-30",
+      "title": "Día Internacional del Jazz (UN, UNESCO)",
+      "description": "Destacar el jazz como fuerza para la paz, la unidad y el diálogo."
+    },
+    {
+      "date": "04-30",
+      "title": "Semana Mundial de la Inmunización (UN)",
+      "description": "Promover la importancia de la inmunización para la salud pública."
+    },
+    {
+      "date": "05-01",
+      "title": "Vesak, el Día de la Luna Llena (UN)",
+      "description": "Celebrar el nacimiento, la iluminación y el fallecimiento de Buda."
+    },
+    {
+      "date": "05-02",
+      "title": "Día Mundial del Atún (UN)",
+      "description": "Destacar la pesca sostenible del atún y la conservación."
+    },
+    {
+      "date": "05-03",
+      "title": "Día Mundial de la Libertad de Prensa (UN, UNESCO)",
+      "description": "Celebrar la libertad de prensa y honrar a los periodistas."
+    },
+    {
+      "date": "05-05",
+      "title": "Día Africano del Patrimonio Mundial (UNESCO)",
+      "description": "Celebrar el patrimonio africano y su protección."
+    },
+    {
+      "date": "05-05",
+      "title": "Día Mundial de la Lengua Portuguesa (UN, UNESCO)",
+      "description": "Celebrar la lengua portuguesa y las culturas de los países lusófonos."
+    },
+    {
+      "date": "05-08",
+      "title": "Tiempo de Recuerdo y Reconciliación para quienes Perdieron la Vida durante la Segunda Guerra Mundial (UN)",
+      "description": "Honrar a las víctimas de la Segunda Guerra Mundial y promover la reconciliación."
+    },
+    {
+      "date": "05-09",
+      "title": "Día Mundial de las Aves Migratorias (UN)",
+      "description": "Sensibilizar sobre las aves migratorias y sus hábitats."
+    },
+    {
+      "date": "05-10",
+      "title": "Día Internacional del Argán (UN)",
+      "description": "Destacar el valor y la conservación del argán."
+    },
+    {
+      "date": "05-12",
+      "title": "Día Internacional de la Sanidad Vegetal (UN)",
+      "description": "Sensibilizar sobre la sanidad vegetal y la seguridad alimentaria."
+    },
+    {
+      "date": "05-15",
+      "title": "Día Internacional de las Familias (UN)",
+      "description": "Destacar el papel de las familias en la sociedad."
+    },
+    {
+      "date": "05-16",
+      "title": "Día Internacional de la Luz (UN, UNESCO)",
+      "description": "Destacar el papel de la luz en la ciencia, la cultura y el desarrollo sostenible."
+    },
+    {
+      "date": "05-16",
+      "title": "Día Internacional de la Convivencia en Paz (UN, UNESCO)",
+      "description": "Promover la paz, la tolerancia y la solidaridad entre las comunidades."
+    },
+    {
+      "date": "05-17",
+      "title": "Día Mundial de las Telecomunicaciones y la Sociedad de la Información (UN)",
+      "description": "Destacar el papel de las telecomunicaciones en el desarrollo."
+    },
+    {
+      "date": "05-19",
+      "title": "Día Mundial del Juego Limpio (UN)",
+      "description": "Promover el juego limpio y la ética en el deporte."
+    },
+    {
+      "date": "05-20",
+      "title": "Día Mundial de las Abejas (UN)",
+      "description": "Sensibilizar sobre los polinizadores y su contribución a los ecosistemas."
+    },
+    {
+      "date": "05-20",
+      "title": "Día Mundial de la Metrología (UNESCO)",
+      "description": "Destacar la importancia de la ciencia de la medición."
+    },
+    {
+      "date": "05-21",
+      "title": "Día Internacional del Té (UN)",
+      "description": "Celebrar el té y los medios de vida vinculados a su producción."
+    },
+    {
+      "date": "05-21",
+      "title": "Día Mundial de la Diversidad Cultural para el Diálogo y el Desarrollo (UN, UNESCO)",
+      "description": "Celebrar la diversidad cultural como motor del diálogo y el desarrollo."
+    },
+    {
+      "date": "05-22",
+      "title": "Día Internacional de la Diversidad Biológica (UN, UNESCO)",
+      "description": "Sensibilizar sobre los desafíos de la biodiversidad."
+    },
+    {
+      "date": "05-23",
+      "title": "Día Internacional para Poner Fin a la Fístula Obstétrica (UN)",
+      "description": "Sensibilizar sobre la fístula obstétrica y el acceso al tratamiento."
+    },
+    {
+      "date": "05-24",
+      "title": "Día Internacional del Markhor (UN)",
+      "description": "Sensibilizar sobre la conservación del markhor."
+    },
+    {
+      "date": "05-25",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-25",
+      "title": "Día Mundial del Fútbol (UN)",
+      "description": "Celebrar el fútbol y su papel para unir a las personas."
+    },
+    {
+      "date": "05-26",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-27",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-28",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-29",
+      "title": "Día Internacional de los Cascos Azules (UN)",
+      "description": "Honrar a los Cascos Azules de las Naciones Unidas y su servicio."
+    },
+    {
+      "date": "05-29",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-30",
+      "title": "Día Internacional de la Papa (UN)",
+      "description": "Destacar la importancia de la papa para la seguridad alimentaria y la nutrición."
+    },
+    {
+      "date": "05-30",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-31",
+      "title": "Semana de Solidaridad con los Pueblos de los Territorios No Autónomos (UN)",
+      "description": "Promover la solidaridad con los pueblos de los territorios no autónomos."
+    },
+    {
+      "date": "05-31",
+      "title": "Día Mundial sin Tabaco (UN)",
+      "description": "Sensibilizar sobre los riesgos para la salud del consumo de tabaco."
+    },
+    {
+      "date": "06-01",
+      "title": "Día Mundial de los Padres y las Madres (UN)",
+      "description": "Honrar a los padres y su papel en la crianza de los hijos."
+    },
+    {
+      "date": "06-03",
+      "title": "Día Mundial de la Bicicleta (UN)",
+      "description": "Promover la bicicleta como medio de transporte sostenible y saludable."
+    },
+    {
+      "date": "06-04",
+      "title": "Día Internacional de los Niños Inocentes Víctimas de la Agresión (UN)",
+      "description": "Honrar a los niños afectados por los conflictos y la agresión."
+    },
+    {
+      "date": "06-05",
+      "title": "Día Internacional de Lucha contra la Pesca Ilegal, No Declarada y No Reglamentada (UN)",
+      "description": "Promover la acción contra la pesca ilegal, no declarada y no reglamentada."
+    },
+    {
+      "date": "06-05",
+      "title": "Día Mundial del Medio Ambiente (UN, UNESCO)",
+      "description": "Fomentar la acción mundial para proteger el medio ambiente."
+    },
+    {
+      "date": "06-06",
+      "title": "Día de la Lengua Rusa (UN)",
+      "description": "Celebrar la lengua rusa y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "06-07",
+      "title": "Día Mundial de la Inocuidad de los Alimentos (UN)",
+      "description": "Sensibilizar sobre la inocuidad de los alimentos y las prácticas seguras."
+    },
+    {
+      "date": "06-08",
+      "title": "Día Mundial de los Océanos (UN, UNESCO)",
+      "description": "Celebrar los océanos y promover su uso sostenible."
+    },
+    {
+      "date": "06-10",
+      "title": "Día Internacional del Diálogo entre Civilizaciones (UN)",
+      "description": "Promover el diálogo y el entendimiento mutuo entre las civilizaciones."
+    },
+    {
+      "date": "06-11",
+      "title": "Día Internacional del Juego (UN)",
+      "description": "Reconocer la importancia del juego para el desarrollo y el bienestar de la infancia."
+    },
+    {
+      "date": "06-12",
+      "title": "Día Mundial contra el Trabajo Infantil (UN)",
+      "description": "Sensibilizar sobre el trabajo infantil y promover su eliminación."
+    },
+    {
+      "date": "06-13",
+      "title": "Día Internacional de Sensibilización sobre el Albinismo (UN)",
+      "description": "Sensibilizar sobre el albinismo y promover la inclusión."
+    },
+    {
+      "date": "06-14",
+      "title": "Día Mundial del Donante de Sangre (UN)",
+      "description": "Agradecer a los donantes de sangre y promover la donación voluntaria de sangre."
+    },
+    {
+      "date": "06-15",
+      "title": "Día Mundial de Concienciación sobre el Maltrato a las Personas Mayores (UN)",
+      "description": "Sensibilizar sobre el abuso y la negligencia hacia las personas mayores."
+    },
+    {
+      "date": "06-16",
+      "title": "Día Internacional de las Remesas Familiares (UN)",
+      "description": "Reconocer la contribución de las remesas de los trabajadores migrantes a las familias y al desarrollo."
+    },
+    {
+      "date": "06-17",
+      "title": "Día Mundial de Lucha contra la Desertificación y la Sequía (UN)",
+      "description": "Sensibilizar sobre la desertificación, la sequía y la restauración de las tierras."
+    },
+    {
+      "date": "06-18",
+      "title": "Día Internacional para Contrarrestar los Discursos de Odio (UN)",
+      "description": "Promover la acción contra los discursos de odio y la discriminación."
+    },
+    {
+      "date": "06-18",
+      "title": "Día de la Gastronomía Sostenible (UN)",
+      "description": "Promover la producción y el consumo sostenibles de alimentos."
+    },
+    {
+      "date": "06-19",
+      "title": "Día Internacional para la Eliminación de la Violencia Sexual en los Conflictos (UN)",
+      "description": "Sensibilizar sobre la violencia sexual en los conflictos y apoyar a los supervivientes."
+    },
+    {
+      "date": "06-20",
+      "title": "Día Mundial de los Refugiados (UN)",
+      "description": "Honrar la fuerza y el coraje de las personas obligadas a huir."
+    },
+    {
+      "date": "06-21",
+      "title": "Día Internacional del Yoga (UN)",
+      "description": "Promover el yoga para la salud y el bienestar."
+    },
+    {
+      "date": "06-21",
+      "title": "Día Internacional de la Celebración del Solsticio (UN)",
+      "description": "Reconocer la importancia cultural del solsticio."
+    },
+    {
+      "date": "06-23",
+      "title": "Día Internacional de las Viudas (UN)",
+      "description": "Sensibilizar sobre la situación de las viudas en el mundo."
+    },
+    {
+      "date": "06-23",
+      "title": "Día de las Naciones Unidas para la Función Pública (UN)",
+      "description": "Celebrar la función pública y su contribución al desarrollo."
+    },
+    {
+      "date": "06-24",
+      "title": "Día Internacional de la Mujer en la Diplomacia (UN)",
+      "description": "Reconocer el papel de las mujeres en la diplomacia y los asuntos internacionales."
+    },
+    {
+      "date": "06-25",
+      "title": "Día del Mar (UN)",
+      "description": "Honrar a la gente de mar y su contribución al comercio mundial."
+    },
+    {
+      "date": "06-26",
+      "title": "Día Internacional contra el Abuso y el Tráfico Ilícito de Drogas (UN)",
+      "description": "Sensibilizar sobre el abuso de drogas y el tráfico ilícito de drogas."
+    },
+    {
+      "date": "06-26",
+      "title": "Día Internacional de las Naciones Unidas en Apoyo de las Víctimas de la Tortura (UN)",
+      "description": "Apoyar a las víctimas de la tortura y promover la prohibición de la tortura."
+    },
+    {
+      "date": "06-27",
+      "title": "Día Internacional de la Sordoceguera (UN)",
+      "description": "Sensibilizar sobre la sordoceguera y los derechos de las personas que la viven."
+    },
+    {
+      "date": "06-27",
+      "title": "Día de las Microempresas, las Pequeñas y Medianas Empresas (UN)",
+      "description": "Reconocer el papel de las pequeñas empresas en el desarrollo sostenible."
+    },
+    {
+      "date": "06-29",
+      "title": "Día Internacional de los Trópicos (UN)",
+      "description": "Destacar la importancia y los desafíos de las regiones tropicales."
+    },
+    {
+      "date": "06-30",
+      "title": "Día Internacional de los Asteroides (UN)",
+      "description": "Sensibilizar sobre los asteroides y la defensa planetaria."
+    },
+    {
+      "date": "06-30",
+      "title": "Día Internacional del Parlamentarismo (UN)",
+      "description": "Celebrar los parlamentos y su papel en la democracia."
+    },
+    {
+      "date": "07-05",
+      "title": "Día Internacional de las Cooperativas (UN)",
+      "description": "Destacar la contribución de las cooperativas al desarrollo sostenible."
+    },
+    {
+      "date": "07-06",
+      "title": "Día Mundial del Desarrollo Rural (UN)",
+      "description": "Promover el desarrollo rural y el bienestar de las comunidades rurales."
+    },
+    {
+      "date": "07-07",
+      "title": "Día de la Lengua Kiswahili (UN, UNESCO)",
+      "description": "Celebrar la lengua kiswahili y su papel en la unidad y el intercambio cultural."
+    },
+    {
+      "date": "07-11",
+      "title": "Día Internacional de Reflexión y Conmemoración del Genocidio de Srebrenica de 1995 (UN)",
+      "description": "Conmemorar a las víctimas del genocidio de Srebrenica de 1995."
+    },
+    {
+      "date": "07-11",
+      "title": "Día Mundial del Caballo (UN)",
+      "description": "Celebrar los caballos y su importancia cultural y económica."
+    },
+    {
+      "date": "07-11",
+      "title": "Día Mundial de la Población (UN)",
+      "description": "Llamar la atención sobre las cuestiones de población y su impacto en el desarrollo."
+    },
+    {
+      "date": "07-12",
+      "title": "Día Internacional de Lucha contra las Tormentas de Arena y Polvo (UN)",
+      "description": "Sensibilizar sobre las tormentas de arena y polvo y sus impactos."
+    },
+    {
+      "date": "07-12",
+      "title": "Día Internacional de la Esperanza (UN)",
+      "description": "Promover la esperanza, la solidaridad y la acción colectiva."
+    },
+    {
+      "date": "07-15",
+      "title": "Día Mundial de las Habilidades de la Juventud (UN)",
+      "description": "Destacar la importancia de las competencias para el empleo y el desarrollo de los jóvenes."
+    },
+    {
+      "date": "07-18",
+      "title": "Día Internacional de Nelson Mandela (UN, UNESCO)",
+      "description": "Honrar a Nelson Mandela mediante el servicio comunitario."
+    },
+    {
+      "date": "07-20",
+      "title": "Día Internacional de la Luna (UN)",
+      "description": "Conmemorar el primer alunizaje humano y promover la exploración lunar."
+    },
+    {
+      "date": "07-20",
+      "title": "Día Mundial del Ajedrez (UN)",
+      "description": "Celebrar el ajedrez como juego de estrategia, educación y diálogo."
+    },
+    {
+      "date": "07-25",
+      "title": "Día Internacional del Bienestar de la Judicatura (UN)",
+      "description": "Promover el bienestar de los miembros de la judicatura."
+    },
+    {
+      "date": "07-25",
+      "title": "Día Internacional de las Mujeres y Niñas Afrodescendientes (UN)",
+      "description": "Reconocer a las mujeres y niñas afrodescendientes y sus derechos."
+    },
+    {
+      "date": "07-25",
+      "title": "Día Mundial de Prevención de los Ahogamientos (UN)",
+      "description": "Sensibilizar sobre la prevención de los ahogamientos y la seguridad en el agua."
+    },
+    {
+      "date": "07-26",
+      "title": "Día Internacional para la Conservación del Ecosistema de Manglares (UNESCO)",
+      "description": "Sensibilizar sobre la importancia de los ecosistemas de manglares y su conservación."
+    },
+    {
+      "date": "07-28",
+      "title": "Día Mundial contra la Hepatitis (UN)",
+      "description": "Sensibilizar sobre las hepatitis virales y los esfuerzos para eliminarlas."
+    },
+    {
+      "date": "07-30",
+      "title": "Día Internacional de la Amistad (UN)",
+      "description": "Promover la amistad entre los pueblos y los países."
+    },
+    {
+      "date": "07-30",
+      "title": "Día Mundial contra la Trata de Personas (UN)",
+      "description": "Sensibilizar sobre la trata de personas y apoyar a las víctimas."
+    },
+    {
+      "date": "08-01",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-02",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-03",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-04",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-05",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-06",
+      "title": "Día Internacional de Sensibilización sobre las Necesidades y Desafíos Especiales de Desarrollo de los Países en Desarrollo sin Litoral (UN)",
+      "description": "Destacar los desafíos de los países en desarrollo sin litoral."
+    },
+    {
+      "date": "08-06",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-07",
+      "title": "Semana Mundial de la Lactancia Materna (UN)",
+      "description": "Promover la lactancia materna y la salud infantil."
+    },
+    {
+      "date": "08-09",
+      "title": "Día Internacional de los Pueblos Indígenas del Mundo (UN, UNESCO)",
+      "description": "Promover y proteger los derechos de los pueblos indígenas del mundo."
+    },
+    {
+      "date": "08-11",
+      "title": "Día Mundial del Steelpan (UN)",
+      "description": "Celebrar el steelpan y su importancia cultural."
+    },
+    {
+      "date": "08-12",
+      "title": "Día Internacional de la Juventud (UN, UNESCO)",
+      "description": "Llamar la atención sobre las cuestiones que afectan a los jóvenes."
+    },
+    {
+      "date": "08-19",
+      "title": "Día Mundial de la Asistencia Humanitaria (UN)",
+      "description": "Honrar a los trabajadores humanitarios y a las personas afectadas por las crisis."
+    },
+    {
+      "date": "08-21",
+      "title": "Día Internacional del Patrimonio Cultural Subacuático (UNESCO)",
+      "description": "Promover la protección del patrimonio cultural subacuático."
+    },
+    {
+      "date": "08-21",
+      "title": "Día Internacional de Recuerdo y Homenaje a las Víctimas del Terrorismo (UN)",
+      "description": "Honrar a las víctimas del terrorismo y apoyar a los supervivientes."
+    },
+    {
+      "date": "08-22",
+      "title": "Día Internacional de Conmemoración de las Víctimas de Actos de Violencia Basados en la Religión o las Creencias (UN)",
+      "description": "Honrar a las víctimas de la violencia basada en la religión o las creencias."
+    },
+    {
+      "date": "08-23",
+      "title": "Día Internacional del Recuerdo de la Trata de Esclavos y de su Abolición (UN, UNESCO)",
+      "description": "Conmemorar la trata de esclavos y su abolición, y promover el diálogo intercultural."
+    },
+    {
+      "date": "08-27",
+      "title": "Día Mundial de los Lagos (UN)",
+      "description": "Sensibilizar sobre los lagos y la necesidad de protegerlos."
+    },
+    {
+      "date": "08-29",
+      "title": "Día Internacional contra los Ensayos Nucleares (UN)",
+      "description": "Promover la prohibición de los ensayos nucleares."
+    },
+    {
+      "date": "08-30",
+      "title": "Día Internacional de las Víctimas de Desapariciones Forzadas (UN)",
+      "description": "Honrar a las víctimas de las desapariciones forzadas y apoyar a sus familias."
+    },
+    {
+      "date": "08-31",
+      "title": "Día Internacional de las Personas de Ascendencia Africana (UN)",
+      "description": "Reconocer las contribuciones y los derechos de las personas de ascendencia africana."
+    },
+    {
+      "date": "08-31",
+      "title": "Día Internacional de una Inteligencia Artificial Segura, Protegida y Confiable (UN)",
+      "description": "Promover una inteligencia artificial segura, protegida y confiable."
+    },
+    {
+      "date": "09-05",
+      "title": "Día Internacional de la Caridad (UN)",
+      "description": "Promover las donaciones solidarias y la solidaridad."
+    },
+    {
+      "date": "09-05",
+      "title": "Día Internacional de las Mujeres y Niñas Indígenas del Mundo (UN)",
+      "description": "Reconocer el liderazgo y los derechos de las mujeres y niñas indígenas."
+    },
+    {
+      "date": "09-07",
+      "title": "Día Internacional del Aire Limpio por un Cielo Azul (UN)",
+      "description": "Sensibilizar sobre la contaminación del aire y el aire limpio."
+    },
+    {
+      "date": "09-07",
+      "title": "Día Internacional de la Cooperación Policial (UN)",
+      "description": "Promover la cooperación policial internacional."
+    },
+    {
+      "date": "09-07",
+      "title": "Día Mundial de Concienciación sobre la Distrofia Muscular de Duchenne (UN)",
+      "description": "Sensibilizar sobre la distrofia muscular de Duchenne."
+    },
+    {
+      "date": "09-08",
+      "title": "Día Internacional de la Alfabetización (UN, UNESCO)",
+      "description": "Promover la alfabetización como derecho humano."
+    },
+    {
+      "date": "09-09",
+      "title": "Día Internacional para Proteger la Educación de los Ataques (UN, UNESCO)",
+      "description": "Proteger la educación y a los estudiantes de los ataques en situaciones de conflicto."
+    },
+    {
+      "date": "09-12",
+      "title": "Día de las Naciones Unidas para la Cooperación Sur-Sur (UN)",
+      "description": "Promover la cooperación entre los países en desarrollo."
+    },
+    {
+      "date": "09-13",
+      "title": "Día Internacional de las Cuevas y el Karst (UNESCO)",
+      "description": "Sensibilizar sobre las cuevas y los ecosistemas kársticos."
+    },
+    {
+      "date": "09-15",
+      "title": "Día Internacional de la Democracia (UN, UNESCO)",
+      "description": "Evaluar el estado de la democracia en el mundo."
+    },
+    {
+      "date": "09-16",
+      "title": "Día Internacional de la Cardiología Intervencionista (UN)",
+      "description": "Sensibilizar sobre la atención cardiovascular y la cardiología intervencionista."
+    },
+    {
+      "date": "09-16",
+      "title": "Día Internacional para la Preservación de la Capa de Ozono (UN)",
+      "description": "Sensibilizar sobre la protección de la capa de ozono."
+    },
+    {
+      "date": "09-16",
+      "title": "Día Internacional de la Ciencia, la Tecnología y la Innovación para el Sur (UN)",
+      "description": "Destacar la ciencia, la tecnología y la innovación para los países en desarrollo."
+    },
+    {
+      "date": "09-17",
+      "title": "Día Mundial de la Seguridad del Paciente (UN)",
+      "description": "Promover la seguridad del paciente y la calidad de la atención sanitaria."
+    },
+    {
+      "date": "09-18",
+      "title": "Día Internacional de la Igualdad Salarial (UN)",
+      "description": "Destacar la brecha salarial de género y la igualdad de remuneración por un trabajo de igual valor."
+    },
+    {
+      "date": "09-20",
+      "title": "Día Internacional del Deporte Universitario (UNESCO)",
+      "description": "Promover el deporte y la actividad física en las universidades."
+    },
+    {
+      "date": "09-20",
+      "title": "Día Mundial de la Limpieza (UN)",
+      "description": "Fomentar la acción colectiva para limpiar residuos y proteger el medio ambiente."
+    },
+    {
+      "date": "09-21",
+      "title": "Día Internacional de la Paz (UN, UNESCO)",
+      "description": "Consagrado al fortalecimiento de los ideales de paz."
+    },
+    {
+      "date": "09-23",
+      "title": "Día Internacional de las Lenguas de Señas (UN)",
+      "description": "Reconocer la importancia de las lenguas de señas para los derechos de las personas sordas."
+    },
+    {
+      "date": "09-24",
+      "title": "Día Marítimo Mundial (UN)",
+      "description": "Destacar la importancia del transporte marítimo y la seguridad marítima."
+    },
+    {
+      "date": "09-26",
+      "title": "Día Internacional para la Eliminación Total de las Armas Nucleares (UN)",
+      "description": "Promover la eliminación de las armas nucleares."
+    },
+    {
+      "date": "09-27",
+      "title": "Día Mundial del Turismo (UN)",
+      "description": "Fomentar la sensibilización sobre el valor social, cultural y económico del turismo."
+    },
+    {
+      "date": "09-28",
+      "title": "Día Internacional para el Acceso Universal a la Información (UN, UNESCO)",
+      "description": "Promover el derecho de todas las personas a buscar, recibir y difundir información."
+    },
+    {
+      "date": "09-29",
+      "title": "Día Internacional de Concienciación sobre las Pérdidas y el Desperdicio de Alimentos (UN)",
+      "description": "Sensibilizar sobre las pérdidas y el desperdicio de alimentos."
+    },
+    {
+      "date": "09-30",
+      "title": "Día Internacional de la Traducción (UN)",
+      "description": "Celebrar el trabajo de los profesionales de la lengua."
+    },
+    {
+      "date": "10-01",
+      "title": "Día Internacional del Café (UN)",
+      "description": "Celebrar el café y las personas implicadas en su producción."
+    },
+    {
+      "date": "10-01",
+      "title": "Día Internacional de las Personas Mayores (UN)",
+      "description": "Reconocer las contribuciones y los derechos de las personas mayores."
+    },
+    {
+      "date": "10-02",
+      "title": "Día Internacional de la No Violencia (UN)",
+      "description": "Promover la no violencia mediante la educación y la sensibilización pública."
+    },
+    {
+      "date": "10-04",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-05",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-05",
+      "title": "Día Mundial de los Docentes (UN, UNESCO)",
+      "description": "Celebrar a los docentes y apoyar su profesión."
+    },
+    {
+      "date": "10-06",
+      "title": "Día Internacional de la Geodiversidad (UNESCO)",
+      "description": "Sensibilizar sobre la diversidad geológica y su importancia."
+    },
+    {
+      "date": "10-06",
+      "title": "Día Mundial del Hábitat (UN)",
+      "description": "Promover ciudades sostenibles y una vivienda adecuada para todos."
+    },
+    {
+      "date": "10-06",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-07",
+      "title": "Día Mundial del Algodón (UN)",
+      "description": "Destacar la importancia del algodón para los medios de vida y el desarrollo sostenible."
+    },
+    {
+      "date": "10-07",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-08",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-09",
+      "title": "Día Mundial de las Aves Migratorias (UN, UNESCO)",
+      "description": "Sensibilizar sobre las aves migratorias y sus hábitats."
+    },
+    {
+      "date": "10-09",
+      "title": "Día Mundial del Correo (UN)",
+      "description": "Celebrar los servicios postales y su papel en la comunicación."
+    },
+    {
+      "date": "10-09",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-10",
+      "title": "Día Mundial de la Salud Mental (UN)",
+      "description": "Sensibilizar sobre la salud mental y el bienestar."
+    },
+    {
+      "date": "10-10",
+      "title": "Semana Mundial del Espacio (UN)",
+      "description": "Celebrar las contribuciones de la ciencia y la tecnología espaciales."
+    },
+    {
+      "date": "10-11",
+      "title": "Día Internacional de la Niña (UN, UNESCO)",
+      "description": "Reconocer los derechos de las niñas y los desafíos a los que se enfrentan."
+    },
+    {
+      "date": "10-13",
+      "title": "Día Internacional para la Reducción del Riesgo de Desastres (UN, UNESCO)",
+      "description": "Promover los esfuerzos para reducir los riesgos de desastres y fortalecer la resiliencia."
+    },
+    {
+      "date": "10-15",
+      "title": "Día Internacional de las Mujeres Rurales (UN)",
+      "description": "Reconocer el papel de las mujeres rurales en la agricultura y el desarrollo."
+    },
+    {
+      "date": "10-16",
+      "title": "Día Mundial de la Alimentación (UN)",
+      "description": "Promover la acción contra el hambre y por la seguridad alimentaria."
+    },
+    {
+      "date": "10-17",
+      "title": "Día Internacional para la Erradicación de la Pobreza (UN, UNESCO)",
+      "description": "Promover la acción para erradicar la pobreza y la exclusión."
+    },
+    {
+      "date": "10-17",
+      "title": "Día Internacional del Patrimonio Cultural Inmaterial (UNESCO)",
+      "description": "Celebrar el patrimonio vivo y las prácticas culturales."
+    },
+    {
+      "date": "10-23",
+      "title": "Día Internacional del Leopardo de las Nieves (UN)",
+      "description": "Sensibilizar sobre la conservación del leopardo de las nieves."
+    },
+    {
+      "date": "10-24",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-24",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-24",
+      "title": "Día de las Naciones Unidas (UN)",
+      "description": "Conmemorar la entrada en vigor de la Carta de las Naciones Unidas en 1945."
+    },
+    {
+      "date": "10-24",
+      "title": "Día Mundial de la Información sobre el Desarrollo (UN)",
+      "description": "Llamar la atención sobre las cuestiones del desarrollo y la cooperación internacional."
+    },
+    {
+      "date": "10-25",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-25",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-26",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-26",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-27",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-27",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-27",
+      "title": "Día Mundial del Patrimonio Audiovisual (UN, UNESCO)",
+      "description": "Celebrar la preservación de los archivos y el patrimonio audiovisuales."
+    },
+    {
+      "date": "10-28",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-28",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-29",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-29",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-29",
+      "title": "Día Internacional de los Cuidados y el Apoyo (UN)",
+      "description": "Reconocer el valor del trabajo de cuidados y apoyo."
+    },
+    {
+      "date": "10-29",
+      "title": "Día Mundial de la Programación (UNESCO)",
+      "description": "Promover las competencias de programación y la creatividad digital."
+    },
+    {
+      "date": "10-30",
+      "title": "Semana del Desarme (UN)",
+      "description": "Promover la sensibilización sobre el desarme y el control de armamentos."
+    },
+    {
+      "date": "10-30",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-31",
+      "title": "Semana Mundial de la Alfabetización Mediática e Informacional (UN)",
+      "description": "Promover la alfabetización mediática e informacional para todas las personas."
+    },
+    {
+      "date": "10-31",
+      "title": "Día Mundial de las Ciudades (UN)",
+      "description": "Promover el desarrollo urbano sostenible."
+    },
+    {
+      "date": "11-02",
+      "title": "Día Internacional para Poner Fin a la Impunidad de los Crímenes contra los Periodistas (UN, UNESCO)",
+      "description": "Denunciar los ataques contra los periodistas y pedir justicia para estos crímenes."
+    },
+    {
+      "date": "11-03",
+      "title": "Día Internacional de las Reservas de Biosfera (UNESCO)",
+      "description": "Celebrar las reservas de biosfera y el desarrollo sostenible."
+    },
+    {
+      "date": "11-05",
+      "title": "Día Mundial de la Lengua Romaní (UNESCO)",
+      "description": "Celebrar la lengua y la cultura romaníes."
+    },
+    {
+      "date": "11-05",
+      "title": "Día Mundial de Concienciación sobre los Tsunamis (UN, UNESCO)",
+      "description": "Sensibilizar sobre los riesgos de tsunami y los sistemas de alerta temprana."
+    },
+    {
+      "date": "11-06",
+      "title": "Día Internacional contra la Violencia y el Acoso en la Escuela, incluido el Ciberacoso (UNESCO)",
+      "description": "Promover escuelas seguras e inclusivas."
+    },
+    {
+      "date": "11-06",
+      "title": "Día Internacional para la Prevención de la Explotación del Medio Ambiente en la Guerra y los Conflictos Armados (UN)",
+      "description": "Sensibilizar sobre la protección del medio ambiente durante los conflictos."
+    },
+    {
+      "date": "11-09",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-10",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-10",
+      "title": "Día Mundial de la Ciencia para la Paz y el Desarrollo (UN, UNESCO)",
+      "description": "Destacar el papel de la ciencia en las sociedades pacíficas y sostenibles."
+    },
+    {
+      "date": "11-11",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-12",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-13",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-14",
+      "title": "Día Internacional contra el Tráfico Ilícito de Bienes Culturales (UNESCO)",
+      "description": "Promover la protección de los bienes culturales."
+    },
+    {
+      "date": "11-14",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-14",
+      "title": "Día Mundial de la Diabetes (UN)",
+      "description": "Sensibilizar sobre la diabetes y el acceso a la atención."
+    },
+    {
+      "date": "11-15",
+      "title": "Día Internacional de Prevención y Lucha contra Todas las Formas de Criminalidad Transnacional Organizada (UN)",
+      "description": "Promover la acción contra la criminalidad transnacional organizada."
+    },
+    {
+      "date": "11-15",
+      "title": "Semana Internacional de la Ciencia y la Paz (UN)",
+      "description": "Promover la ciencia y la tecnología para la paz y el desarrollo."
+    },
+    {
+      "date": "11-16",
+      "title": "Día Internacional para la Tolerancia (UN, UNESCO)",
+      "description": "Promover el entendimiento mutuo y el respeto entre los pueblos."
+    },
+    {
+      "date": "11-16",
+      "title": "Día Internacional de la Dieta Mediterránea (UN)",
+      "description": "Celebrar la dieta mediterránea y los sistemas alimentarios saludables."
+    },
+    {
+      "date": "11-17",
+      "title": "Día Mundial en Recuerdo de las Víctimas de la Seguridad Vial (UN)",
+      "description": "Honrar a las víctimas de accidentes de tráfico y promover la seguridad vial."
+    },
+    {
+      "date": "11-18",
+      "title": "Día Internacional del Arte Islámico (UNESCO)",
+      "description": "Celebrar el arte islámico y el patrimonio cultural."
+    },
+    {
+      "date": "11-18",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-18",
+      "title": "Día Mundial para la Prevención y la Sanación de la Explotación, los Abusos y la Violencia Sexuales contra la Infancia (UN)",
+      "description": "Sensibilizar sobre la protección de la infancia y la sanación."
+    },
+    {
+      "date": "11-19",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-19",
+      "title": "Día Mundial del Retrete (UN)",
+      "description": "Sensibilizar sobre el saneamiento y el acceso a retretes seguros."
+    },
+    {
+      "date": "11-20",
+      "title": "Día de la Industrialización de África (UN)",
+      "description": "Promover la industrialización y el desarrollo en África."
+    },
+    {
+      "date": "11-20",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-20",
+      "title": "Día Mundial de la Infancia (UN)",
+      "description": "Promover los derechos y el bienestar de la infancia en el mundo."
+    },
+    {
+      "date": "11-20",
+      "title": "Día Mundial de la Filosofía (UNESCO)",
+      "description": "Fomentar la reflexión y el debate filosóficos."
+    },
+    {
+      "date": "11-21",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-21",
+      "title": "Día Mundial de la Filosofía (UN)",
+      "description": "Fomentar la reflexión y el debate filosóficos."
+    },
+    {
+      "date": "11-21",
+      "title": "Día Mundial de la Televisión (UN)",
+      "description": "Reconocer el papel de la televisión en la comunicación y la información."
+    },
+    {
+      "date": "11-22",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-23",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-24",
+      "title": "Semana Mundial de Concienciación sobre la Resistencia a los Antimicrobianos (UN)",
+      "description": "Sensibilizar sobre la resistencia a los antimicrobianos."
+    },
+    {
+      "date": "11-24",
+      "title": "Día Mundial de los Gemelos Siameses (UN)",
+      "description": "Sensibilizar sobre los gemelos siameses y su atención."
+    },
+    {
+      "date": "11-25",
+      "title": "Día Internacional para la Eliminación de la Violencia contra la Mujer (UN, UNESCO)",
+      "description": "Sensibilizar sobre la violencia contra las mujeres y las niñas."
+    },
+    {
+      "date": "11-26",
+      "title": "Día Mundial del Olivo (UNESCO)",
+      "description": "Celebrar el olivo y su importancia cultural."
+    },
+    {
+      "date": "11-26",
+      "title": "Día Mundial del Transporte Sostenible (UN)",
+      "description": "Promover el transporte sostenible e inclusivo."
+    },
+    {
+      "date": "11-27",
+      "title": "Día Internacional para la Eliminación del Matrimonio Infantil, Precoz y Forzado (UN)",
+      "description": "Sensibilizar sobre el matrimonio infantil, precoz y forzado."
+    },
+    {
+      "date": "11-27",
+      "title": "Día Internacional de la Participación en la Ciencia para el Desarrollo Sostenible (UNESCO)",
+      "description": "Promover la participación del público en la ciencia."
+    },
+    {
+      "date": "11-29",
+      "title": "Día Internacional de Solidaridad con el Pueblo Palestino (UN, UNESCO)",
+      "description": "Apoyar los sueños de los palestinos de un futuro digno y pacífico."
+    },
+    {
+      "date": "11-30",
+      "title": "Día de Recuerdo de todas las Víctimas de la Guerra Química (UN)",
+      "description": "Honrar a las víctimas de la guerra química y promover el desarme."
+    },
+    {
+      "date": "12-01",
+      "title": "Día Mundial de la Lucha contra el Sida (UN, UNESCO)",
+      "description": "Sensibilizar sobre el VIH/sida y honrar a las personas afectadas."
+    },
+    {
+      "date": "12-02",
+      "title": "Día Internacional para la Abolición de la Esclavitud (UN)",
+      "description": "Recordar la fecha de adopción de la primera Convención de lucha contra la trata de personas por la Asamblea General."
+    },
+    {
+      "date": "12-02",
+      "title": "Día Mundial del Futuro (UNESCO)",
+      "description": "Fomentar el pensamiento prospectivo y la alfabetización en futuros."
+    },
+    {
+      "date": "12-03",
+      "title": "Día Internacional de las Personas con Discapacidad (UN, UNESCO)",
+      "description": "Promover los derechos y el bienestar de las personas con discapacidad."
+    },
+    {
+      "date": "12-04",
+      "title": "Día Internacional contra las Medidas Coercitivas Unilaterales (UN)",
+      "description": "Sensibilizar sobre los impactos de las medidas coercitivas unilaterales."
+    },
+    {
+      "date": "12-04",
+      "title": "Día Internacional de los Bancos (UN)",
+      "description": "Reconocer el papel de los bancos en el desarrollo sostenible."
+    },
+    {
+      "date": "12-05",
+      "title": "Día Internacional de los Voluntarios para el Desarrollo Económico y Social (UN)",
+      "description": "Celebrar a las personas voluntarias y su contribución al desarrollo."
+    },
+    {
+      "date": "12-05",
+      "title": "Día Mundial del Suelo (UN)",
+      "description": "Sensibilizar sobre los suelos saludables y la gestión sostenible del suelo."
+    },
+    {
+      "date": "12-07",
+      "title": "Día Internacional de la Aviación Civil (UN)",
+      "description": "Destacar el papel de la aviación civil en la conectividad mundial."
+    },
+    {
+      "date": "12-09",
+      "title": "Día Internacional contra la Corrupción (UN)",
+      "description": "Sensibilizar sobre la corrupción y cómo combatirla."
+    },
+    {
+      "date": "12-09",
+      "title": "Día Internacional de Conmemoración y Dignidad de las Víctimas del Crimen de Genocidio y de la Prevención de este Crimen (UN)",
+      "description": "Honrar a las víctimas del genocidio y promover la prevención."
+    },
+    {
+      "date": "12-10",
+      "title": "Día de los Derechos Humanos (UN, UNESCO)",
+      "description": "Conmemorar la adopción de la Declaración Universal de Derechos Humanos."
+    },
+    {
+      "date": "12-11",
+      "title": "Día Internacional de las Montañas (UN)",
+      "description": "Sensibilizar sobre la importancia de las montañas."
+    },
+    {
+      "date": "12-12",
+      "title": "Día Internacional de la Neutralidad (UN)",
+      "description": "Promover la neutralidad como herramienta para la paz y el diálogo."
+    },
+    {
+      "date": "12-12",
+      "title": "Día Internacional de la Cobertura Sanitaria Universal (UN)",
+      "description": "Promover el acceso a los servicios de salud esenciales para todas las personas."
+    },
+    {
+      "date": "12-14",
+      "title": "Día Internacional contra el Colonialismo en Todas sus Formas y Manifestaciones (UN)",
+      "description": "Sensibilizar sobre el colonialismo y sus impactos persistentes."
+    },
+    {
+      "date": "12-15",
+      "title": "Día Mundial de la Familia de Lenguas Túrquicas (UN)",
+      "description": "Celebrar la familia de lenguas túrquicas y la diversidad lingüística."
+    },
+    {
+      "date": "12-18",
+      "title": "Día de la Lengua Árabe (UN)",
+      "description": "Celebrar la lengua árabe y el multilingüismo en las Naciones Unidas."
+    },
+    {
+      "date": "12-18",
+      "title": "Día Internacional de las Personas Migrantes (UN, UNESCO)",
+      "description": "Reconocer las contribuciones y los derechos de las personas migrantes."
+    },
+    {
+      "date": "12-18",
+      "title": "Día Mundial de la Lengua Árabe (UNESCO)",
+      "description": "Celebrar la lengua árabe y el multilingüismo."
+    },
+    {
+      "date": "12-19",
+      "title": "Día Internacional de Reconocimiento de las Mujeres que Buscan a Personas Desaparecidas (UN)",
+      "description": "Reconocer a las mujeres que buscan a personas desaparecidas."
+    },
+    {
+      "date": "12-20",
+      "title": "Día Internacional de la Solidaridad Humana (UN)",
+      "description": "Promover la solidaridad y la cooperación entre los pueblos."
+    },
+    {
+      "date": "12-21",
+      "title": "Día Mundial del Baloncesto (UN)",
+      "description": "Celebrar el baloncesto y su impacto social."
+    },
+    {
+      "date": "12-21",
+      "title": "Día Mundial de la Meditación (UN)",
+      "description": "Promover la meditación para el bienestar y la paz interior."
+    },
+    {
+      "date": "12-24",
+      "title": "Día Internacional contra la Ciberdelincuencia (UN)",
+      "description": "Sensibilizar sobre la ciberdelincuencia y la seguridad en línea."
+    },
+    {
+      "date": "12-27",
+      "title": "Día Internacional de la Preparación para las Epidemias (UN)",
+      "description": "Promover la preparación ante epidemias y pandemias."
+    }
+  ]
+}

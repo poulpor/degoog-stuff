@@ -1,0 +1,1704 @@
+{
+  "panelTitle": "",
+  "heading": "Aujourd’hui, {date} : journée internationale",
+  "searchTooltip": "Rechercher cette journée internationale",
+  "days": [
+    {
+      "date": "01-04",
+      "title": "Journée mondiale du braille (UN)",
+      "description": "Sensibilise aux droits et à l’inclusion des personnes aveugles et malvoyantes."
+    },
+    {
+      "date": "01-14",
+      "title": "Journée mondiale de la logique (UNESCO)",
+      "description": "Célèbre la logique et son rôle dans les sciences, la philosophie et la technologie."
+    },
+    {
+      "date": "01-24",
+      "title": "Journée internationale de l’éducation (UN, UNESCO)",
+      "description": "Célèbre le rôle de l’éducation dans la paix et le développement."
+    },
+    {
+      "date": "01-24",
+      "title": "Journée mondiale de la culture africaine et afrodescendante (UNESCO)",
+      "description": "Célèbre les cultures africaines et afrodescendantes."
+    },
+    {
+      "date": "01-25",
+      "title": "Journée internationale des femmes dans le multilatéralisme (UNESCO)",
+      "description": "Reconnaît le rôle des femmes dans la coopération multilatérale."
+    },
+    {
+      "date": "01-26",
+      "title": "Journée internationale de l’énergie propre (UN)",
+      "description": "Promeut l’accès à une énergie propre abordable, fiable et durable."
+    },
+    {
+      "date": "01-27",
+      "title": "Journée internationale de commémoration en mémoire des victimes de l’Holocauste (UN, UNESCO)",
+      "description": "Honore les victimes de l’Holocauste et promeut le souvenir et l’éducation."
+    },
+    {
+      "date": "01-28",
+      "title": "Journée internationale de la coexistence pacifique (UN)",
+      "description": "Promeut la tolérance, le dialogue et la coexistence pacifique entre les peuples."
+    },
+    {
+      "date": "02-01",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-02",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-02",
+      "title": "Journée mondiale des zones humides (UN)",
+      "description": "Sensibilise à la valeur et à la protection des zones humides."
+    },
+    {
+      "date": "02-03",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-04",
+      "title": "✨🎉Joyeux anniversaire, dynacat!🥳🎂",
+      "description": "En ce glorieux jour de 2026, le repository de dynacat a été créé!",
+	  "url": "https://github.com/Panonim/dynacat"
+    },
+    {
+      "date": "02-04",
+      "title": "Journée internationale de la fraternité humaine (UN)",
+      "description": "Promeut la tolérance, le dialogue et la fraternité humaine."
+    },
+    {
+      "date": "02-04",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-05",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-06",
+      "title": "Journée internationale de tolérance zéro à l’égard des mutilations génitales féminines (UN)",
+      "description": "Sensibilise à la nécessité d’éliminer les mutilations génitales féminines."
+    },
+    {
+      "date": "02-06",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-07",
+      "title": "Semaine mondiale de l’harmonie interreligieuse (UN)",
+      "description": "Promeut la compréhension mutuelle et la coopération entre les différentes confessions."
+    },
+    {
+      "date": "02-10",
+      "title": "Journée internationale du léopard d’Arabie (UN)",
+      "description": "Sensibilise à la conservation du léopard d’Arabie."
+    },
+    {
+      "date": "02-10",
+      "title": "Journée mondiale des légumineuses (UN)",
+      "description": "Met en avant les bienfaits nutritionnels et environnementaux des légumineuses."
+    },
+    {
+      "date": "02-11",
+      "title": "Journée internationale des femmes et des filles de science (UN, UNESCO)",
+      "description": "Promeut l’accès et la participation pleins et entiers des femmes et des filles aux sciences."
+    },
+    {
+      "date": "02-12",
+      "title": "Journée internationale de prévention de l’extrémisme violent pouvant mener au terrorisme (UN)",
+      "description": "Promeut les efforts de prévention de l’extrémisme violent."
+    },
+    {
+      "date": "02-13",
+      "title": "Journée mondiale de la radio (UN, UNESCO)",
+      "description": "Célèbre la radio comme moyen d’information, de dialogue et de diversité."
+    },
+    {
+      "date": "02-17",
+      "title": "Journée mondiale de la résilience du tourisme (UN)",
+      "description": "Met en avant la résilience et la durabilité du tourisme mondial."
+    },
+    {
+      "date": "02-20",
+      "title": "Journée mondiale de la justice sociale (UN)",
+      "description": "Promeut la justice sociale, notamment l’éradication de la pauvreté et des inégalités."
+    },
+    {
+      "date": "02-21",
+      "title": "Journée internationale de la langue maternelle (UN, UNESCO)",
+      "description": "Promeut la diversité linguistique et culturelle et le multilinguisme."
+    },
+    {
+      "date": "03-01",
+      "title": "Journée mondiale des herbiers marins (UN)",
+      "description": "Sensibilise à l’importance des écosystèmes d’herbiers marins."
+    },
+    {
+      "date": "03-01",
+      "title": "Journée mondiale de lutte contre les discriminations (UN)",
+      "description": "Promeut l’égalité des droits et la fin des discriminations."
+    },
+    {
+      "date": "03-03",
+      "title": "Journée mondiale de la vie sauvage (UN)",
+      "description": "Célèbre les animaux et plantes sauvages et sensibilise à la conservation."
+    },
+    {
+      "date": "03-04",
+      "title": "✨🎉Joyeux anniversaire, degoog!🥳🎂",
+      "description": "En ce glorieux jour de 2026, le repository de degoog a été créé!",
+	  "url": "https://github.com/degoog-org/degoog"
+    },
+    {
+      "date": "03-04",
+      "title": "Journée mondiale de l’ingénierie pour le développement durable (UNESCO)",
+      "description": "Met en avant le rôle de l’ingénierie dans le développement durable."
+    },
+    {
+      "date": "03-05",
+      "title": "Journée internationale de sensibilisation au désarmement et à la non-prolifération (UN)",
+      "description": "Promeut la sensibilisation au désarmement et à la non-prolifération."
+    },
+    {
+      "date": "03-08",
+      "title": "Journée internationale des femmes (UN, UNESCO)",
+      "description": "Célèbre les réalisations des femmes et promeut l’égalité des genres."
+    },
+    {
+      "date": "03-10",
+      "title": "Journée internationale des femmes juges (UN)",
+      "description": "Met en avant le rôle et la représentation des femmes dans la magistrature."
+    },
+    {
+      "date": "03-14",
+      "title": "Journée internationale des mathématiques (UNESCO)",
+      "description": "Célèbre l’importance des mathématiques dans la vie quotidienne et les sciences."
+    },
+    {
+      "date": "03-15",
+      "title": "Journée internationale de lutte contre l’islamophobie (UN)",
+      "description": "Sensibilise aux discriminations et violences contre les musulmans."
+    },
+    {
+      "date": "03-19",
+      "title": "Journée internationale de l’apprentissage numérique (UNESCO)",
+      "description": "Promeut l’apprentissage numérique et les compétences numériques."
+    },
+    {
+      "date": "03-20",
+      "title": "Journée de la langue française (UN)",
+      "description": "Célèbre la langue française et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "03-20",
+      "title": "Journée internationale du bonheur (UN)",
+      "description": "Reconnaît le bonheur et le bien-être comme objectifs universels."
+    },
+    {
+      "date": "03-20",
+      "title": "Journée internationale de la Francophonie (UNESCO)",
+      "description": "Célèbre la langue française et les cultures francophones."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée internationale pour l’élimination de la discrimination raciale (UN, UNESCO)",
+      "description": "Promeut l’action pour éliminer toutes les formes de discrimination raciale."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée internationale des forêts (UN)",
+      "description": "Sensibilise à l’importance de tous les types de forêts."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée internationale de Nowruz (UN, UNESCO)",
+      "description": "Célèbre Nowruz et son message de paix, de renouveau et de patrimoine culturel."
+    },
+    {
+      "date": "03-21",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée mondiale des glaciers (UN, UNESCO)",
+      "description": "Sensibilise aux glaciers et au changement climatique."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée mondiale de la trisomie 21 (UN)",
+      "description": "Sensibilise à la trisomie 21 et aux droits des personnes atteintes."
+    },
+    {
+      "date": "03-21",
+      "title": "Journée mondiale de la poésie (UN, UNESCO)",
+      "description": "Célèbre la poésie et la diversité de l’expression poétique."
+    },
+    {
+      "date": "03-22",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-22",
+      "title": "Journée mondiale de l’eau (UN, UNESCO)",
+      "description": "Sensibilise à la crise mondiale de l’eau et à l’accès à l’eau potable."
+    },
+    {
+      "date": "03-23",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-23",
+      "title": "Journée météorologique mondiale (UN)",
+      "description": "Met en avant l’importance de la météorologie et des services météorologiques."
+    },
+    {
+      "date": "03-24",
+      "title": "Journée internationale pour le droit à la vérité concernant les violations graves des droits de l’homme et pour la dignité des victimes (UN)",
+      "description": "Promeut le droit à la vérité et la dignité des victimes de violations des droits de l’homme."
+    },
+    {
+      "date": "03-24",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-24",
+      "title": "Journée mondiale de la tuberculose (UN)",
+      "description": "Sensibilise à la tuberculose et aux efforts pour mettre fin à l’épidémie."
+    },
+    {
+      "date": "03-25",
+      "title": "Journée internationale de commémoration des victimes de l’esclavage et de la traite transatlantique des esclaves (UN)",
+      "description": "Honore les victimes de l’esclavage et de la traite transatlantique des esclaves."
+    },
+    {
+      "date": "03-25",
+      "title": "Journée internationale de solidarité avec les membres du personnel détenus ou disparus (UN)",
+      "description": "Honore les membres du personnel des Nations Unies détenus ou disparus."
+    },
+    {
+      "date": "03-25",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-26",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-27",
+      "title": "Semaine de solidarité avec les peuples luttant contre le racisme et la discrimination raciale (UN)",
+      "description": "Promeut la solidarité dans la lutte contre le racisme et la discrimination raciale."
+    },
+    {
+      "date": "03-30",
+      "title": "Journée internationale zéro déchet (UN)",
+      "description": "Promeut la consommation responsable et la réduction des déchets."
+    },
+    {
+      "date": "04-02",
+      "title": "Journée mondiale de sensibilisation à l’autisme (UN)",
+      "description": "Sensibilise à l’autisme et promeut l’acceptation et l’inclusion."
+    },
+    {
+      "date": "04-04",
+      "title": "Journée internationale de sensibilisation au problème des mines et de l’action contre les mines (UN)",
+      "description": "Sensibilise aux mines terrestres et soutient les actions contre les mines."
+    },
+    {
+      "date": "04-05",
+      "title": "Journée internationale de la conscience (UN, UNESCO)",
+      "description": "Promeut la conscience comme force de paix, de tolérance et de solidarité."
+    },
+    {
+      "date": "04-06",
+      "title": "Journée internationale du sport au service du développement et de la paix (UN, UNESCO)",
+      "description": "Célèbre le sport comme outil de développement et de paix."
+    },
+    {
+      "date": "04-07",
+      "title": "Journée internationale de réflexion sur le génocide de 1994 contre les Tutsi au Rwanda (UN, UNESCO)",
+      "description": "Honore les victimes du génocide de 1994 au Rwanda et promeut la prévention."
+    },
+    {
+      "date": "04-07",
+      "title": "Journée mondiale de la santé (UN)",
+      "description": "Marque la fondation de l’Organisation mondiale de la Santé et promeut la santé pour tous."
+    },
+    {
+      "date": "04-12",
+      "title": "Journée internationale du vol spatial habité (UN)",
+      "description": "Célèbre le premier vol spatial habité et la contribution de l’exploration spatiale."
+    },
+    {
+      "date": "04-14",
+      "title": "Journée mondiale de la maladie de Chagas (UN)",
+      "description": "Sensibilise à la maladie de Chagas et aux communautés touchées."
+    },
+    {
+      "date": "04-15",
+      "title": "Journée internationale du bien-être (UN)",
+      "description": "Promeut le bien-être physique, mental et social."
+    },
+    {
+      "date": "04-15",
+      "title": "Journée mondiale de l’art (UNESCO)",
+      "description": "Célèbre l’art et la créativité."
+    },
+    {
+      "date": "04-20",
+      "title": "Journée de la langue chinoise (UN)",
+      "description": "Célèbre la langue chinoise et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "04-21",
+      "title": "Journée mondiale de la créativité et de l’innovation (UN)",
+      "description": "Encourage la créativité et l’innovation pour le développement durable."
+    },
+    {
+      "date": "04-22",
+      "title": "Journée internationale du verdissement de la planète (UN)",
+      "description": "Promeut la restauration environnementale et les initiatives de verdissement."
+    },
+    {
+      "date": "04-22",
+      "title": "Journée internationale de la Terre nourricière (UN)",
+      "description": "Promeut l’harmonie avec la nature et la protection de la planète."
+    },
+    {
+      "date": "04-23",
+      "title": "Journée de la langue anglaise (UN)",
+      "description": "Célèbre la langue anglaise et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "04-23",
+      "title": "Journée internationale des filles dans les TIC (UN)",
+      "description": "Encourage les filles et les jeunes femmes à poursuivre des carrières dans les technologies de l’information et de la communication."
+    },
+    {
+      "date": "04-23",
+      "title": "Journée de la langue espagnole (UN)",
+      "description": "Célèbre la langue espagnole et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "04-23",
+      "title": "Journée mondiale du livre et du droit d’auteur (UN, UNESCO)",
+      "description": "Promeut la lecture, l’édition et le droit d’auteur."
+    },
+    {
+      "date": "04-24",
+      "title": "Journée internationale du multilatéralisme et de la diplomatie pour la paix (UN)",
+      "description": "Promeut le multilatéralisme et la diplomatie pacifique."
+    },
+    {
+      "date": "04-24",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-25",
+      "title": "Journée internationale des petits États insulaires en développement (UNESCO)",
+      "description": "Reconnaît les défis et priorités des petits États insulaires en développement."
+    },
+    {
+      "date": "04-25",
+      "title": "Journée internationale des délégués (UN)",
+      "description": "Marque la première réunion de l’Assemblée générale des Nations Unies et honore les délégués."
+    },
+    {
+      "date": "04-25",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-25",
+      "title": "Journée mondiale de lutte contre le paludisme (UN)",
+      "description": "Sensibilise au paludisme et aux efforts pour mettre fin à la maladie."
+    },
+    {
+      "date": "04-26",
+      "title": "Journée internationale de commémoration de la catastrophe de Tchernobyl (UN)",
+      "description": "Commémore les victimes et les conséquences de la catastrophe de Tchernobyl."
+    },
+    {
+      "date": "04-26",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-26",
+      "title": "Journée mondiale de la propriété intellectuelle (UN)",
+      "description": "Sensibilise à la propriété intellectuelle et à l’innovation."
+    },
+    {
+      "date": "04-27",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-28",
+      "title": "Journée mondiale pour la sécurité et la santé au travail (UN)",
+      "description": "Promeut des conditions de travail sûres et saines."
+    },
+    {
+      "date": "04-28",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-29",
+      "title": "Journée internationale à la mémoire des victimes des séismes (UN)",
+      "description": "Honore les victimes des séismes et promeut la préparation."
+    },
+    {
+      "date": "04-29",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "04-30",
+      "title": "Journée internationale du jazz (UN, UNESCO)",
+      "description": "Met en avant le jazz comme force de paix, d’unité et de dialogue."
+    },
+    {
+      "date": "04-30",
+      "title": "Semaine mondiale de la vaccination (UN)",
+      "description": "Promeut l’importance de la vaccination pour la santé publique."
+    },
+    {
+      "date": "05-01",
+      "title": "Vesak, jour de la pleine lune (UN)",
+      "description": "Célèbre la naissance, l’illumination et le passage du Bouddha."
+    },
+    {
+      "date": "05-02",
+      "title": "Journée mondiale du thon (UN)",
+      "description": "Met en avant la pêche durable au thon et la conservation."
+    },
+    {
+      "date": "05-03",
+      "title": "Journée mondiale de la liberté de la presse (UN, UNESCO)",
+      "description": "Célèbre la liberté de la presse et honore les journalistes."
+    },
+    {
+      "date": "05-05",
+      "title": "Journée africaine du patrimoine mondial (UNESCO)",
+      "description": "Célèbre le patrimoine africain et sa protection."
+    },
+    {
+      "date": "05-05",
+      "title": "Journée mondiale de la langue portugaise (UN, UNESCO)",
+      "description": "Célèbre la langue portugaise et les cultures des pays lusophones."
+    },
+    {
+      "date": "05-08",
+      "title": "Temps du souvenir et de la réconciliation pour ceux qui ont perdu la vie pendant la Seconde Guerre mondiale (UN)",
+      "description": "Honore les victimes de la Seconde Guerre mondiale et promeut la réconciliation."
+    },
+    {
+      "date": "05-09",
+      "title": "Journée mondiale des oiseaux migrateurs (UN)",
+      "description": "Sensibilise aux oiseaux migrateurs et à leurs habitats."
+    },
+    {
+      "date": "05-10",
+      "title": "Journée internationale de l’arganier (UN)",
+      "description": "Met en avant la valeur et la conservation de l’arganier."
+    },
+    {
+      "date": "05-12",
+      "title": "Journée internationale de la santé des végétaux (UN)",
+      "description": "Sensibilise à la santé des végétaux et à la sécurité alimentaire."
+    },
+    {
+      "date": "05-15",
+      "title": "Journée internationale des familles (UN)",
+      "description": "Met en avant le rôle des familles dans la société."
+    },
+    {
+      "date": "05-16",
+      "title": "Journée internationale de la lumière (UN, UNESCO)",
+      "description": "Met en avant le rôle de la lumière dans les sciences, la culture et le développement durable."
+    },
+    {
+      "date": "05-16",
+      "title": "Journée internationale du vivre ensemble dans la paix (UN, UNESCO)",
+      "description": "Promeut la paix, la tolérance et la solidarité entre les communautés."
+    },
+    {
+      "date": "05-17",
+      "title": "Journée mondiale des télécommunications et de la société de l’information (UN)",
+      "description": "Met en avant le rôle des télécommunications dans le développement."
+    },
+    {
+      "date": "05-19",
+      "title": "Journée mondiale du fair-play (UN)",
+      "description": "Promeut le fair-play et l’éthique dans le sport."
+    },
+    {
+      "date": "05-20",
+      "title": "Journée mondiale des abeilles (UN)",
+      "description": "Sensibilise aux pollinisateurs et à leur contribution aux écosystèmes."
+    },
+    {
+      "date": "05-20",
+      "title": "Journée mondiale de la métrologie (UNESCO)",
+      "description": "Met en avant l’importance de la science de la mesure."
+    },
+    {
+      "date": "05-21",
+      "title": "Journée internationale du thé (UN)",
+      "description": "Célèbre le thé et les moyens de subsistance liés à sa production."
+    },
+    {
+      "date": "05-21",
+      "title": "Journée mondiale de la diversité culturelle pour le dialogue et le développement (UN, UNESCO)",
+      "description": "Célèbre la diversité culturelle comme moteur de dialogue et de développement."
+    },
+    {
+      "date": "05-22",
+      "title": "Journée internationale de la diversité biologique (UN, UNESCO)",
+      "description": "Sensibilise aux enjeux de la biodiversité."
+    },
+    {
+      "date": "05-23",
+      "title": "Journée internationale pour l’élimination de la fistule obstétricale (UN)",
+      "description": "Sensibilise à la fistule obstétricale et à l’accès aux traitements."
+    },
+    {
+      "date": "05-24",
+      "title": "Journée internationale du markhor (UN)",
+      "description": "Sensibilise à la conservation du markhor."
+    },
+    {
+      "date": "05-25",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-25",
+      "title": "Journée mondiale du football (UN)",
+      "description": "Célèbre le football et son rôle pour rapprocher les peuples."
+    },
+    {
+      "date": "05-26",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-27",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-28",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-29",
+      "title": "Journée internationale des Casques bleus (UN)",
+      "description": "Honore les Casques bleus des Nations Unies et leur service."
+    },
+    {
+      "date": "05-29",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-30",
+      "title": "Journée internationale de la pomme de terre (UN)",
+      "description": "Met en avant l’importance de la pomme de terre pour la sécurité alimentaire et la nutrition."
+    },
+    {
+      "date": "05-30",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-31",
+      "title": "Semaine de solidarité avec les peuples des territoires non autonomes (UN)",
+      "description": "Promeut la solidarité avec les peuples des territoires non autonomes."
+    },
+    {
+      "date": "05-31",
+      "title": "Journée mondiale sans tabac (UN)",
+      "description": "Sensibilise aux risques sanitaires du tabagisme."
+    },
+    {
+      "date": "06-01",
+      "title": "Journée mondiale des parents (UN)",
+      "description": "Honore les parents et leur rôle dans l’éducation des enfants."
+    },
+    {
+      "date": "06-03",
+      "title": "Journée mondiale du vélo (UN)",
+      "description": "Promeut le vélo comme moyen de transport durable et sain."
+    },
+    {
+      "date": "06-04",
+      "title": "Journée internationale des enfants innocents victimes de l’agression (UN)",
+      "description": "Honore les enfants touchés par les conflits et l’agression."
+    },
+    {
+      "date": "06-05",
+      "title": "Journée internationale de lutte contre la pêche illicite, non déclarée et non réglementée (UN)",
+      "description": "Promeut l’action contre la pêche illicite, non déclarée et non réglementée."
+    },
+    {
+      "date": "06-05",
+      "title": "Journée mondiale de l’environnement (UN, UNESCO)",
+      "description": "Encourage l’action mondiale pour protéger l’environnement."
+    },
+    {
+      "date": "06-06",
+      "title": "Journée de la langue russe (UN)",
+      "description": "Célèbre la langue russe et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "06-07",
+      "title": "Journée mondiale de la sécurité sanitaire des aliments (UN)",
+      "description": "Sensibilise à la sécurité sanitaire des aliments et aux pratiques sûres."
+    },
+    {
+      "date": "06-08",
+      "title": "Journée mondiale des océans (UN, UNESCO)",
+      "description": "Célèbre les océans et promeut leur utilisation durable."
+    },
+    {
+      "date": "06-10",
+      "title": "Journée internationale du dialogue entre les civilisations (UN)",
+      "description": "Promeut le dialogue et la compréhension mutuelle entre les civilisations."
+    },
+    {
+      "date": "06-11",
+      "title": "Journée internationale du jeu (UN)",
+      "description": "Reconnaît l’importance du jeu pour le développement et le bien-être des enfants."
+    },
+    {
+      "date": "06-12",
+      "title": "Journée mondiale contre le travail des enfants (UN)",
+      "description": "Sensibilise au travail des enfants et promeut son élimination."
+    },
+    {
+      "date": "06-13",
+      "title": "Journée internationale de sensibilisation à l’albinisme (UN)",
+      "description": "Sensibilise à l’albinisme et promeut l’inclusion."
+    },
+    {
+      "date": "06-14",
+      "title": "Journée mondiale des donneurs de sang (UN)",
+      "description": "Remercie les donneurs de sang et promeut le don de sang volontaire."
+    },
+    {
+      "date": "06-15",
+      "title": "Journée mondiale de sensibilisation à la maltraitance des personnes âgées (UN)",
+      "description": "Sensibilise aux abus et à la négligence envers les personnes âgées."
+    },
+    {
+      "date": "06-16",
+      "title": "Journée internationale des envois de fonds de la diaspora (UN)",
+      "description": "Reconnaît la contribution des envois de fonds des travailleurs migrants aux familles et au développement."
+    },
+    {
+      "date": "06-17",
+      "title": "Journée mondiale de lutte contre la désertification et la sécheresse (UN)",
+      "description": "Sensibilise à la désertification, à la sécheresse et à la restauration des terres."
+    },
+    {
+      "date": "06-18",
+      "title": "Journée internationale de lutte contre les discours de haine (UN)",
+      "description": "Promeut l’action contre les discours de haine et les discriminations."
+    },
+    {
+      "date": "06-18",
+      "title": "Journée de la gastronomie durable (UN)",
+      "description": "Promeut la production et la consommation alimentaires durables."
+    },
+    {
+      "date": "06-19",
+      "title": "Journée internationale pour l’élimination de la violence sexuelle dans les conflits (UN)",
+      "description": "Sensibilise à la violence sexuelle dans les conflits et soutient les survivants."
+    },
+    {
+      "date": "06-20",
+      "title": "Journée mondiale des réfugiés (UN)",
+      "description": "Honore la force et le courage des personnes contraintes de fuir."
+    },
+    {
+      "date": "06-21",
+      "title": "Journée internationale du yoga (UN)",
+      "description": "Promeut le yoga pour la santé et le bien-être."
+    },
+    {
+      "date": "06-21",
+      "title": "Journée internationale de la célébration du solstice (UN)",
+      "description": "Reconnaît l’importance culturelle du solstice."
+    },
+    {
+      "date": "06-23",
+      "title": "Journée internationale des veuves (UN)",
+      "description": "Sensibilise à la situation des veuves dans le monde."
+    },
+    {
+      "date": "06-23",
+      "title": "Journée des Nations Unies pour la fonction publique (UN)",
+      "description": "Célèbre la fonction publique et sa contribution au développement."
+    },
+    {
+      "date": "06-24",
+      "title": "Journée internationale des femmes dans la diplomatie (UN)",
+      "description": "Reconnaît le rôle des femmes dans la diplomatie et les affaires internationales."
+    },
+    {
+      "date": "06-25",
+      "title": "Journée du marin (UN)",
+      "description": "Honore les marins et leur contribution au commerce mondial."
+    },
+    {
+      "date": "06-26",
+      "title": "Journée internationale contre l’abus et le trafic illicite de drogues (UN)",
+      "description": "Sensibilise à l’abus de drogues et au trafic illicite de drogues."
+    },
+    {
+      "date": "06-26",
+      "title": "Journée internationale des Nations Unies pour le soutien aux victimes de la torture (UN)",
+      "description": "Soutient les victimes de la torture et promeut l’interdiction de la torture."
+    },
+    {
+      "date": "06-27",
+      "title": "Journée internationale de la surdicécité (UN)",
+      "description": "Sensibilise à la surdicécité et aux droits des personnes concernées."
+    },
+    {
+      "date": "06-27",
+      "title": "Journée des micro-, petites et moyennes entreprises (UN)",
+      "description": "Reconnaît le rôle des petites entreprises dans le développement durable."
+    },
+    {
+      "date": "06-29",
+      "title": "Journée internationale des tropiques (UN)",
+      "description": "Met en avant l’importance et les défis des régions tropicales."
+    },
+    {
+      "date": "06-30",
+      "title": "Journée internationale des astéroïdes (UN)",
+      "description": "Sensibilise aux astéroïdes et à la défense planétaire."
+    },
+    {
+      "date": "06-30",
+      "title": "Journée internationale du parlementarisme (UN)",
+      "description": "Célèbre les parlements et leur rôle dans la démocratie."
+    },
+    {
+      "date": "07-05",
+      "title": "Journée internationale des coopératives (UN)",
+      "description": "Met en avant la contribution des coopératives au développement durable."
+    },
+    {
+      "date": "07-06",
+      "title": "Journée mondiale du développement rural (UN)",
+      "description": "Promeut le développement rural et le bien-être des communautés rurales."
+    },
+    {
+      "date": "07-07",
+      "title": "Journée de la langue kiswahili (UN, UNESCO)",
+      "description": "Célèbre la langue kiswahili et son rôle dans l’unité et les échanges culturels."
+    },
+    {
+      "date": "07-11",
+      "title": "Journée internationale de réflexion et de commémoration du génocide de Srebrenica de 1995 (UN)",
+      "description": "Commémore les victimes du génocide de Srebrenica de 1995."
+    },
+    {
+      "date": "07-11",
+      "title": "Journée mondiale du cheval (UN)",
+      "description": "Célèbre les chevaux et leur importance culturelle et économique."
+    },
+    {
+      "date": "07-11",
+      "title": "Journée mondiale de la population (UN)",
+      "description": "Attire l’attention sur les questions de population et leur impact sur le développement."
+    },
+    {
+      "date": "07-12",
+      "title": "Journée internationale de lutte contre les tempêtes de sable et de poussière (UN)",
+      "description": "Sensibilise aux tempêtes de sable et de poussière et à leurs impacts."
+    },
+    {
+      "date": "07-12",
+      "title": "Journée internationale de l’espoir (UN)",
+      "description": "Promeut l’espoir, la solidarité et l’action collective."
+    },
+    {
+      "date": "07-15",
+      "title": "Journée mondiale des compétences des jeunes (UN)",
+      "description": "Met en avant l’importance des compétences pour l’emploi et le développement des jeunes."
+    },
+    {
+      "date": "07-18",
+      "title": "Journée internationale Nelson Mandela (UN, UNESCO)",
+      "description": "Honore Nelson Mandela à travers le service communautaire."
+    },
+    {
+      "date": "07-20",
+      "title": "Journée internationale de la Lune (UN)",
+      "description": "Commémore le premier alunissage humain et promeut l’exploration lunaire."
+    },
+    {
+      "date": "07-20",
+      "title": "Journée mondiale des échecs (UN)",
+      "description": "Célèbre les échecs comme jeu de stratégie, d’éducation et de dialogue."
+    },
+    {
+      "date": "07-25",
+      "title": "Journée internationale du bien-être des magistrats (UN)",
+      "description": "Promeut le bien-être des membres de la magistrature."
+    },
+    {
+      "date": "07-25",
+      "title": "Journée internationale des femmes et des filles afrodescendantes (UN)",
+      "description": "Reconnaît les femmes et les filles afrodescendantes et leurs droits."
+    },
+    {
+      "date": "07-25",
+      "title": "Journée mondiale de prévention de la noyade (UN)",
+      "description": "Sensibilise à la prévention de la noyade et à la sécurité aquatique."
+    },
+    {
+      "date": "07-26",
+      "title": "Journée internationale pour la conservation de l’écosystème des mangroves (UNESCO)",
+      "description": "Sensibilise à l’importance des écosystèmes de mangroves et à leur conservation."
+    },
+    {
+      "date": "07-28",
+      "title": "Journée mondiale contre l’hépatite (UN)",
+      "description": "Sensibilise aux hépatites virales et aux efforts pour les éliminer."
+    },
+    {
+      "date": "07-30",
+      "title": "Journée internationale de l’amitié (UN)",
+      "description": "Promeut l’amitié entre les peuples et les pays."
+    },
+    {
+      "date": "07-30",
+      "title": "Journée mondiale contre la traite des personnes (UN)",
+      "description": "Sensibilise à la traite des êtres humains et soutient les victimes."
+    },
+    {
+      "date": "08-01",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-02",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-03",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-04",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-05",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-06",
+      "title": "Journée internationale de sensibilisation aux besoins et défis particuliers de développement des pays en développement sans littoral (UN)",
+      "description": "Met en avant les défis des pays en développement sans littoral."
+    },
+    {
+      "date": "08-06",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-07",
+      "title": "Semaine mondiale de l’allaitement maternel (UN)",
+      "description": "Promeut l’allaitement maternel et la santé des nourrissons."
+    },
+    {
+      "date": "08-09",
+      "title": "Journée internationale des peuples autochtones du monde (UN, UNESCO)",
+      "description": "Promeut et protège les droits des peuples autochtones du monde."
+    },
+    {
+      "date": "08-11",
+      "title": "Journée mondiale du steelpan (UN)",
+      "description": "Célèbre le steelpan et son importance culturelle."
+    },
+    {
+      "date": "08-12",
+      "title": "Journée internationale de la jeunesse (UN, UNESCO)",
+      "description": "Attire l’attention sur les enjeux touchant les jeunes."
+    },
+    {
+      "date": "08-19",
+      "title": "Journée mondiale de l’humanitaire (UN)",
+      "description": "Honore les travailleurs humanitaires et les personnes touchées par les crises."
+    },
+    {
+      "date": "08-21",
+      "title": "Journée internationale du patrimoine culturel subaquatique (UNESCO)",
+      "description": "Promeut la protection du patrimoine culturel subaquatique."
+    },
+    {
+      "date": "08-21",
+      "title": "Journée internationale de commémoration et d’hommage aux victimes du terrorisme (UN)",
+      "description": "Honore les victimes du terrorisme et soutient les survivants."
+    },
+    {
+      "date": "08-22",
+      "title": "Journée internationale de commémoration des victimes d’actes de violence fondés sur la religion ou les convictions (UN)",
+      "description": "Honore les victimes de violences fondées sur la religion ou les convictions."
+    },
+    {
+      "date": "08-23",
+      "title": "Journée internationale du souvenir de la traite négrière et de son abolition (UN, UNESCO)",
+      "description": "Commémore la traite négrière et son abolition, et promeut le dialogue interculturel."
+    },
+    {
+      "date": "08-27",
+      "title": "Journée mondiale des lacs (UN)",
+      "description": "Sensibilise aux lacs et à la nécessité de les protéger."
+    },
+    {
+      "date": "08-29",
+      "title": "Journée internationale contre les essais nucléaires (UN)",
+      "description": "Promeut l’interdiction des essais nucléaires."
+    },
+    {
+      "date": "08-30",
+      "title": "Journée internationale des victimes de disparitions forcées (UN)",
+      "description": "Honore les victimes de disparitions forcées et soutient leurs familles."
+    },
+    {
+      "date": "08-31",
+      "title": "Journée internationale des personnes d’ascendance africaine (UN)",
+      "description": "Reconnaît les contributions et les droits des personnes d’ascendance africaine."
+    },
+    {
+      "date": "08-31",
+      "title": "Journée internationale d’une intelligence artificielle sûre, sécurisée et digne de confiance (UN)",
+      "description": "Promeut une intelligence artificielle sûre, sécurisée et digne de confiance."
+    },
+    {
+      "date": "09-05",
+      "title": "Journée internationale de la charité (UN)",
+      "description": "Promeut les dons caritatifs et la solidarité."
+    },
+    {
+      "date": "09-05",
+      "title": "Journée internationale des femmes et des filles autochtones du monde (UN)",
+      "description": "Reconnaît le leadership et les droits des femmes et des filles autochtones."
+    },
+    {
+      "date": "09-07",
+      "title": "Journée internationale de l’air pur pour un ciel bleu (UN)",
+      "description": "Sensibilise à la pollution de l’air et à l’air pur."
+    },
+    {
+      "date": "09-07",
+      "title": "Journée internationale de la coopération policière (UN)",
+      "description": "Promeut la coopération policière internationale."
+    },
+    {
+      "date": "09-07",
+      "title": "Journée mondiale de sensibilisation à la dystrophie musculaire de Duchenne (UN)",
+      "description": "Sensibilise à la dystrophie musculaire de Duchenne."
+    },
+    {
+      "date": "09-08",
+      "title": "Journée internationale de l’alphabétisation (UN, UNESCO)",
+      "description": "Promeut l’alphabétisation comme droit humain."
+    },
+    {
+      "date": "09-09",
+      "title": "Journée internationale de protection de l’éducation contre les attaques (UN, UNESCO)",
+      "description": "Protège l’éducation et les apprenants des attaques dans les situations de conflit."
+    },
+    {
+      "date": "09-12",
+      "title": "Journée des Nations Unies pour la coopération Sud-Sud (UN)",
+      "description": "Promeut la coopération entre les pays en développement."
+    },
+    {
+      "date": "09-13",
+      "title": "Journée internationale des grottes et du karst (UNESCO)",
+      "description": "Sensibilise aux grottes et aux écosystèmes karstiques."
+    },
+    {
+      "date": "09-15",
+      "title": "Journée internationale de la démocratie (UN, UNESCO)",
+      "description": "Fait le bilan de l’état de la démocratie dans le monde."
+    },
+    {
+      "date": "09-16",
+      "title": "Journée internationale de la cardiologie interventionnelle (UN)",
+      "description": "Sensibilise aux soins cardiovasculaires et à la cardiologie interventionnelle."
+    },
+    {
+      "date": "09-16",
+      "title": "Journée internationale de la préservation de la couche d’ozone (UN)",
+      "description": "Sensibilise à la protection de la couche d’ozone."
+    },
+    {
+      "date": "09-16",
+      "title": "Journée internationale des sciences, de la technologie et de l’innovation pour le Sud (UN)",
+      "description": "Met en avant les sciences, la technologie et l’innovation pour les pays en développement."
+    },
+    {
+      "date": "09-17",
+      "title": "Journée mondiale de la sécurité des patients (UN)",
+      "description": "Promeut la sécurité des patients et la qualité des soins."
+    },
+    {
+      "date": "09-18",
+      "title": "Journée internationale de l’égalité salariale (UN)",
+      "description": "Met en avant l’écart salarial entre les genres et l’égalité de rémunération pour un travail de valeur égale."
+    },
+    {
+      "date": "09-20",
+      "title": "Journée internationale du sport universitaire (UNESCO)",
+      "description": "Promeut le sport et l’activité physique dans les universités."
+    },
+    {
+      "date": "09-20",
+      "title": "Journée mondiale du nettoyage (UN)",
+      "description": "Encourage l’action collective pour nettoyer les déchets et protéger l’environnement."
+    },
+    {
+      "date": "09-21",
+      "title": "Journée internationale de la paix (UN, UNESCO)",
+      "description": "Consacrée au renforcement des idéaux de paix."
+    },
+    {
+      "date": "09-23",
+      "title": "Journée internationale des langues des signes (UN)",
+      "description": "Reconnaît l’importance des langues des signes pour les droits des personnes sourdes."
+    },
+    {
+      "date": "09-24",
+      "title": "Journée maritime mondiale (UN)",
+      "description": "Met en avant l’importance du transport maritime et de la sécurité maritime."
+    },
+    {
+      "date": "09-26",
+      "title": "Journée internationale pour l’élimination totale des armes nucléaires (UN)",
+      "description": "Promeut l’élimination des armes nucléaires."
+    },
+    {
+      "date": "09-27",
+      "title": "Journée mondiale du tourisme (UN)",
+      "description": "Favorise la sensibilisation à la valeur sociale, culturelle et économique du tourisme."
+    },
+    {
+      "date": "09-28",
+      "title": "Journée internationale pour l’accès universel à l’information (UN, UNESCO)",
+      "description": "Promeut le droit de chacun de rechercher, recevoir et diffuser l’information."
+    },
+    {
+      "date": "09-29",
+      "title": "Journée internationale de sensibilisation aux pertes et au gaspillage alimentaires (UN)",
+      "description": "Sensibilise aux pertes et au gaspillage alimentaires."
+    },
+    {
+      "date": "09-30",
+      "title": "Journée internationale de la traduction (UN)",
+      "description": "Célèbre le travail des professionnels de la langue."
+    },
+    {
+      "date": "10-01",
+      "title": "Journée internationale du café (UN)",
+      "description": "Célèbre le café et les personnes impliquées dans sa production."
+    },
+    {
+      "date": "10-01",
+      "title": "Journée internationale des personnes âgées (UN)",
+      "description": "Reconnaît les contributions et les droits des personnes âgées."
+    },
+    {
+      "date": "10-02",
+      "title": "Journée internationale de la non-violence (UN)",
+      "description": "Promeut la non-violence par l’éducation et la sensibilisation du public."
+    },
+    {
+      "date": "10-04",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-05",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-05",
+      "title": "Journée mondiale des enseignants (UN, UNESCO)",
+      "description": "Célèbre les enseignants et soutient leur profession."
+    },
+    {
+      "date": "10-06",
+      "title": "Journée internationale de la géodiversité (UNESCO)",
+      "description": "Sensibilise à la diversité géologique et à son importance."
+    },
+    {
+      "date": "10-06",
+      "title": "Journée mondiale de l’habitat (UN)",
+      "description": "Promeut des villes durables et un logement adéquat pour tous."
+    },
+    {
+      "date": "10-06",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-07",
+      "title": "Journée mondiale du coton (UN)",
+      "description": "Met en avant l’importance du coton pour les moyens de subsistance et le développement durable."
+    },
+    {
+      "date": "10-07",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-08",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-09",
+      "title": "Journée mondiale des oiseaux migrateurs (UN, UNESCO)",
+      "description": "Sensibilise aux oiseaux migrateurs et à leurs habitats."
+    },
+    {
+      "date": "10-09",
+      "title": "Journée mondiale de la poste (UN)",
+      "description": "Célèbre les services postaux et leur rôle dans la communication."
+    },
+    {
+      "date": "10-09",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-10",
+      "title": "Journée mondiale de la santé mentale (UN)",
+      "description": "Sensibilise à la santé mentale et au bien-être."
+    },
+    {
+      "date": "10-10",
+      "title": "Semaine mondiale de l’espace (UN)",
+      "description": "Célèbre les contributions des sciences et technologies spatiales."
+    },
+    {
+      "date": "10-11",
+      "title": "Journée internationale de la fille (UN, UNESCO)",
+      "description": "Reconnaît les droits des filles et les défis auxquels elles font face."
+    },
+    {
+      "date": "10-13",
+      "title": "Journée internationale de la réduction des risques de catastrophes (UN, UNESCO)",
+      "description": "Promeut les efforts pour réduire les risques de catastrophes et renforcer la résilience."
+    },
+    {
+      "date": "10-15",
+      "title": "Journée internationale des femmes rurales (UN)",
+      "description": "Reconnaît le rôle des femmes rurales dans l’agriculture et le développement."
+    },
+    {
+      "date": "10-16",
+      "title": "Journée mondiale de l’alimentation (UN)",
+      "description": "Promeut l’action contre la faim et pour la sécurité alimentaire."
+    },
+    {
+      "date": "10-17",
+      "title": "Journée internationale pour l’élimination de la pauvreté (UN, UNESCO)",
+      "description": "Promeut l’action pour éradiquer la pauvreté et l’exclusion."
+    },
+    {
+      "date": "10-17",
+      "title": "Journée internationale du patrimoine culturel immatériel (UNESCO)",
+      "description": "Célèbre le patrimoine vivant et les pratiques culturelles."
+    },
+    {
+      "date": "10-23",
+      "title": "Journée internationale du léopard des neiges (UN)",
+      "description": "Sensibilise à la conservation du léopard des neiges."
+    },
+    {
+      "date": "10-24",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-24",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-24",
+      "title": "Journée des Nations Unies (UN)",
+      "description": "Marque l’entrée en vigueur de la Charte des Nations Unies en 1945."
+    },
+    {
+      "date": "10-24",
+      "title": "Journée mondiale de l’information pour le développement (UN)",
+      "description": "Attire l’attention sur les questions de développement et la coopération internationale."
+    },
+    {
+      "date": "10-25",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-25",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-26",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-26",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-27",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-27",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-27",
+      "title": "Journée mondiale du patrimoine audiovisuel (UN, UNESCO)",
+      "description": "Célèbre la préservation des archives et du patrimoine audiovisuels."
+    },
+    {
+      "date": "10-28",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-28",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-29",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-29",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-29",
+      "title": "Journée internationale des soins et du soutien (UN)",
+      "description": "Reconnaît la valeur du travail de soins et de soutien."
+    },
+    {
+      "date": "10-29",
+      "title": "Journée mondiale du codage (UNESCO)",
+      "description": "Promeut les compétences en codage et la créativité numérique."
+    },
+    {
+      "date": "10-30",
+      "title": "Semaine du désarmement (UN)",
+      "description": "Promeut la sensibilisation au désarmement et au contrôle des armements."
+    },
+    {
+      "date": "10-30",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-31",
+      "title": "Semaine mondiale de l’éducation aux médias et à l’information (UN)",
+      "description": "Promeut l’éducation aux médias et à l’information pour tous."
+    },
+    {
+      "date": "10-31",
+      "title": "Journée mondiale des villes (UN)",
+      "description": "Promeut le développement urbain durable."
+    },
+    {
+      "date": "11-02",
+      "title": "Journée internationale pour mettre fin à l’impunité des crimes commis contre les journalistes (UN, UNESCO)",
+      "description": "Dénonce les attaques contre les journalistes et appelle à la justice pour ces crimes."
+    },
+    {
+      "date": "11-03",
+      "title": "Journée internationale des réserves de biosphère (UNESCO)",
+      "description": "Célèbre les réserves de biosphère et le développement durable."
+    },
+    {
+      "date": "11-05",
+      "title": "Journée mondiale de la langue romani (UNESCO)",
+      "description": "Célèbre la langue et la culture romani."
+    },
+    {
+      "date": "11-05",
+      "title": "Journée mondiale de sensibilisation aux tsunamis (UN, UNESCO)",
+      "description": "Sensibilise aux risques de tsunami et aux systèmes d’alerte précoce."
+    },
+    {
+      "date": "11-06",
+      "title": "Journée internationale contre la violence et le harcèlement à l’école, y compris le cyberharcèlement (UNESCO)",
+      "description": "Promeut des écoles sûres et inclusives."
+    },
+    {
+      "date": "11-06",
+      "title": "Journée internationale pour la prévention de l’exploitation de l’environnement en temps de guerre et de conflit armé (UN)",
+      "description": "Sensibilise à la protection de l’environnement pendant les conflits."
+    },
+    {
+      "date": "11-09",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-10",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-10",
+      "title": "Journée mondiale de la science au service de la paix et du développement (UN, UNESCO)",
+      "description": "Met en avant le rôle de la science dans les sociétés pacifiques et durables."
+    },
+    {
+      "date": "11-11",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-12",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-13",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-14",
+      "title": "Journée internationale contre le trafic illicite de biens culturels (UNESCO)",
+      "description": "Promeut la protection des biens culturels."
+    },
+    {
+      "date": "11-14",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-14",
+      "title": "Journée mondiale du diabète (UN)",
+      "description": "Sensibilise au diabète et à l’accès aux soins."
+    },
+    {
+      "date": "11-15",
+      "title": "Journée internationale de prévention et de lutte contre toutes les formes de criminalité transnationale organisée (UN)",
+      "description": "Promeut l’action contre la criminalité transnationale organisée."
+    },
+    {
+      "date": "11-15",
+      "title": "Semaine internationale de la science et de la paix (UN)",
+      "description": "Promeut les sciences et la technologie pour la paix et le développement."
+    },
+    {
+      "date": "11-16",
+      "title": "Journée internationale de la tolérance (UN, UNESCO)",
+      "description": "Promeut la compréhension mutuelle et le respect entre les peuples."
+    },
+    {
+      "date": "11-16",
+      "title": "Journée internationale du régime méditerranéen (UN)",
+      "description": "Célèbre le régime méditerranéen et les systèmes alimentaires sains."
+    },
+    {
+      "date": "11-17",
+      "title": "Journée mondiale du souvenir des victimes de la route (UN)",
+      "description": "Honore les victimes d’accidents de la route et promeut la sécurité routière."
+    },
+    {
+      "date": "11-18",
+      "title": "Journée internationale de l’art islamique (UNESCO)",
+      "description": "Célèbre l’art islamique et le patrimoine culturel."
+    },
+    {
+      "date": "11-18",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-18",
+      "title": "Journée mondiale pour la prévention et la réponse à l’exploitation, aux abus et à la violence sexuels contre les enfants (UN)",
+      "description": "Sensibilise à la protection de l’enfance et à la guérison."
+    },
+    {
+      "date": "11-19",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-19",
+      "title": "Journée mondiale des toilettes (UN)",
+      "description": "Sensibilise à l’assainissement et à l’accès à des toilettes sûres."
+    },
+    {
+      "date": "11-20",
+      "title": "Journée de l’industrialisation de l’Afrique (UN)",
+      "description": "Promeut l’industrialisation et le développement en Afrique."
+    },
+    {
+      "date": "11-20",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-20",
+      "title": "Journée mondiale de l’enfance (UN)",
+      "description": "Promeut les droits et le bien-être des enfants dans le monde."
+    },
+    {
+      "date": "11-20",
+      "title": "Journée mondiale de la philosophie (UNESCO)",
+      "description": "Encourage la réflexion et le débat philosophiques."
+    },
+    {
+      "date": "11-21",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-21",
+      "title": "Journée mondiale de la philosophie (UN)",
+      "description": "Encourage la réflexion et le débat philosophiques."
+    },
+    {
+      "date": "11-21",
+      "title": "Journée mondiale de la télévision (UN)",
+      "description": "Reconnaît le rôle de la télévision dans la communication et l’information."
+    },
+    {
+      "date": "11-22",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-23",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-24",
+      "title": "Semaine mondiale de sensibilisation à la résistance aux antimicrobiens (UN)",
+      "description": "Sensibilise à la résistance aux antimicrobiens."
+    },
+    {
+      "date": "11-24",
+      "title": "Journée mondiale des jumeaux conjoints (UN)",
+      "description": "Sensibilise aux jumeaux conjoints et à leurs soins."
+    },
+    {
+      "date": "11-25",
+      "title": "Journée internationale pour l’élimination de la violence à l’égard des femmes (UN, UNESCO)",
+      "description": "Sensibilise aux violences contre les femmes et les filles."
+    },
+    {
+      "date": "11-26",
+      "title": "Journée mondiale de l’olivier (UNESCO)",
+      "description": "Célèbre l’olivier et son importance culturelle."
+    },
+    {
+      "date": "11-26",
+      "title": "Journée mondiale des transports durables (UN)",
+      "description": "Promeut des transports durables et inclusifs."
+    },
+    {
+      "date": "11-27",
+      "title": "Journée internationale pour l’élimination du mariage des enfants, du mariage précoce et forcé (UN)",
+      "description": "Sensibilise au mariage des enfants, au mariage précoce et forcé."
+    },
+    {
+      "date": "11-27",
+      "title": "Journée internationale de l’engagement en faveur de la science au service du développement durable (UNESCO)",
+      "description": "Promeut l’engagement du public avec la science."
+    },
+    {
+      "date": "11-29",
+      "title": "Journée internationale de solidarité avec le peuple palestinien (UN, UNESCO)",
+      "description": "Soutient les rêves des Palestiniens d’un avenir digne et pacifique."
+    },
+    {
+      "date": "11-30",
+      "title": "Journée de commémoration de toutes les victimes de la guerre chimique (UN)",
+      "description": "Honore les victimes de la guerre chimique et promeut le désarmement."
+    },
+    {
+      "date": "12-01",
+      "title": "Journée mondiale de lutte contre le sida (UN, UNESCO)",
+      "description": "Sensibilise au VIH/sida et honore les personnes touchées."
+    },
+    {
+      "date": "12-02",
+      "title": "Journée internationale pour l’abolition de l’esclavage (UN)",
+      "description": "Rappelle la date d’adoption de la première Convention de lutte contre la traite des êtres humains par l’Assemblée générale."
+    },
+    {
+      "date": "12-02",
+      "title": "Journée mondiale de l’avenir (UNESCO)",
+      "description": "Encourage la pensée prospective et la culture de l’avenir."
+    },
+    {
+      "date": "12-03",
+      "title": "Journée internationale des personnes handicapées (UN, UNESCO)",
+      "description": "Promeut les droits et le bien-être des personnes handicapées."
+    },
+    {
+      "date": "12-04",
+      "title": "Journée internationale contre les mesures coercitives unilatérales (UN)",
+      "description": "Sensibilise aux impacts des mesures coercitives unilatérales."
+    },
+    {
+      "date": "12-04",
+      "title": "Journée internationale des banques (UN)",
+      "description": "Reconnaît le rôle des banques dans le développement durable."
+    },
+    {
+      "date": "12-05",
+      "title": "Journée internationale des volontaires pour le développement économique et social (UN)",
+      "description": "Célèbre les volontaires et leur contribution au développement."
+    },
+    {
+      "date": "12-05",
+      "title": "Journée mondiale des sols (UN)",
+      "description": "Sensibilise aux sols sains et à la gestion durable des sols."
+    },
+    {
+      "date": "12-07",
+      "title": "Journée internationale de l’aviation civile (UN)",
+      "description": "Met en avant le rôle de l’aviation civile dans la connectivité mondiale."
+    },
+    {
+      "date": "12-09",
+      "title": "Journée internationale anti-corruption (UN)",
+      "description": "Sensibilise à la corruption et aux moyens de la combattre."
+    },
+    {
+      "date": "12-09",
+      "title": "Journée internationale de commémoration et de dignité des victimes du crime de génocide et de la prévention de ce crime (UN)",
+      "description": "Honore les victimes de génocide et promeut la prévention."
+    },
+    {
+      "date": "12-10",
+      "title": "Journée des droits de l’homme (UN, UNESCO)",
+      "description": "Commémore l’adoption de la Déclaration universelle des droits de l’homme."
+    },
+    {
+      "date": "12-11",
+      "title": "Journée internationale des montagnes (UN)",
+      "description": "Sensibilise à l’importance des montagnes."
+    },
+    {
+      "date": "12-12",
+      "title": "Journée internationale de la neutralité (UN)",
+      "description": "Promeut la neutralité comme outil de paix et de dialogue."
+    },
+    {
+      "date": "12-12",
+      "title": "Journée internationale de la couverture sanitaire universelle (UN)",
+      "description": "Promeut l’accès aux services de santé essentiels pour tous."
+    },
+    {
+      "date": "12-14",
+      "title": "Journée internationale contre le colonialisme sous toutes ses formes et manifestations (UN)",
+      "description": "Sensibilise au colonialisme et à ses impacts persistants."
+    },
+    {
+      "date": "12-15",
+      "title": "Journée mondiale de la famille des langues turques (UN)",
+      "description": "Célèbre la famille des langues turques et la diversité linguistique."
+    },
+    {
+      "date": "12-18",
+      "title": "Journée de la langue arabe (UN)",
+      "description": "Célèbre la langue arabe et le multilinguisme aux Nations Unies."
+    },
+    {
+      "date": "12-18",
+      "title": "Journée internationale des migrants (UN, UNESCO)",
+      "description": "Reconnaît les contributions et les droits des migrants."
+    },
+    {
+      "date": "12-18",
+      "title": "Journée mondiale de la langue arabe (UNESCO)",
+      "description": "Célèbre la langue arabe et le multilinguisme."
+    },
+    {
+      "date": "12-19",
+      "title": "Journée internationale de reconnaissance des femmes à la recherche de personnes disparues (UN)",
+      "description": "Reconnaît les femmes qui recherchent des personnes disparues."
+    },
+    {
+      "date": "12-20",
+      "title": "Journée internationale de la solidarité humaine (UN)",
+      "description": "Promeut la solidarité et la coopération entre les peuples."
+    },
+    {
+      "date": "12-21",
+      "title": "Journée mondiale du basket-ball (UN)",
+      "description": "Célèbre le basket-ball et son impact social."
+    },
+    {
+      "date": "12-21",
+      "title": "Journée mondiale de la méditation (UN)",
+      "description": "Promeut la méditation pour le bien-être et la paix intérieure."
+    },
+    {
+      "date": "12-24",
+      "title": "Journée internationale contre la cybercriminalité (UN)",
+      "description": "Sensibilise à la cybercriminalité et à la sécurité en ligne."
+    },
+    {
+      "date": "12-27",
+      "title": "Journée internationale de préparation aux épidémies (UN)",
+      "description": "Promeut la préparation aux épidémies et aux pandémies."
+    }
+  ]
+}

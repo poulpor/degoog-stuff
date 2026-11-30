@@ -1,0 +1,2041 @@
+{
+  "panelTitle": "",
+  "heading": "Dziś, {date}, międzynarodowy dzień",
+  "searchTooltip": "Wyszukaj ten międzynarodowy dzień",
+  "days": [
+    {
+      "date": "01-04",
+      "title": "Światowy Dzień Brajla (ONZ)",
+      "description": "Zwiększa świadomość praw i włączenia społecznego osób niewidomych i słabowidzących.",
+      "url": ""
+    },
+    {
+      "date": "01-14",
+      "title": "Światowy Dzień Logiki (UNESCO)",
+      "description": "Świętuje logikę i jej rolę w nauce, filozofii i technologii.",
+      "url": ""
+    },
+    {
+      "date": "01-24",
+      "title": "Międzynarodowy Dzień Edukacji (ONZ, UNESCO)",
+      "description": "Świętuje rolę edukacji w pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "01-24",
+      "title": "Światowy Dzień Kultury Afryki i Ludów Afrykańskiego Pochodzenia (UNESCO)",
+      "description": "Świętuje kultury afrykańskie i ludy afrykańskiego pochodzenia.",
+      "url": ""
+    },
+    {
+      "date": "01-25",
+      "title": "Międzynarodowy Dzień Kobiet w Multilateralizmie (UNESCO)",
+      "description": "Docenia rolę kobiet we współpracy wielostronnej.",
+      "url": ""
+    },
+    {
+      "date": "01-26",
+      "title": "Międzynarodowy Dzień Czystej Energii (ONZ)",
+      "description": "Promuje dostęp do przystępnej, niezawodnej i zrównoważonej czystej energii.",
+      "url": ""
+    },
+    {
+      "date": "01-27",
+      "title": "Międzynarodowy Dzień Upamiętniający Ofiary Holokaustu (ONZ, UNESCO)",
+      "description": "Czci ofiary Holokaustu i promuje pamięć oraz edukację.",
+      "url": ""
+    },
+    {
+      "date": "01-28",
+      "title": "Międzynarodowy Dzień Pokojowego Współistnienia (ONZ)",
+      "description": "Promuje tolerancję, dialog i pokojowe współistnienie narodów.",
+      "url": ""
+    },
+    {
+      "date": "02-01",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-02",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-02",
+      "title": "Światowy Dzień Mokradeł (ONZ)",
+      "description": "Zwiększa świadomość wartości i ochrony mokradeł.",
+      "url": ""
+    },
+    {
+      "date": "02-03",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-04",
+      "title": "✨🎉Wszystkiego najlepszego, dynacat!🥳🎂",
+      "description": "W tym wspaniałym dniu 2026 roku utworzono repozytorium dynacat!",
+      "url": "https://github.com/Panonim/dynacat"
+    },
+    {
+      "date": "02-04",
+      "title": "Międzynarodowy Dzień Braterstwa Ludzkiego (ONZ)",
+      "description": "Promuje tolerancję, dialog i braterstwo ludzi.",
+      "url": ""
+    },
+    {
+      "date": "02-04",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-05",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-06",
+      "title": "Międzynarodowy Dzień Zero Tolerancji dla Okaleczania Żeńskich Narządów Płciowych (ONZ)",
+      "description": "Zwiększa świadomość potrzeby eliminacji okaleczania żeńskich narządów płciowych.",
+      "url": ""
+    },
+    {
+      "date": "02-06",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-07",
+      "title": "Światowy Tydzień Harmonii Międzywyznaniowej (ONZ)",
+      "description": "Promuje wzajemne zrozumienie i współpracę między różnymi wyznaniami.",
+      "url": ""
+    },
+    {
+      "date": "02-10",
+      "title": "Międzynarodowy Dzień Pantery Arabskiej (ONZ)",
+      "description": "Zwiększa świadomość ochrony pantery arabskiej.",
+      "url": ""
+    },
+    {
+      "date": "02-10",
+      "title": "Światowy Dzień Roślin Strączkowych (ONZ)",
+      "description": "Podkreśla wartości odżywcze i środowiskowe roślin strączkowych.",
+      "url": ""
+    },
+    {
+      "date": "02-11",
+      "title": "Międzynarodowy Dzień Kobiet i Dziewcząt w Nauce (ONZ, UNESCO)",
+      "description": "Promuje pełny i równy dostęp oraz udział kobiet i dziewcząt w nauce.",
+      "url": ""
+    },
+    {
+      "date": "02-12",
+      "title": "Międzynarodowy Dzień Zapobiegania Ekstremizmowi Przemocowemu Sprzyjającemu Terroryzmowi (ONZ)",
+      "description": "Promuje działania na rzecz zapobiegania ekstremizmowi przemocowemu.",
+      "url": ""
+    },
+    {
+      "date": "02-13",
+      "title": "Światowy Dzień Radia (ONZ, UNESCO)",
+      "description": "Świętuje radio jako medium informacji, dialogu i różnorodności.",
+      "url": ""
+    },
+    {
+      "date": "02-17",
+      "title": "Światowy Dzień Odporności Turystyki (ONZ)",
+      "description": "Podkreśla odporność i zrównoważoność turystyki światowej.",
+      "url": ""
+    },
+    {
+      "date": "02-20",
+      "title": "Światowy Dzień Sprawiedliwości Społecznej (ONZ)",
+      "description": "Promuje sprawiedliwość społeczną, w tym eliminację ubóstwa i nierówności.",
+      "url": ""
+    },
+    {
+      "date": "02-21",
+      "title": "Międzynarodowy Dzień Języka Ojczystego (ONZ, UNESCO)",
+      "description": "Promuje różnorodność językową i kulturową oraz wielojęzyczność.",
+      "url": ""
+    },
+    {
+      "date": "03-01",
+      "title": "Światowy Dzień Traw Morskich (ONZ)",
+      "description": "Zwiększa świadomość znaczenia ekosystemów traw morskich.",
+      "url": ""
+    },
+    {
+      "date": "03-01",
+      "title": "Światowy Dzień Zero Dyskryminacji (ONZ)",
+      "description": "Promuje równe prawa i koniec dyskryminacji.",
+      "url": ""
+    },
+    {
+      "date": "03-03",
+      "title": "Światowy Dzień Dzikiej Przyrody (ONZ)",
+      "description": "Świętuje dzikie zwierzęta i rośliny oraz zwiększa świadomość ich ochrony.",
+      "url": ""
+    },
+    {
+      "date": "03-04",
+      "title": "✨🎉Wszystkiego najlepszego, degoog!🥳🎂",
+      "description": "W tym wspaniałym dniu 2026 roku utworzono repozytorium degoog!",
+      "url": "https://github.com/degoog-org/degoog"
+    },
+    {
+      "date": "03-04",
+      "title": "Światowy Dzień Inżynierii na rzecz Zrównoważonego Rozwoju (UNESCO)",
+      "description": "Podkreśla rolę inżynierii w zrównoważonym rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "03-05",
+      "title": "Międzynarodowy Dzień Świadomości Rozbrojenia i Nieproliferacji (ONZ)",
+      "description": "Promuje świadomość rozbrojenia i nieproliferacji.",
+      "url": ""
+    },
+    {
+      "date": "03-08",
+      "title": "Międzynarodowy Dzień Kobiet (ONZ, UNESCO)",
+      "description": "Świętuje osiągnięcia kobiet i promuje równość płci.",
+      "url": ""
+    },
+    {
+      "date": "03-10",
+      "title": "Międzynarodowy Dzień Kobiet Sędziów (ONZ)",
+      "description": "Podkreśla rolę i reprezentację kobiet w sądownictwie.",
+      "url": ""
+    },
+    {
+      "date": "03-14",
+      "title": "Międzynarodowy Dzień Matematyki (UNESCO)",
+      "description": "Świętuje znaczenie matematyki w życiu codziennym i nauce.",
+      "url": ""
+    },
+    {
+      "date": "03-15",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Islamofobii (ONZ)",
+      "description": "Zwiększa świadomość dyskryminacji i przemocy wobec muzułmanów.",
+      "url": ""
+    },
+    {
+      "date": "03-19",
+      "title": "Międzynarodowy Dzień Nauczania Cyfrowego (UNESCO)",
+      "description": "Promuje naukę cyfrową i umiejętności cyfrowe.",
+      "url": ""
+    },
+    {
+      "date": "03-20",
+      "title": "Dzień Języka Francuskiego (ONZ)",
+      "description": "Świętuje język francuski i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "03-20",
+      "title": "Międzynarodowy Dzień Szczęścia (ONZ)",
+      "description": "Uznaje szczęście i dobrostan za uniwersalne cele.",
+      "url": ""
+    },
+    {
+      "date": "03-20",
+      "title": "Międzynarodowy Dzień Frankofonii (UNESCO)",
+      "description": "Świętuje język francuski i kultury frankofońskie.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Międzynarodowy Dzień Eliminacji Dyskryminacji Rasowej (ONZ, UNESCO)",
+      "description": "Promuje działania na rzecz eliminacji wszystkich form dyskryminacji rasowej.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Międzynarodowy Dzień Lasów (ONZ)",
+      "description": "Zwiększa świadomość znaczenia wszystkich typów lasów.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Międzynarodowy Dzień Nowruz (ONZ, UNESCO)",
+      "description": "Świętuje Nowruz i jego przesłanie pokoju, odnowy i dziedzictwa kulturowego.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Światowy Dzień Lodowców (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość lodowców i zmian klimatu.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Światowy Dzień Zespołu Downa (ONZ)",
+      "description": "Zwiększa świadomość zespołu Downa i praw osób z zespołem Downa.",
+      "url": ""
+    },
+    {
+      "date": "03-21",
+      "title": "Światowy Dzień Poezji (ONZ, UNESCO)",
+      "description": "Świętuje poezję i różnorodność wyrazu poetyckiego.",
+      "url": ""
+    },
+    {
+      "date": "03-22",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-22",
+      "title": "Światowy Dzień Wody (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość globalnego kryzysu wodnego i dostępu do bezpiecznej wody.",
+      "url": ""
+    },
+    {
+      "date": "03-23",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-23",
+      "title": "Światowy Dzień Meteorologii (ONZ)",
+      "description": "Podkreśla znaczenie meteorologii i służb meteorologicznych.",
+      "url": ""
+    },
+    {
+      "date": "03-24",
+      "title": "Międzynarodowy Dzień Prawa do Prawdy Dotyczącego Grubych Naruszeń Praw Człowieka i Godności Ofiar (ONZ)",
+      "description": "Promuje prawo do prawdy i godność ofiar naruszeń praw człowieka.",
+      "url": ""
+    },
+    {
+      "date": "03-24",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-24",
+      "title": "Światowy Dzień Gruźlicy (ONZ)",
+      "description": "Zwiększa świadomość gruźlicy i działań na rzecz zakończenia epidemii.",
+      "url": ""
+    },
+    {
+      "date": "03-25",
+      "title": "Międzynarodowy Dzień Upamiętnienia Ofiar Niewolnictwa i Transatlantyckiego Handlu Niewolnikami (ONZ)",
+      "description": "Czci ofiary niewolnictwa i transatlantyckiego handlu niewolnikami.",
+      "url": ""
+    },
+    {
+      "date": "03-25",
+      "title": "Międzynarodowy Dzień Solidarności z Zatrzymanymi i Zaginionymi Pracownikami (ONZ)",
+      "description": "Czci zatrzymanych i zaginionych pracowników Narodów Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "03-25",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-26",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-27",
+      "title": "Tydzień Solidarności z Narodami Walczącymi z Rasizmem i Dyskryminacją Rasową (ONZ)",
+      "description": "Promuje solidarność w walce z rasizmem i dyskryminacją rasową.",
+      "url": ""
+    },
+    {
+      "date": "03-30",
+      "title": "Międzynarodowy Dzień Zero Odpadów (ONZ)",
+      "description": "Promuje odpowiedzialną konsumpcję i redukcję odpadów.",
+      "url": ""
+    },
+    {
+      "date": "04-02",
+      "title": "Światowy Dzień Świadomości Autyzmu (ONZ)",
+      "description": "Zwiększa świadomość autyzmu i promuje akceptację oraz włączenie.",
+      "url": ""
+    },
+    {
+      "date": "04-04",
+      "title": "Międzynarodowy Dzień Świadomości Min i Pomocy w Działaniach Przeciwminowych (ONZ)",
+      "description": "Zwiększa świadomość min lądowych i wspiera działania przeciwminowe.",
+      "url": ""
+    },
+    {
+      "date": "04-05",
+      "title": "Międzynarodowy Dzień Sumienia (ONZ, UNESCO)",
+      "description": "Promuje sumienie jako siłę pokoju, tolerancji i solidarności.",
+      "url": ""
+    },
+    {
+      "date": "04-06",
+      "title": "Międzynarodowy Dzień Sportu na rzecz Rozwoju i Pokoju (ONZ, UNESCO)",
+      "description": "Świętuje sport jako narzędzie rozwoju i pokoju.",
+      "url": ""
+    },
+    {
+      "date": "04-07",
+      "title": "Międzynarodowy Dzień Refleksji nad Ludobójstwem Tutsi w Rwandzie w 1994 roku (ONZ, UNESCO)",
+      "description": "Czci ofiary ludobójstwa w Rwandzie w 1994 roku i promuje prewencję.",
+      "url": ""
+    },
+    {
+      "date": "04-07",
+      "title": "Światowy Dzień Zdrowia (ONZ)",
+      "description": "Upamiętnia założenie Światowej Organizacji Zdrowia i promuje zdrowie dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "04-12",
+      "title": "Międzynarodowy Dzień Załogowych Lotów Kosmicznych (ONZ)",
+      "description": "Świętuje pierwszy załogowy lot kosmiczny i wkład eksploracji kosmosu.",
+      "url": ""
+    },
+    {
+      "date": "04-14",
+      "title": "Światowy Dzień Choroby Chagasa (ONZ)",
+      "description": "Zwiększa świadomość choroby Chagasa i dotkniętych nią społeczności.",
+      "url": ""
+    },
+    {
+      "date": "04-15",
+      "title": "Międzynarodowy Dzień Dobrostanu (ONZ)",
+      "description": "Promuje dobrostan fizyczny, psychiczny i społeczny.",
+      "url": ""
+    },
+    {
+      "date": "04-15",
+      "title": "Światowy Dzień Sztuki (UNESCO)",
+      "description": "Świętuje sztukę i kreatywność.",
+      "url": ""
+    },
+    {
+      "date": "04-20",
+      "title": "Dzień Języka Chińskiego (ONZ)",
+      "description": "Świętuje język chiński i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "04-21",
+      "title": "Światowy Dzień Kreatywności i Innowacji (ONZ)",
+      "description": "Zachęca do kreatywności i innowacji na rzecz zrównoważonego rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "04-22",
+      "title": "Międzynarodowy Dzień Zazieleniania Planety (ONZ)",
+      "description": "Promuje odbudowę środowiska i inicjatywy zazieleniania.",
+      "url": ""
+    },
+    {
+      "date": "04-22",
+      "title": "Międzynarodowy Dzień Matki Ziemi (ONZ)",
+      "description": "Promuje harmonię z naturą i ochronę planety.",
+      "url": ""
+    },
+    {
+      "date": "04-23",
+      "title": "Dzień Języka Angielskiego (ONZ)",
+      "description": "Świętuje język angielski i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "04-23",
+      "title": "Międzynarodowy Dzień Dziewcząt w Branży ICT (ONZ)",
+      "description": "Zachęca dziewczęta i młode kobiety do kariery w technologiach informacyjno-komunikacyjnych.",
+      "url": ""
+    },
+    {
+      "date": "04-23",
+      "title": "Dzień Języka Hiszpańskiego (ONZ)",
+      "description": "Świętuje język hiszpański i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "04-23",
+      "title": "Światowy Dzień Książki i Praw Autorskich (ONZ, UNESCO)",
+      "description": "Promuje czytelnictwo, wydawnictwa i prawa autorskie.",
+      "url": ""
+    },
+    {
+      "date": "04-24",
+      "title": "Międzynarodowy Dzień Multilateralizmu i Dyplomacji na rzecz Pokoju (ONZ)",
+      "description": "Promuje multilateralizm i pokojową dyplomację.",
+      "url": ""
+    },
+    {
+      "date": "04-24",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-25",
+      "title": "Międzynarodowy Dzień Małych Państw Wyspowych Rozwijających Się (UNESCO)",
+      "description": "Docenia wyzwania i priorytety małych państw wyspowych rozwijających się.",
+      "url": ""
+    },
+    {
+      "date": "04-25",
+      "title": "Międzynarodowy Dzień Delegata (ONZ)",
+      "description": "Upamiętnia pierwsze posiedzenie Zgromadzenia Ogólnego ONZ i czci delegatów.",
+      "url": ""
+    },
+    {
+      "date": "04-25",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-25",
+      "title": "Światowy Dzień Malarii (ONZ)",
+      "description": "Zwiększa świadomość malarii i działań na rzecz zwalczenia tej choroby.",
+      "url": ""
+    },
+    {
+      "date": "04-26",
+      "title": "Międzynarodowy Dzień Pamięci o Katastrofie w Czarnobylu (ONZ)",
+      "description": "Upamiętnia ofiary i konsekwencje katastrofy w Czarnobylu.",
+      "url": ""
+    },
+    {
+      "date": "04-26",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-26",
+      "title": "Światowy Dzień Własności Intelektualnej (ONZ)",
+      "description": "Zwiększa świadomość własności intelektualnej i innowacji.",
+      "url": ""
+    },
+    {
+      "date": "04-27",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-28",
+      "title": "Światowy Dzień Bezpieczeństwa i Ochrony Zdrowia w Pracy (ONZ)",
+      "description": "Promuje bezpieczne i higieniczne warunki pracy.",
+      "url": ""
+    },
+    {
+      "date": "04-28",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-29",
+      "title": "Międzynarodowy Dzień Pamięci Ofiar Trzęsień Ziemi (ONZ)",
+      "description": "Czci ofiary trzęsień ziemi i promuje przygotowanie na nie.",
+      "url": ""
+    },
+    {
+      "date": "04-29",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "04-30",
+      "title": "Międzynarodowy Dzień Jazzu (ONZ, UNESCO)",
+      "description": "Podkreśla jazz jako siłę pokoju, jedności i dialogu.",
+      "url": ""
+    },
+    {
+      "date": "04-30",
+      "title": "Światowy Tydzień Szczepień (ONZ)",
+      "description": "Podkreśla znaczenie szczepień dla zdrowia publicznego.",
+      "url": ""
+    },
+    {
+      "date": "05-01",
+      "title": "Wesak, Dzień Pełni Księżyca (ONZ)",
+      "description": "Świętuje narodziny, oświecenie i odejście Buddy.",
+      "url": ""
+    },
+    {
+      "date": "05-02",
+      "title": "Światowy Dzień Tuńczyka (ONZ)",
+      "description": "Podkreśla zrównoważone połowy tuńczyka i jego ochronę.",
+      "url": ""
+    },
+    {
+      "date": "05-03",
+      "title": "Światowy Dzień Wolności Prasy (ONZ, UNESCO)",
+      "description": "Świętuje wolność prasy i czci dziennikarzy.",
+      "url": ""
+    },
+    {
+      "date": "05-05",
+      "title": "Afrykański Dzień Dziedzictwa Światowego (UNESCO)",
+      "description": "Świętuje dziedzictwo afrykańskie i jego ochronę.",
+      "url": ""
+    },
+    {
+      "date": "05-05",
+      "title": "Światowy Dzień Języka Portugalskiego (ONZ, UNESCO)",
+      "description": "Świętuje język portugalski i kultury krajów portugalskojęzycznych.",
+      "url": ""
+    },
+    {
+      "date": "05-08",
+      "title": "Czas Pamięci i Pojednania dla Tych, którzy Stracili Życie podczas Drugiej Wojny Światowej (ONZ)",
+      "description": "Czci ofiary Drugiej Wojny Światowej i promuje pojednanie.",
+      "url": ""
+    },
+    {
+      "date": "05-09",
+      "title": "Światowy Dzień Ptaków Wędrownych (ONZ)",
+      "description": "Zwiększa świadomość ptaków wędrownych i ich siedlisk.",
+      "url": ""
+    },
+    {
+      "date": "05-10",
+      "title": "Międzynarodowy Dzień Arganii (ONZ)",
+      "description": "Podkreśla wartość i ochronę drzewa arganii.",
+      "url": ""
+    },
+    {
+      "date": "05-12",
+      "title": "Międzynarodowy Dzień Zdrowia Roślin (ONZ)",
+      "description": "Zwiększa świadomość zdrowia roślin i bezpieczeństwa żywnościowego.",
+      "url": ""
+    },
+    {
+      "date": "05-15",
+      "title": "Międzynarodowy Dzień Rodziny (ONZ)",
+      "description": "Podkreśla rolę rodzin w społeczeństwie.",
+      "url": ""
+    },
+    {
+      "date": "05-16",
+      "title": "Międzynarodowy Dzień Światła (ONZ, UNESCO)",
+      "description": "Podkreśla rolę światła w nauce, kulturze i zrównoważonym rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "05-16",
+      "title": "Międzynarodowy Dzień Współżycia w Pokoju (ONZ, UNESCO)",
+      "description": "Promuje pokój, tolerancję i solidarność między społecznościami.",
+      "url": ""
+    },
+    {
+      "date": "05-17",
+      "title": "Światowy Dzień Telekomunikacji i Społeczeństwa Informacyjnego (ONZ)",
+      "description": "Podkreśla rolę telekomunikacji w rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "05-19",
+      "title": "Światowy Dzień Fair Play (ONZ)",
+      "description": "Promuje fair play i etykę w sporcie.",
+      "url": ""
+    },
+    {
+      "date": "05-20",
+      "title": "Światowy Dzień Pszczół (ONZ)",
+      "description": "Zwiększa świadomość zapylaczy i ich wkładu w ekosystemy.",
+      "url": ""
+    },
+    {
+      "date": "05-20",
+      "title": "Światowy Dzień Metrologii (UNESCO)",
+      "description": "Podkreśla znaczenie nauki o pomiarach.",
+      "url": ""
+    },
+    {
+      "date": "05-21",
+      "title": "Międzynarodowy Dzień Herbaty (ONZ)",
+      "description": "Świętuje herbatę i źródła utrzymania związane z jej produkcją.",
+      "url": ""
+    },
+    {
+      "date": "05-21",
+      "title": "Światowy Dzień Różnorodności Kulturowej na rzecz Dialogu i Rozwoju (ONZ, UNESCO)",
+      "description": "Świętuje różnorodność kulturową jako motor dialogu i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "05-22",
+      "title": "Międzynarodowy Dzień Różnorodności Biologicznej (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość problemów różnorodności biologicznej.",
+      "url": ""
+    },
+    {
+      "date": "05-23",
+      "title": "Międzynarodowy Dzień Eliminacji Przetoki Położniczej (ONZ)",
+      "description": "Zwiększa świadomość przetoki położniczej i dostępu do leczenia.",
+      "url": ""
+    },
+    {
+      "date": "05-24",
+      "title": "Międzynarodowy Dzień Markhura (ONZ)",
+      "description": "Zwiększa świadomość ochrony markhura.",
+      "url": ""
+    },
+    {
+      "date": "05-25",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-25",
+      "title": "Światowy Dzień Piłki Nożnej (ONZ)",
+      "description": "Świętuje piłkę nożną i jej rolę w jednoczeniu ludzi.",
+      "url": ""
+    },
+    {
+      "date": "05-26",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-27",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-28",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-29",
+      "title": "Międzynarodowy Dzień Sił Pokojowych ONZ (ONZ)",
+      "description": "Czci siły pokojowe Narodów Zjednoczonych i ich służbę.",
+      "url": ""
+    },
+    {
+      "date": "05-29",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-30",
+      "title": "Międzynarodowy Dzień Ziemniaka (ONZ)",
+      "description": "Podkreśla znaczenie ziemniaków dla bezpieczeństwa żywnościowego i odżywiania.",
+      "url": ""
+    },
+    {
+      "date": "05-30",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-31",
+      "title": "Tydzień Solidarności z Ludami Terytoriów Nieautonomicznych (ONZ)",
+      "description": "Promuje solidarność z ludami terytoriów nieautonomicznych.",
+      "url": ""
+    },
+    {
+      "date": "05-31",
+      "title": "Światowy Dzień Bez Tytoniu (ONZ)",
+      "description": "Zwiększa świadomość zagrożeń zdrowotnych związanych z tytoniem.",
+      "url": ""
+    },
+    {
+      "date": "06-01",
+      "title": "Światowy Dzień Rodziców (ONZ)",
+      "description": "Czci rodziców i ich rolę w wychowywaniu dzieci.",
+      "url": ""
+    },
+    {
+      "date": "06-03",
+      "title": "Światowy Dzień Roweru (ONZ)",
+      "description": "Promuje jazdę na rowerze jako zrównoważony i zdrowy środek transportu.",
+      "url": ""
+    },
+    {
+      "date": "06-04",
+      "title": "Międzynarodowy Dzień Niewinnych Dzieci, Ofiar Agresji (ONZ)",
+      "description": "Czci dzieci dotknięte konfliktem i agresją.",
+      "url": ""
+    },
+    {
+      "date": "06-05",
+      "title": "Międzynarodowy Dzień Walki z Nielegalnym, Nierejestrowanym i Nieregulowanym Połowem (ONZ)",
+      "description": "Promuje działania przeciwko nielegalnemu, nierejestrowanemu i nieregulowanemu połowowi.",
+      "url": ""
+    },
+    {
+      "date": "06-05",
+      "title": "Światowy Dzień Środowiska (ONZ, UNESCO)",
+      "description": "Zachęca do globalnych działań na rzecz ochrony środowiska.",
+      "url": ""
+    },
+    {
+      "date": "06-06",
+      "title": "Dzień Języka Rosyjskiego (ONZ)",
+      "description": "Świętuje język rosyjski i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "06-07",
+      "title": "Światowy Dzień Bezpieczeństwa Żywności (ONZ)",
+      "description": "Zwiększa świadomość bezpieczeństwa żywności i bezpiecznych praktyk żywieniowych.",
+      "url": ""
+    },
+    {
+      "date": "06-08",
+      "title": "Światowy Dzień Oceanów (ONZ, UNESCO)",
+      "description": "Świętuje oceany i promuje ich zrównoważone wykorzystanie.",
+      "url": ""
+    },
+    {
+      "date": "06-10",
+      "title": "Międzynarodowy Dzień Dialogu Między Cywilizacjami (ONZ)",
+      "description": "Promuje dialog i wzajemne zrozumienie między cywilizacjami.",
+      "url": ""
+    },
+    {
+      "date": "06-11",
+      "title": "Międzynarodowy Dzień Zabawy (ONZ)",
+      "description": "Docenia znaczenie zabawy dla rozwoju i dobrostanu dzieci.",
+      "url": ""
+    },
+    {
+      "date": "06-12",
+      "title": "Światowy Dzień Przeciwdziałania Pracy Dzieci (ONZ)",
+      "description": "Zwiększa świadomość pracy dzieci i promuje jej eliminację.",
+      "url": ""
+    },
+    {
+      "date": "06-13",
+      "title": "Międzynarodowy Dzień Świadomości Albinizmu (ONZ)",
+      "description": "Zwiększa świadomość albinizmu i promuje włączenie.",
+      "url": ""
+    },
+    {
+      "date": "06-14",
+      "title": "Światowy Dzień Krwiodawcy (ONZ)",
+      "description": "Dziękuje krwiodawcom i promuje dobrowolne oddawanie krwi.",
+      "url": ""
+    },
+    {
+      "date": "06-15",
+      "title": "Światowy Dzień Świadomości Przemocy wobec Osób Starszych (ONZ)",
+      "description": "Zwiększa świadomość przemocy i zaniedbywania osób starszych.",
+      "url": ""
+    },
+    {
+      "date": "06-16",
+      "title": "Międzynarodowy Dzień Przekazów Pieniężnych Rodzin (ONZ)",
+      "description": "Docenia wkład przekazów pieniężnych pracowników migrujących dla rodzin i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "06-17",
+      "title": "Światowy Dzień Walki z Pustynnieniem i Suszą (ONZ)",
+      "description": "Zwiększa świadomość pustynnienia, suszy i odbudowy gruntów.",
+      "url": ""
+    },
+    {
+      "date": "06-18",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Mowie Nienawiści (ONZ)",
+      "description": "Promuje działania przeciwko mowie nienawiści i dyskryminacji.",
+      "url": ""
+    },
+    {
+      "date": "06-18",
+      "title": "Światowy Dzień Gastronomii Zrównoważonej (ONZ)",
+      "description": "Promuje zrównoważoną produkcję i konsumpcję żywności.",
+      "url": ""
+    },
+    {
+      "date": "06-19",
+      "title": "Międzynarodowy Dzień Eliminacji Przemocy Seksualnej w Konfliktach (ONZ)",
+      "description": "Zwiększa świadomość przemocy seksualnej w konfliktach i wspiera osoby, które ją przeżyły.",
+      "url": ""
+    },
+    {
+      "date": "06-20",
+      "title": "Światowy Dzień Uchodźcy (ONZ)",
+      "description": "Czci siłę i odwagę osób zmuszonych do ucieczki.",
+      "url": ""
+    },
+    {
+      "date": "06-21",
+      "title": "Międzynarodowy Dzień Jogi (ONZ)",
+      "description": "Promuje jogę dla zdrowia i dobrostanu.",
+      "url": ""
+    },
+    {
+      "date": "06-21",
+      "title": "Międzynarodowy Dzień Obchodu Solstycjum (ONZ)",
+      "description": "Docenia znaczenie kulturowe solstycjum.",
+      "url": ""
+    },
+    {
+      "date": "06-23",
+      "title": "Międzynarodowy Dzień Wdów (ONZ)",
+      "description": "Zwiększa świadomość sytuacji wdów na całym świecie.",
+      "url": ""
+    },
+    {
+      "date": "06-23",
+      "title": "Dzień Służby Publicznej Narodów Zjednoczonych (ONZ)",
+      "description": "Świętuje służbę publiczną i jej wkład w rozwój.",
+      "url": ""
+    },
+    {
+      "date": "06-24",
+      "title": "Międzynarodowy Dzień Kobiet w Dyplomacji (ONZ)",
+      "description": "Docenia rolę kobiet w dyplomacji i sprawach międzynarodowych.",
+      "url": ""
+    },
+    {
+      "date": "06-25",
+      "title": "Dzień Marynarza (ONZ)",
+      "description": "Czci marynarzy i ich wkład w handel światowy.",
+      "url": ""
+    },
+    {
+      "date": "06-26",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Narkomanii i Nielegalnemu Obrotowi Narkotykami (ONZ)",
+      "description": "Zwiększa świadomość narkomanii i nielegalnego handlu narkotykami.",
+      "url": ""
+    },
+    {
+      "date": "06-26",
+      "title": "Międzynarodowy Dzień ONZ na rzecz Wsparcia Ofiar Tortur (ONZ)",
+      "description": "Wspiera ofiary tortur i promuje zakaz tortur.",
+      "url": ""
+    },
+    {
+      "date": "06-27",
+      "title": "Międzynarodowy Dzień Głuchoniewidomych (ONZ)",
+      "description": "Zwiększa świadomość głuchoniewidomości i praw osób z nią żyjących.",
+      "url": ""
+    },
+    {
+      "date": "06-27",
+      "title": "Dzień Mikro-, Małych i Średnich Przedsiębiorstw (ONZ)",
+      "description": "Docenia rolę małych firm w zrównoważonym rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "06-29",
+      "title": "Międzynarodowy Dzień Tropików (ONZ)",
+      "description": "Podkreśla znaczenie i wyzwania regionów tropikalnych.",
+      "url": ""
+    },
+    {
+      "date": "06-30",
+      "title": "Międzynarodowy Dzień Asteroidy (ONZ)",
+      "description": "Zwiększa świadomość asteroid i obrony planetarnej.",
+      "url": ""
+    },
+    {
+      "date": "06-30",
+      "title": "Międzynarodowy Dzień Parlamentaryzmu (ONZ)",
+      "description": "Świętuje parlamenty i ich rolę w demokracji.",
+      "url": ""
+    },
+    {
+      "date": "07-05",
+      "title": "Międzynarodowy Dzień Spółdzielczości (ONZ)",
+      "description": "Podkreśla wkład spółdzielni w zrównoważony rozwój.",
+      "url": ""
+    },
+    {
+      "date": "07-06",
+      "title": "Światowy Dzień Rozwoju Obszarów Wiejskich (ONZ)",
+      "description": "Promuje rozwój obszarów wiejskich i dobrostan społeczności wiejskich.",
+      "url": ""
+    },
+    {
+      "date": "07-07",
+      "title": "Dzień Języka Kiswahili (ONZ, UNESCO)",
+      "description": "Świętuje język kiswahili i jego rolę w jedności oraz wymianie kulturowej.",
+      "url": ""
+    },
+    {
+      "date": "07-11",
+      "title": "Międzynarodowy Dzień Refleksji i Upamiętnienia Ludobójstwa w Srebrenicy w 1995 roku (ONZ)",
+      "description": "Upamiętnia ofiary ludobójstwa w Srebrenicy w 1995 roku.",
+      "url": ""
+    },
+    {
+      "date": "07-11",
+      "title": "Światowy Dzień Konia (ONZ)",
+      "description": "Świętuje konie i ich znaczenie kulturowe oraz gospodarcze.",
+      "url": ""
+    },
+    {
+      "date": "07-11",
+      "title": "Światowy Dzień Ludności (ONZ)",
+      "description": "Zwraca uwagę na problemy ludnościowe i ich wpływ na rozwój.",
+      "url": ""
+    },
+    {
+      "date": "07-12",
+      "title": "Międzynarodowy Dzień Walki z Burzami Piaskowymi i Pyłowymi (ONZ)",
+      "description": "Zwiększa świadomość burz piaskowych i pyłowych oraz ich skutków.",
+      "url": ""
+    },
+    {
+      "date": "07-12",
+      "title": "Międzynarodowy Dzień Nadziei (ONZ)",
+      "description": "Promuje nadzieję, solidarność i działania zbiorowe.",
+      "url": ""
+    },
+    {
+      "date": "07-15",
+      "title": "Światowy Dzień Umiejętności Młodzieży (ONZ)",
+      "description": "Podkreśla znaczenie umiejętności dla zatrudnienia i rozwoju młodych ludzi.",
+      "url": ""
+    },
+    {
+      "date": "07-18",
+      "title": "Międzynarodowy Dzień Nelsona Mandeli (ONZ, UNESCO)",
+      "description": "Czci Nelsona Mandelę przez służbę społeczności.",
+      "url": ""
+    },
+    {
+      "date": "07-20",
+      "title": "Międzynarodowy Dzień Księżyca (ONZ)",
+      "description": "Upamiętnia pierwsze lądowanie człowieka na Księżycu i promuje eksplorację Księżyca.",
+      "url": ""
+    },
+    {
+      "date": "07-20",
+      "title": "Światowy Dzień Szachów (ONZ)",
+      "description": "Świętuje szachy jako grę strategii, edukacji i dialogu.",
+      "url": ""
+    },
+    {
+      "date": "07-25",
+      "title": "Międzynarodowy Dzień Dobrostanu Sędziów (ONZ)",
+      "description": "Promuje dobrostan członków wymiaru sprawiedliwości.",
+      "url": ""
+    },
+    {
+      "date": "07-25",
+      "title": "Międzynarodowy Dzień Kobiet i Dziewcząt Afrykańskiego Pochodzenia (ONZ)",
+      "description": "Docenia kobiety i dziewczęta afrykańskiego pochodzenia oraz ich prawa.",
+      "url": ""
+    },
+    {
+      "date": "07-25",
+      "title": "Światowy Dzień Zapobiegania Utopieniom (ONZ)",
+      "description": "Zwiększa świadomość profilaktyki utonieć i bezpieczeństwa nad wodą.",
+      "url": ""
+    },
+    {
+      "date": "07-26",
+      "title": "Międzynarodowy Dzień Ochrony Ekosystemów Namorzynowych (UNESCO)",
+      "description": "Zwiększa świadomość znaczenia ekosystemów namorzynowych i ich ochrony.",
+      "url": ""
+    },
+    {
+      "date": "07-28",
+      "title": "Światowy Dzień Wirusowego Zapalenia Wątroby (ONZ)",
+      "description": "Zwiększa świadomość wirusowego zapalenia wątroby i działań na rzecz jego eliminacji.",
+      "url": ""
+    },
+    {
+      "date": "07-30",
+      "title": "Międzynarodowy Dzień Przyjaźni (ONZ)",
+      "description": "Promuje przyjaźń między narodami i krajami.",
+      "url": ""
+    },
+    {
+      "date": "07-30",
+      "title": "Światowy Dzień Przeciwdziałania Handlowi Ludźmi (ONZ)",
+      "description": "Zwiększa świadomość handlu ludźmi i wspiera ofiary.",
+      "url": ""
+    },
+    {
+      "date": "08-01",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-02",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-03",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-04",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-05",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-06",
+      "title": "Międzynarodowy Dzień Świadomości Specjalnych Potrzeb Rozwojowych i Wyzwań Krajów Rozwijających się bez Wybrzeża (ONZ)",
+      "description": "Podkreśla wyzwania krajów rozwijających się bez dostępu do morza.",
+      "url": ""
+    },
+    {
+      "date": "08-06",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-07",
+      "title": "Światowy Tydzień Karmienia Piersią (ONZ)",
+      "description": "Promuje karmienie piersią i zdrowie niemowląt.",
+      "url": ""
+    },
+    {
+      "date": "08-09",
+      "title": "Międzynarodowy Dzień Ludów Rdzennych Świata (ONZ, UNESCO)",
+      "description": "Promuje i chroni prawa rdzennych ludów świata.",
+      "url": ""
+    },
+    {
+      "date": "08-11",
+      "title": "Światowy Dzień Steelpanu (ONZ)",
+      "description": "Świętuje steelpan i jego znaczenie kulturowe.",
+      "url": ""
+    },
+    {
+      "date": "08-12",
+      "title": "Międzynarodowy Dzień Młodzieży (ONZ, UNESCO)",
+      "description": "Zwraca uwagę na problemy dotykające młodych ludzi.",
+      "url": ""
+    },
+    {
+      "date": "08-19",
+      "title": "Światowy Dzień Pomocy Humanitarnej (ONZ)",
+      "description": "Czci pracowników humanitarnych i osoby dotknięte kryzysami.",
+      "url": ""
+    },
+    {
+      "date": "08-21",
+      "title": "Międzynarodowy Dzień Podwodnego Dziedzictwa Kulturowego (UNESCO)",
+      "description": "Promuje ochronę podwodnego dziedzictwa kulturowego.",
+      "url": ""
+    },
+    {
+      "date": "08-21",
+      "title": "Międzynarodowy Dzień Pamięci i Uczczenia Ofiar Terroryzmu (ONZ)",
+      "description": "Czci ofiary terroryzmu i wspiera osoby, które przeżyły.",
+      "url": ""
+    },
+    {
+      "date": "08-22",
+      "title": "Międzynarodowy Dzień Upamiętnienia Ofiar Aktów Przemocy ze Względu na Religię lub Przekonania (ONZ)",
+      "description": "Czci ofiary przemocy ze względu na religię lub przekonania.",
+      "url": ""
+    },
+    {
+      "date": "08-23",
+      "title": "Międzynarodowy Dzień Pamięci o Handlu Niewolnikami i jego Likwidacji (ONZ, UNESCO)",
+      "description": "Wspomina handel niewolnikami i jego likwidację oraz promuje dialog międzykulturowy.",
+      "url": ""
+    },
+    {
+      "date": "08-27",
+      "title": "Światowy Dzień Jezior (ONZ)",
+      "description": "Zwiększa świadomość jezior i potrzeby ich ochrony.",
+      "url": ""
+    },
+    {
+      "date": "08-29",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Próbom Nuklearnym (ONZ)",
+      "description": "Promuje zakaz prób nuklearnych.",
+      "url": ""
+    },
+    {
+      "date": "08-30",
+      "title": "Międzynarodowy Dzień Ofiar Przymusowych Zaginięć (ONZ)",
+      "description": "Czci ofiary przymusowych zaginięć i wspiera ich rodziny.",
+      "url": ""
+    },
+    {
+      "date": "08-31",
+      "title": "Międzynarodowy Dzień Osób Afrykańskiego Pochodzenia (ONZ)",
+      "description": "Docenia wkład i prawa osób afrykańskiego pochodzenia.",
+      "url": ""
+    },
+    {
+      "date": "08-31",
+      "title": "Międzynarodowy Dzień Bezpiecznej, Pewnej i Godnej Zaufania Sztucznej Inteligencji (ONZ)",
+      "description": "Promuje bezpieczną, pewną i godną zaufania sztuczną inteligencję.",
+      "url": ""
+    },
+    {
+      "date": "09-05",
+      "title": "Międzynarodowy Dzień Dobroczynności (ONZ)",
+      "description": "Promuje dobroczynność i solidarność.",
+      "url": ""
+    },
+    {
+      "date": "09-05",
+      "title": "Międzynarodowy Dzień Rdzennych Kobiet i Dziewcząt Świata (ONZ)",
+      "description": "Docenia przywództwo i prawa rdzennych kobiet i dziewcząt.",
+      "url": ""
+    },
+    {
+      "date": "09-07",
+      "title": "Międzynarodowy Dzień Czystego Powietrza dla Błękitnego Nieba (ONZ)",
+      "description": "Zwiększa świadomość zanieczyszczenia powietrza i czystego powietrza.",
+      "url": ""
+    },
+    {
+      "date": "09-07",
+      "title": "Międzynarodowy Dzień Współpracy Policyjnej (ONZ)",
+      "description": "Promuje międzynarodową współpracę policyjną.",
+      "url": ""
+    },
+    {
+      "date": "09-07",
+      "title": "Światowy Dzień Świadomości Choroby Duchenne'a (ONZ)",
+      "description": "Zwiększa świadomość dystrofii mięśniowej Duchenne'a.",
+      "url": ""
+    },
+    {
+      "date": "09-08",
+      "title": "Międzynarodowy Dzień Alfabetyzacji (ONZ, UNESCO)",
+      "description": "Promuje umiejętność czytania i pisania jako prawo człowieka.",
+      "url": ""
+    },
+    {
+      "date": "09-09",
+      "title": "Międzynarodowy Dzień Ochrony Edukacji przed Atakami (ONZ, UNESCO)",
+      "description": "Chroni edukację i uczących się przed atakami w sytuacjach konfliktów.",
+      "url": ""
+    },
+    {
+      "date": "09-12",
+      "title": "Dzień ONZ Współpracy Południe-Południe (ONZ)",
+      "description": "Promuje współpracę między krajami rozwijającymi się.",
+      "url": ""
+    },
+    {
+      "date": "09-13",
+      "title": "Międzynarodowy Dzień Jaskiń i Krasu (UNESCO)",
+      "description": "Zwiększa świadomość jaskiń i ekosystemów krasowych.",
+      "url": ""
+    },
+    {
+      "date": "09-15",
+      "title": "Międzynarodowy Dzień Demokracji (ONZ, UNESCO)",
+      "description": "Ocenia stan demokracji na świecie.",
+      "url": ""
+    },
+    {
+      "date": "09-16",
+      "title": "Międzynarodowy Dzień Kardiologii Interwencyjnej (ONZ)",
+      "description": "Zwiększa świadomość opieki kardiologicznej i kardiologii interwencyjnej.",
+      "url": ""
+    },
+    {
+      "date": "09-16",
+      "title": "Międzynarodowy Dzień Ochrony Warstwy Ozonowej (ONZ)",
+      "description": "Zwiększa świadomość ochrony warstwy ozonowej.",
+      "url": ""
+    },
+    {
+      "date": "09-16",
+      "title": "Międzynarodowy Dzień Nauki, Technologii i Innowacji dla Południa (ONZ)",
+      "description": "Podkreśla naukę, technologię i innowacje dla krajów rozwijających się.",
+      "url": ""
+    },
+    {
+      "date": "09-17",
+      "title": "Światowy Dzień Bezpieczeństwa Pacjenta (ONZ)",
+      "description": "Promuje bezpieczeństwo pacjentów i wysoką jakość opieki zdrowotnej.",
+      "url": ""
+    },
+    {
+      "date": "09-18",
+      "title": "Międzynarodowy Dzień Równego Wynagrodzenia (ONZ)",
+      "description": "Podkreśla lukę płacową ze względu na płeć i równe wynagrodzenie za pracę równej wartości.",
+      "url": ""
+    },
+    {
+      "date": "09-20",
+      "title": "Międzynarodowy Dzień Sportu Uniwersyteckiego (UNESCO)",
+      "description": "Promuje sport i aktywność fizyczną na uniwersytetach.",
+      "url": ""
+    },
+    {
+      "date": "09-20",
+      "title": "Światowy Dzień Sprzątania (ONZ)",
+      "description": "Zachęca do zbiorowych działań na rzecz sprzątania odpadów i ochrony środowiska.",
+      "url": ""
+    },
+    {
+      "date": "09-21",
+      "title": "Międzynarodowy Dzień Pokoju (ONZ, UNESCO)",
+      "description": "Poświęcony wzmacnianiu ideałów pokoju.",
+      "url": ""
+    },
+    {
+      "date": "09-23",
+      "title": "Międzynarodowy Dzień Języków Migowych (ONZ)",
+      "description": "Docenia znaczenie języków migowych dla praw głuchych.",
+      "url": ""
+    },
+    {
+      "date": "09-24",
+      "title": "Światowy Dzień Morza (ONZ)",
+      "description": "Podkreśla znaczenie żeglugi i bezpieczeństwa morskiego.",
+      "url": ""
+    },
+    {
+      "date": "09-26",
+      "title": "Międzynarodowy Dzień Całkowitej Eliminacji Broni Nuklearnej (ONZ)",
+      "description": "Promuje eliminację broni nuklearnej.",
+      "url": ""
+    },
+    {
+      "date": "09-27",
+      "title": "Światowy Dzień Turystyki (ONZ)",
+      "description": "Rozwija świadomość społecznej, kulturowej i ekonomicznej wartości turystyki.",
+      "url": ""
+    },
+    {
+      "date": "09-28",
+      "title": "Międzynarodowy Dzień Powszechnego Dostępu do Informacji (ONZ, UNESCO)",
+      "description": "Promuje prawo każdego do wyszukiwania, otrzymywania i przekazywania informacji.",
+      "url": ""
+    },
+    {
+      "date": "09-29",
+      "title": "Międzynarodowy Dzień Świadomości Strat i Marnowania Żywności (ONZ)",
+      "description": "Zwiększa świadomość strat i marnowania żywności.",
+      "url": ""
+    },
+    {
+      "date": "09-30",
+      "title": "Międzynarodowy Dzień Tłumacza (ONZ)",
+      "description": "Świętuje pracę specjalistów językowych.",
+      "url": ""
+    },
+    {
+      "date": "10-01",
+      "title": "Międzynarodowy Dzień Kawy (ONZ)",
+      "description": "Świętuje kawę i osoby zaangażowane w jej produkcję.",
+      "url": ""
+    },
+    {
+      "date": "10-01",
+      "title": "Międzynarodowy Dzień Osób Starszych (ONZ)",
+      "description": "Docenia wkład i prawa osób starszych.",
+      "url": ""
+    },
+    {
+      "date": "10-02",
+      "title": "Międzynarodowy Dzień Niestosowania Przemocy (ONZ)",
+      "description": "Promuje niestosowanie przemocy przez edukację i świadomość społeczną.",
+      "url": ""
+    },
+    {
+      "date": "10-04",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-05",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-05",
+      "title": "Światowy Dzień Nauczyciela (ONZ, UNESCO)",
+      "description": "Świętuje nauczycieli i wspiera ich zawód.",
+      "url": ""
+    },
+    {
+      "date": "10-06",
+      "title": "Międzynarodowy Dzień Różnorodności Geologicznej (UNESCO)",
+      "description": "Zwiększa świadomość różnorodności geologicznej i jej znaczenia.",
+      "url": ""
+    },
+    {
+      "date": "10-06",
+      "title": "Światowy Dzień Siedlisk (ONZ)",
+      "description": "Promuje zrównoważone miasta i odpowiednie mieszkania dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-06",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-07",
+      "title": "Światowy Dzień Bawełny (ONZ)",
+      "description": "Podkreśla znaczenie bawełny dla źródeł utrzymania i zrównoważonego rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "10-07",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-08",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-09",
+      "title": "Światowy Dzień Ptaków Wędrownych (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość ptaków wędrownych i ich siedlisk.",
+      "url": ""
+    },
+    {
+      "date": "10-09",
+      "title": "Światowy Dzień Poczty (ONZ)",
+      "description": "Świętuje usługi pocztowe i ich rolę w komunikacji.",
+      "url": ""
+    },
+    {
+      "date": "10-09",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-10",
+      "title": "Światowy Dzień Zdrowia Psychicznego (ONZ)",
+      "description": "Zwiększa świadomość zdrowia psychicznego i dobrostanu.",
+      "url": ""
+    },
+    {
+      "date": "10-10",
+      "title": "Światowy Tydzień Przestrzeni Kosmicznej (ONZ)",
+      "description": "Świętuje osiągnięcia nauki i technologii kosmicznych.",
+      "url": ""
+    },
+    {
+      "date": "10-11",
+      "title": "Międzynarodowy Dzień Dziewcząt (ONZ, UNESCO)",
+      "description": "Docenia prawa dziewcząt i wyzwania, przed którymi stoją.",
+      "url": ""
+    },
+    {
+      "date": "10-13",
+      "title": "Międzynarodowy Dzień Redukcji Ryzyka Katastrof (ONZ, UNESCO)",
+      "description": "Promuje działania na rzecz zmniejszania ryzyka katastrof i budowania odporności.",
+      "url": ""
+    },
+    {
+      "date": "10-15",
+      "title": "Międzynarodowy Dzień Kobiet Wiejskich (ONZ)",
+      "description": "Docenia rolę kobiet wiejskich w rolnictwie i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "10-16",
+      "title": "Światowy Dzień Żywności (ONZ)",
+      "description": "Promuje działania przeciwko głodowi i na rzecz bezpieczeństwa żywnościowego.",
+      "url": ""
+    },
+    {
+      "date": "10-17",
+      "title": "Międzynarodowy Dzień Eliminacji Ubóstwa (ONZ, UNESCO)",
+      "description": "Promuje działania na rzecz eliminacji ubóstwa i wykluczenia.",
+      "url": ""
+    },
+    {
+      "date": "10-17",
+      "title": "Międzynarodowy Dzień Dziedzictwa Niematerialnego (UNESCO)",
+      "description": "Świętuje żywe dziedzictwo i praktyki kulturowe.",
+      "url": ""
+    },
+    {
+      "date": "10-23",
+      "title": "Międzynarodowy Dzień Irbisa Śnieżnego (ONZ)",
+      "description": "Zwiększa świadomość ochrony irbisa śnieżnego.",
+      "url": ""
+    },
+    {
+      "date": "10-24",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-24",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-24",
+      "title": "Dzień Narodów Zjednoczonych (ONZ)",
+      "description": "Upamiętnia wejście w życie Karty Narodów Zjednoczonych w 1945 roku.",
+      "url": ""
+    },
+    {
+      "date": "10-24",
+      "title": "Światowy Dzień Informacji o Rozwoju (ONZ)",
+      "description": "Zwraca uwagę na problemy rozwoju i współpracę międzynarodową.",
+      "url": ""
+    },
+    {
+      "date": "10-25",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-25",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-26",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-26",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-27",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-27",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-27",
+      "title": "Światowy Dzień Dziedzictwa Audiowizualnego (ONZ, UNESCO)",
+      "description": "Świętuje ochronę archiwów i dziedzictwa audiowizualnego.",
+      "url": ""
+    },
+    {
+      "date": "10-28",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-28",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-29",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-29",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-29",
+      "title": "Międzynarodowy Dzień Opieki i Wsparcia (ONZ)",
+      "description": "Docenia wartość pracy opiekuńczej i wsparcia.",
+      "url": ""
+    },
+    {
+      "date": "10-29",
+      "title": "Światowy Dzień Programowania (UNESCO)",
+      "description": "Promuje umiejętności programowania i cyfrową kreatywność.",
+      "url": ""
+    },
+    {
+      "date": "10-30",
+      "title": "Tydzień Rozbrojenia (ONZ)",
+      "description": "Promuje świadomość kwestii rozbrojenia i kontroli zbrojeń.",
+      "url": ""
+    },
+    {
+      "date": "10-30",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-31",
+      "title": "Światowy Tydzień Edukacji Medialnej i Informacyjnej (ONZ)",
+      "description": "Promuje edukację medialną i informacyjną dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "10-31",
+      "title": "Światowy Dzień Miast (ONZ)",
+      "description": "Promuje zrównoważony rozwój miast.",
+      "url": ""
+    },
+    {
+      "date": "11-02",
+      "title": "Międzynarodowy Dzień Zakończenia Bezkarności Zbrodni wobec Dziennikarzy (ONZ, UNESCO)",
+      "description": "Potępia ataki na dziennikarzy i domaga się sprawiedliwości dla tych zbrodni.",
+      "url": ""
+    },
+    {
+      "date": "11-03",
+      "title": "Międzynarodowy Dzień Rezerwatów Biosfery (UNESCO)",
+      "description": "Świętuje rezerwaty biosfery i zrównoważony rozwój.",
+      "url": ""
+    },
+    {
+      "date": "11-05",
+      "title": "Światowy Dzień Języka Romskiego (UNESCO)",
+      "description": "Świętuje język i kulturę romską.",
+      "url": ""
+    },
+    {
+      "date": "11-05",
+      "title": "Światowy Dzień Świadomości Tsunami (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość ryzyka tsunami i systemów wczesnego ostrzegania.",
+      "url": ""
+    },
+    {
+      "date": "11-06",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Przemocy i Zastraszaniu w Szkole, w tym Cyberprzemocy (UNESCO)",
+      "description": "Promuje bezpieczne i włączające szkoły.",
+      "url": ""
+    },
+    {
+      "date": "11-06",
+      "title": "Międzynarodowy Dzień Zapobiegania Eksploatacji Środowiska w Wojnie i Konflikcie Zbrojnym (ONZ)",
+      "description": "Zwiększa świadomość ochrony środowiska podczas konfliktów.",
+      "url": ""
+    },
+    {
+      "date": "11-09",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-10",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-10",
+      "title": "Światowy Dzień Nauki na rzecz Pokoju i Rozwoju (ONZ, UNESCO)",
+      "description": "Podkreśla rolę nauki w pokojowych i zrównoważonych społeczeństwach.",
+      "url": ""
+    },
+    {
+      "date": "11-11",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-12",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-13",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-14",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Nielegalnemu Obrotowi Dobrami Kultury (UNESCO)",
+      "description": "Promuje ochronę dóbr kultury.",
+      "url": ""
+    },
+    {
+      "date": "11-14",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-14",
+      "title": "Światowy Dzień Cukrzycy (ONZ)",
+      "description": "Zwiększa świadomość cukrzycy i dostępu do leczenia.",
+      "url": ""
+    },
+    {
+      "date": "11-15",
+      "title": "Międzynarodowy Dzień Zapobiegania i Walki ze Wszystkimi Formami Transnarodowej Zorganizowanej Przestępczości (ONZ)",
+      "description": "Promuje działania przeciwko transnarodowej przestępczości zorganizowanej.",
+      "url": ""
+    },
+    {
+      "date": "11-15",
+      "title": "Międzynarodowy Tydzień Nauki i Pokoju (ONZ)",
+      "description": "Promuje naukę i technologię na rzecz pokoju i rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "11-16",
+      "title": "Międzynarodowy Dzień Tolerancji (ONZ, UNESCO)",
+      "description": "Promuje wzajemne zrozumienie i szacunek między narodami.",
+      "url": ""
+    },
+    {
+      "date": "11-16",
+      "title": "Międzynarodowy Dzień Diety Śródziemnomorskiej (ONZ)",
+      "description": "Świętuje dietę śródziemnomorską i zdrowe systemy żywieniowe.",
+      "url": ""
+    },
+    {
+      "date": "11-17",
+      "title": "Światowy Dzień Pamięci Ofiar Wypadków Drogowych (ONZ)",
+      "description": "Czci ofiary wypadków drogowych i promuje bezpieczeństwo ruchu drogowego.",
+      "url": ""
+    },
+    {
+      "date": "11-18",
+      "title": "Międzynarodowy Dzień Sztuki Islamskiej (UNESCO)",
+      "description": "Świętuje sztukę islamską i dziedzictwo kulturowe.",
+      "url": ""
+    },
+    {
+      "date": "11-18",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-18",
+      "title": "Światowy Dzień Zapobiegania Seksualnemu Wykorzystywaniu, Krzywdzeniu i Przemocy wobec Dzieci oraz Wychodzenia z ich Skutków (ONZ)",
+      "description": "Zwiększa świadomość ochrony dzieci i procesu leczenia.",
+      "url": ""
+    },
+    {
+      "date": "11-19",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-19",
+      "title": "Światowy Dzień Toalety (ONZ)",
+      "description": "Zwiększa świadomość sanitacji i dostępu do bezpiecznych toalet.",
+      "url": ""
+    },
+    {
+      "date": "11-20",
+      "title": "Dzień Industrializacji Afryki (ONZ)",
+      "description": "Promuje industrializację i rozwój w Afryce.",
+      "url": ""
+    },
+    {
+      "date": "11-20",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-20",
+      "title": "Światowy Dzień Dziecka (ONZ)",
+      "description": "Promuje prawa i dobrostan dzieci na całym świecie.",
+      "url": ""
+    },
+    {
+      "date": "11-20",
+      "title": "Światowy Dzień Filozofii (UNESCO)",
+      "description": "Zachęca do refleksji i debaty filozoficznej.",
+      "url": ""
+    },
+    {
+      "date": "11-21",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-21",
+      "title": "Światowy Dzień Filozofii (ONZ)",
+      "description": "Zachęca do refleksji i debaty filozoficznej.",
+      "url": ""
+    },
+    {
+      "date": "11-21",
+      "title": "Światowy Dzień Telewizji (ONZ)",
+      "description": "Docenia rolę telewizji w komunikacji i informacji.",
+      "url": ""
+    },
+    {
+      "date": "11-22",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-23",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-24",
+      "title": "Światowy Tydzień Świadomości Antybiotykooporności (ONZ)",
+      "description": "Zwiększa świadomość antybiotykooporności.",
+      "url": ""
+    },
+    {
+      "date": "11-24",
+      "title": "Światowy Dzień Bliźniąt Syjamskich (ONZ)",
+      "description": "Zwiększa świadomość bliźniąt syjamskich i ich opieki.",
+      "url": ""
+    },
+    {
+      "date": "11-25",
+      "title": "Międzynarodowy Dzień Eliminacji Przemocy wobec Kobiet (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość przemocy wobec kobiet i dziewcząt.",
+      "url": ""
+    },
+    {
+      "date": "11-26",
+      "title": "Światowy Dzień Drzewa Oliwnego (UNESCO)",
+      "description": "Świętuje drzewo oliwne i jego znaczenie kulturowe.",
+      "url": ""
+    },
+    {
+      "date": "11-26",
+      "title": "Światowy Dzień Zrównoważonego Transportu (ONZ)",
+      "description": "Promuje zrównoważony i inkluzywny transport.",
+      "url": ""
+    },
+    {
+      "date": "11-27",
+      "title": "Międzynarodowy Dzień Eliminacji Małżeństw Dzieci, Wczesnych i Wymuszonych (ONZ)",
+      "description": "Zwiększa świadomość małżeństw dzieci, wczesnych i wymuszonych.",
+      "url": ""
+    },
+    {
+      "date": "11-27",
+      "title": "Międzynarodowy Dzień Zaangażowania w Naukę na rzecz Zrównoważonego Rozwoju (UNESCO)",
+      "description": "Promuje społeczne zaangażowanie w naukę.",
+      "url": ""
+    },
+    {
+      "date": "11-29",
+      "title": "Międzynarodowy Dzień Solidarności z Ludem Palestyńskim (ONZ, UNESCO)",
+      "description": "Wsparcie marzeń Palestyńczyków o godnej, pokojowej przyszłości.",
+      "url": ""
+    },
+    {
+      "date": "11-30",
+      "title": "Dzień Pamięci Wszystkich Ofiar Wojny Chemicznej (ONZ)",
+      "description": "Czci ofiary wojny chemicznej i promuje rozbrojenie.",
+      "url": ""
+    },
+    {
+      "date": "12-01",
+      "title": "Światowy Dzień AIDS (ONZ, UNESCO)",
+      "description": "Zwiększa świadomość HIV/AIDS i czci osoby dotknięte.",
+      "url": ""
+    },
+    {
+      "date": "12-02",
+      "title": "Międzynarodowy Dzień Zniesienia Niewolnictwa (ONZ)",
+      "description": "Przypomina datę przyjęcia pierwszej konwencji zwalczania handlu ludźmi przez Zgromadzenie Ogólne.",
+      "url": ""
+    },
+    {
+      "date": "12-02",
+      "title": "Światowy Dzień Przyszłości (UNESCO)",
+      "description": "Zachęca do myślenia przyszłościowego i umiejętności antycypacji.",
+      "url": ""
+    },
+    {
+      "date": "12-03",
+      "title": "Międzynarodowy Dzień Osób z Niepełnosprawnościami (ONZ, UNESCO)",
+      "description": "Promuje prawa i dobrostan osób z niepełnosprawnościami.",
+      "url": ""
+    },
+    {
+      "date": "12-04",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Jednostronnym Środkom Przymusu (ONZ)",
+      "description": "Zwiększa świadomość skutków jednostronnych środków przymusu.",
+      "url": ""
+    },
+    {
+      "date": "12-04",
+      "title": "Międzynarodowy Dzień Banków (ONZ)",
+      "description": "Docenia rolę banków w zrównoważonym rozwoju.",
+      "url": ""
+    },
+    {
+      "date": "12-05",
+      "title": "Międzynarodowy Dzień Wolontariuszy na rzecz Rozwoju Gospodarczego i Społecznego (ONZ)",
+      "description": "Świętuje wolontariuszy i ich wkład w rozwój.",
+      "url": ""
+    },
+    {
+      "date": "12-05",
+      "title": "Światowy Dzień Gleby (ONZ)",
+      "description": "Zwiększa świadomość zdrowych gleb i zrównoważonego zarządzania glebą.",
+      "url": ""
+    },
+    {
+      "date": "12-07",
+      "title": "Międzynarodowy Dzień Lotnictwa Cywilnego (ONZ)",
+      "description": "Podkreśla rolę lotnictwa cywilnego w globalnej łączności.",
+      "url": ""
+    },
+    {
+      "date": "12-09",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Korupcji (ONZ)",
+      "description": "Zwiększa świadomość korupcji i sposobów jej zwalczania.",
+      "url": ""
+    },
+    {
+      "date": "12-09",
+      "title": "Międzynarodowy Dzień Upamiętnienia i Godności Ofiar Zbrodni Ludobójstwa oraz Zapobiegania tej Zbrodni (ONZ)",
+      "description": "Czci ofiary ludobójstwa i promuje prewencję.",
+      "url": ""
+    },
+    {
+      "date": "12-10",
+      "title": "Dzień Praw Człowieka (ONZ, UNESCO)",
+      "description": "Upamiętnia przyjęcie Powszechnej Deklaracji Praw Człowieka.",
+      "url": ""
+    },
+    {
+      "date": "12-11",
+      "title": "Międzynarodowy Dzień Gór (ONZ)",
+      "description": "Zwiększa świadomość znaczenia gór.",
+      "url": ""
+    },
+    {
+      "date": "12-12",
+      "title": "Międzynarodowy Dzień Neutralności (ONZ)",
+      "description": "Promuje neutralność jako narzędzie pokoju i dialogu.",
+      "url": ""
+    },
+    {
+      "date": "12-12",
+      "title": "Międzynarodowy Dzień Powszechnego Ubezpieczenia Zdrowotnego (ONZ)",
+      "description": "Promuje dostęp do podstawowych usług zdrowotnych dla wszystkich.",
+      "url": ""
+    },
+    {
+      "date": "12-14",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Kolonializmowi we Wszystkich Jego Formach i Przejawach (ONZ)",
+      "description": "Zwiększa świadomość kolonializmu i jego trwałych skutków.",
+      "url": ""
+    },
+    {
+      "date": "12-15",
+      "title": "Światowy Dzień Rodziny Języków Tureckich (ONZ)",
+      "description": "Świętuje rodzinę języków tureckich i różnorodność językową.",
+      "url": ""
+    },
+    {
+      "date": "12-18",
+      "title": "Dzień Języka Arabskiego (ONZ)",
+      "description": "Świętuje język arabski i wielojęzyczność w Narodach Zjednoczonych.",
+      "url": ""
+    },
+    {
+      "date": "12-18",
+      "title": "Międzynarodowy Dzień Migrantów (ONZ, UNESCO)",
+      "description": "Docenia wkład i prawa migrantów.",
+      "url": ""
+    },
+    {
+      "date": "12-18",
+      "title": "Światowy Dzień Języka Arabskiego (UNESCO)",
+      "description": "Świętuje język arabski i wielojęzyczność.",
+      "url": ""
+    },
+    {
+      "date": "12-19",
+      "title": "Międzynarodowy Dzień Uznania dla Kobiet Szukających Osób Zaginionych (ONZ)",
+      "description": "Docenia kobiety poszukujące osób zaginionych.",
+      "url": ""
+    },
+    {
+      "date": "12-20",
+      "title": "Międzynarodowy Dzień Solidarności Ludzkiej (ONZ)",
+      "description": "Promuje solidarność i współpracę między narodami.",
+      "url": ""
+    },
+    {
+      "date": "12-21",
+      "title": "Światowy Dzień Koszykówki (ONZ)",
+      "description": "Świętuje koszykówkę i jej wpływ społeczny.",
+      "url": ""
+    },
+    {
+      "date": "12-21",
+      "title": "Światowy Dzień Medytacji (ONZ)",
+      "description": "Promuje medytację dla dobrostanu i wewnętrznego pokoju.",
+      "url": ""
+    },
+    {
+      "date": "12-24",
+      "title": "Międzynarodowy Dzień Przeciwdziałania Cyberprzestępczości (ONZ)",
+      "description": "Zwiększa świadomość cyberprzestępczości i bezpieczeństwa w internecie.",
+      "url": ""
+    },
+    {
+      "date": "12-27",
+      "title": "Międzynarodowy Dzień Przygotowania na Epidemie (ONZ)",
+      "description": "Promuje przygotowanie na epidemie i pandemie.",
+      "url": ""
+    }
+  ]
+}

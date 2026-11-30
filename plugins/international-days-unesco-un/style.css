@@ -1,0 +1,58 @@
+.id-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.id-heading {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.id-day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+/*  padding: 8px; */
+  border-radius: 8px;
+/*  background: var(--bg-hover); */
+}
+
+.id-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.id-title,
+.id-link {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.id-link {
+  text-decoration: none;
+}
+
+.id-link:hover {
+  text-decoration: underline;
+}
+
+.id-description {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.degoog-panel--stack-item, .sidebar-panel:not([class~="degoog-panel"]), .results-slot-panel:not([class~="degoog-panel"]) {
+  margin-bottom: 0;
+}
