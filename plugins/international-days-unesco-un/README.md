@@ -5,10 +5,10 @@ A degoog plugin that displays the UNESCO and United Nations international day(s)
 ## Features
 
 - Displays today’s international days.
-- Supports UNESCO and/or United Nations days.
+- Supports UNESCO and United Nations days and weeks.
 - Supports multiple languages: English, French, Spanish, Italian, and Polish.
 - Lets users choose the display language in the plugin settings.
-- Can be displayed above, below the sidebar or in the knowledge panel.
+- Can be displayed above/below the sidebar or in the knowledge panel.
 
 ## Configuration
 
