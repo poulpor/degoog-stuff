@@ -8,7 +8,7 @@ You can also place one or more videos in degoog’s `/data/animated_background/m
 
 ## Features
 
-- Displays a looping, muted MP4 video on the degoog home page
+- Displays a looping, muted video on the degoog home page
 - Downloads the video once and caches it locally. Entering another video url replaces the local mp4 file.
 - Optional bottom gradient for better readability
 - Supports direct MP4 URLs
