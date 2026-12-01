@@ -1,8 +1,10 @@
 # Animated Background for degoog
 
-A plugin that displays an animated MP4 video (or MP4/WEBM if locally stored) as the main home page background.
+A plugin that displays an MP4 video (or MP4/WEBM if locally stored) as the main home page background.
 
 The video is downloaded once, cached locally, and served by the plugin. An optional gradient can improve readability of FreshRSS plugin over the background.
+
+Or, place one or more videos in degoog’s `/data/animated_background/my_live_wallpapers` folder. With multiple videos, you can shuffle between them randomly after a timed delay. To switch to this local option, you must clear the remote video field.
 
 ## Features
 
@@ -13,11 +15,6 @@ The video is downloaded once, cached locally, and served by the plugin. An optio
 - Maximum video size: 20 MB
 - **Local and private-network URLs are not allowed.**
 - One or more Local video(s) can be stored in a dedicated folder, shuffle between them randomly after a defined time.
-
-
-## Local video hosting
-
-Place one or more videos in degoog’s `/data/animated_background/my_live_wallpapers` folder. With multiple videos, you can shuffle between them randomly after a timed delay. To switch to this local option, you must clear the remote video field.
 
 ## Cache
 
