@@ -4,7 +4,7 @@ A plugin that displays an MP4 video (or MP4/WEBM if locally stored) as the main 
 
 The video is downloaded once, cached locally, and served by the plugin. An optional gradient can improve readability of FreshRSS plugin over the background.
 
-You can also place one or more videos in degoog’s `/data/animated_background/my_live_wallpapers` folder. With multiple videos, you can shuffle between them randomly after a timed delay. To switch to this local option, you must clear the remote video field.
+You can also place one or more videos in degoog’s `/data/animated_background/my_live_wallpapers` folder. With multiple videos, you can shuffle between them randomly after a timed delay. **To switch to this local option, you must clear the remote video field**.
 
 ## Features
 
