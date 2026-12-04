@@ -1,44 +1,23 @@
-.id-panel {
+.id-days {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.id-heading {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
 }
 
 .id-day {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-/*  padding: 8px; */
-  border-radius: 8px;
-/*  background: var(--bg-hover); */
+  gap: 0.25rem;
+  padding: 0.5rem 0;
 }
 
 .id-badge {
   align-self: flex-start;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-}
-
-.id-title,
-.id-link {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--text-primary);
+  font-size: 0.75rem;
+  opacity: 0.75;
 }
 
 .id-link {
+  color: inherit;
   text-decoration: none;
 }
 
@@ -48,11 +27,71 @@
 
 .id-description {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.id-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+.results-slot-panel-title.id-days-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
 }
 
-.degoog-panel--stack-item, .sidebar-panel:not([class~="degoog-panel"]), .results-slot-panel:not([class~="degoog-panel"]) {
-  margin-bottom: 0;
+.results-slot-panel-title.id-days-title .accordion-chevron {
+  transition: transform 0.2s ease;
+}
+
+.degoog-accordion:not(.open) .accordion-chevron {
+  transform: rotate(-90deg);
+}
+.results-slot-panel[data-slot="international-days-unesco-un-slot"] .degoog-panel--slot-body-padded {
+  padding-top: 0rem !important; /* Utilisez !important si nécessaire pour outrepasser les styles existants */
+  padding-bottom: 0rem !important;
+}
+[data-slot="international-days-unesco-un-slot"]
+  .results-slot-panel-title {
+  display: none;
+}
+
+[data-slot="international-days-unesco-un-slot"] {
+  order: -2;
+}
+.results-slot-panel[data-slot="international-days-unesco-un-slot"] .degoog-accordion-toggle {
+  padding: 0.5rem 0rem;
+}
+
+/* Panel smooth animation */
+.degoog-accordion > .degoog-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+
+.degoog-accordion.open > .degoog-accordion-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+.degoog-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.accordion-chevron {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.degoog-accordion:not(.open) .accordion-chevron {
+  transform: rotate(-90deg);
 }
