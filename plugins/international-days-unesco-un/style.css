@@ -41,13 +41,14 @@
   justify-content: space-between;
   cursor: pointer;
 }
-
 .results-slot-panel-title.id-days-title .accordion-chevron {
   transition: transform 0.2s ease;
 }
-
 .degoog-accordion:not(.open) .accordion-chevron {
-  transform: rotate(-90deg);
+  transform: rotate(0deg);
+}
+.degoog-accordion.open .accordion-chevron {
+  transform: rotate(180deg);
 }
 .results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] .degoog-panel--slot-body-padded {
   padding-top: 0rem !important; /* Utilisez !important si nécessaire pour outrepasser les styles existants */
@@ -90,8 +91,4 @@
 
 .accordion-chevron {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.degoog-accordion:not(.open) .accordion-chevron {
-  transform: rotate(-90deg);
 }
