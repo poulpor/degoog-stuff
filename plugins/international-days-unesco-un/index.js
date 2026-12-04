@@ -8,7 +8,16 @@ const DEFAULT_LANGUAGE = "en";
 const DEFAULT_POSITION = "above-sidebar";
 const DEFAULT_PANEL_ORDER = -2;
 
-const LANGUAGE_IDS = ["en", "fr", "es", "it", "pl"];
+const LANGUAGE_IDS = ["en", "en-US", "fr", "es", "it", "pl"];
+
+const LOCALE_FILES = {
+  en: "locales/en.json",
+  "en-US": "locales/en.json",
+  fr: "locales/fr.json",
+  es: "locales/es.json",
+  it: "locales/it.json",
+  pl: "locales/pl.json",
+};
 
 const SETTINGS_SCHEMA = [
   {
@@ -55,6 +64,7 @@ function getTodayKey(date = new Date()) {
 function formatToday(language, date = new Date()) {
   const localeMap = {
     en: "en-GB",
+    "en-US": "en-US",
     fr: "fr-FR",
     es: "es-ES",
     it: "it-IT",
@@ -144,11 +154,11 @@ export const slot = {
 
     for (const language of LANGUAGE_IDS) {
       try {
-        const raw = await ctx.readFile(`locales/${language}.json`);
+        const raw = await ctx.readFile(LOCALE_FILES[language]);
         locales[language] = JSON.parse(raw);
       } catch (error) {
         console.error(
-          `[international-days] Unable to read locales/${language}.json:`,
+          `[international-days] Unable to read ${LOCALE_FILES[language]}:`,
           error
         );
       }
