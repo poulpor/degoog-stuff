@@ -1,10 +1,12 @@
 let locales = {};
 let settings = {
   language: "en",
+  panelOrder: -2,
 };
 
 const DEFAULT_LANGUAGE = "en";
-const DEFAULT_POSITION = "knowledge-panel";
+const DEFAULT_POSITION = "above-sidebar";
+const DEFAULT_PANEL_ORDER = -2;
 
 const LANGUAGE_IDS = ["en", "fr", "es", "it", "pl"];
 
@@ -18,12 +20,26 @@ const SETTINGS_SCHEMA = [
     description:
       "Language used for the panel title, labels, and international-day descriptions.",
   },
+  {
+    key: "panelOrder",
+    label: "Panel order",
+    type: "number",
+    default: DEFAULT_PANEL_ORDER,
+    description:
+      "CSS order used to position the panel within the sidebar. Lower values appear first.",
+  },
 ];
 
 function applySettings(saved = {}) {
   settings.language = LANGUAGE_IDS.includes(saved.language)
     ? saved.language
     : DEFAULT_LANGUAGE;
+
+  const order = Number(saved.panelOrder);
+
+  settings.panelOrder = Number.isFinite(order)
+    ? order
+    : DEFAULT_PANEL_ORDER;
 }
 
 function getLocale(language) {
@@ -161,23 +177,62 @@ export const slot = {
 
     const days = getDaysForToday(language);
 
-    if (days.length === 0) {
-      return { html: "" };
+    const today = formatToday(language);
+    const dateHeading = (locale.heading ?? "").replace("{date}", today);
+
+    const count = days.length;
+
+    let countLabel;
+
+    if (count === 0) {
+      countLabel = locale.noCelebration ?? "";
+    } else if (count === 1) {
+      countLabel = (locale.countOne ?? "1 international day")
+        .replace("{count}", "1");
+    } else {
+      countLabel = (locale.countMany ?? "{count} international days")
+        .replace("{count}", String(count));
     }
 
-    const today = formatToday(language);
-    const heading = (locale.heading ?? "").replace("{date}", today);
+    const separator = locale.titleSeparator ?? " · ";
 
-    const items = days
-      .map((day) => buildDayHtml(day, locale))
-      .join("");
+    const heading = countLabel
+      ? `${dateHeading}${separator}${countLabel}`
+      : dateHeading;
+
+    const items = days.length
+      ? days
+          .map((day) => buildDayHtml(day, locale))
+          .join("")
+      : `<p class="id-empty">${escapeHtml(locale.noCelebration ?? "")}</p>`;
 
     return {
-      title: locale.panelTitle,
+      title: "",
       html: `
-        <div class="id-panel">
-          <div class="id-heading">${escapeHtml(heading)}</div>
-          ${items}
+        <div
+          class="id-days"
+          data-title="${escapeHtml(heading)}"
+          data-order="${settings.panelOrder}"
+        >
+          <div class="degoog-accordion">
+            <button
+              type="button"
+              class="degoog-accordion-toggle"
+              aria-expanded="false"
+            >
+              <span>${escapeHtml(heading)}</span>
+              <i
+                class="fa-solid fa-chevron-down accordion-chevron"
+                aria-hidden="true"
+              ></i>
+            </button>
+
+            <div class="degoog-accordion-body">
+              <div class="degoog-accordion-inner">
+                ${items}
+              </div>
+            </div>
+          </div>
         </div>
       `,
     };
