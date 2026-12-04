@@ -15,7 +15,8 @@ A degoog plugin that displays the UNESCO and United Nations international day(s)
 
 In the plugin settings, choose the display language:
 
-- `en`: English
+- `en`: English (United Kingdom)
+- `en-US`: English (United States)
 - `fr`: Français
 - `es`: Español
 - `it`: Italiano
