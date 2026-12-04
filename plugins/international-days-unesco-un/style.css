@@ -49,19 +49,19 @@
 .degoog-accordion:not(.open) .accordion-chevron {
   transform: rotate(-90deg);
 }
-.results-slot-panel[data-slot="international-days-unesco-un-slot"] .degoog-panel--slot-body-padded {
+.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] .degoog-panel--slot-body-padded {
   padding-top: 0rem !important; /* Utilisez !important si nécessaire pour outrepasser les styles existants */
   padding-bottom: 0rem !important;
 }
-[data-slot="international-days-unesco-un-slot"]
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
   .results-slot-panel-title {
   display: none;
 }
 
-[data-slot="international-days-unesco-un-slot"] {
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] {
   order: -2;
 }
-.results-slot-panel[data-slot="international-days-unesco-un-slot"] .degoog-accordion-toggle {
+.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] .degoog-accordion-toggle {
   padding: 0.5rem 0rem;
 }
 
