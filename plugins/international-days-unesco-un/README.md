@@ -22,7 +22,7 @@ In the plugin settings, choose the display language:
 - `it`: Italiano
 - `pl`: Polski
 
-The default language is English.
+The default language is English (United Kingdom).
 
 You can also choose the panel order, which uses the CSS `order` property to position the panel within the sidebar.
 
