@@ -1,7 +1,10 @@
 {
   "panelTitle": "",
-  "heading": "Dziś, {date}, międzynarodowy dzień",
-  "searchTooltip": "Wyszukaj ten międzynarodowy dzień",
+  "heading": "Dziś, {date}",
+  "countOne": "1 celebracja",
+  "countMany": "{count} celebracja",
+  "noCelebration": "Brak celebracji",
+  "titleSeparator": " · ",
   "days": [
     {
       "date": "01-04",

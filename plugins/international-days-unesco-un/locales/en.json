@@ -1,7 +1,12 @@
 {
   "panelTitle": "",
-  "heading": "Today, {date}, international day",
+  "heading": "Today, {date}",
+  "countOne": "1 celebration",
+  "countMany": "{count} celebrations",
+  "noCelebration": "No celebration",
+  "titleSeparator": " · ",
   "searchTooltip": "Search for this international day",
+  "badge": "",
   "days": [
     {
       "date": "01-04",

@@ -1,7 +1,11 @@
 {
-  "panelTitle": "Día internacional",
-  "heading": "Hoy, {date}: día internacional",
-  "searchTooltip": "Buscar este día internacional",
+  "panelTitle": "",
+  "heading": "Hoy, {date}",
+  "countOne": "1 celebración",
+  "countMany": "{count} celebración",
+  "noCelebration": "No celebración",
+  "titleSeparator": " · ",
+  "badge": "",
   "days": [
     {
       "date": "01-04",
