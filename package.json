@@ -20,6 +20,14 @@
       "type": "command"
     },
     {
+      "path": "plugins/notification-center",
+      "name": "notification-center",
+      "description": "Adds a notification icon to the main and results pages for plugin updates, proxy status, and custom Degoog API monitors.",
+      "version": "0.1.0",
+	  "minDegoogVersion": "1.3.0",
+      "type": "command"
+    }
+    {
       "path": "plugins/international-days-unesco-un",
       "name": "International Days from Unesco and the United Nations",
       "description": "Displays today's UNESCO and United Nations international days in the sidebar.",
