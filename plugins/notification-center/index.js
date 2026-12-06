@@ -33,7 +33,7 @@ export default {
           threshold: "true",
           valueUnit: "raw",
           severity: "danger",
-          showDetails: "NameValue",
+          showDetails: "NameValueEndpoint",
           linkUrl: "/settings",
           checkDelaySeconds: "0",
           retries: "0",
