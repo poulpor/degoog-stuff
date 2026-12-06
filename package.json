@@ -26,7 +26,7 @@
       "version": "0.1.0",
 	  "minDegoogVersion": "1.3.0",
       "type": "command"
-    }
+    },
     {
       "path": "plugins/international-days-unesco-un",
       "name": "International Days from Unesco and the United Nations",
