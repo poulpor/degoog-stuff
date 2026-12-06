@@ -78,6 +78,7 @@ Available conditions:<br>
 | `==` | Equal to |
 | `!=` | Not equal to |
 
+Use `always` for informational monitors, such as displaying a value after each check. For alert-based monitors, use one of the comparison conditions with an `Alert value`.
 <br>
 To be alerted when `ok` becomes `false`:
 
