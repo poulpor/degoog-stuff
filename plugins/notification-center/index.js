@@ -23,6 +23,22 @@ export default {
       type: "list",
       addLabel: "+ Add API monitor",
       default: JSON.stringify([
+      	{
+          label: "degoog is unhealthy",
+          endpoint:
+            "/health",
+          method: "GET",
+          jsonPath: "ok",
+          operator: "!=",
+          threshold: "true",
+          valueUnit: "raw",
+          severity: "danger",
+          showDetails: "NameValue",
+          linkUrl: "/settings",
+          checkDelaySeconds: "0",
+          retries: "0",
+          intervalMinutes: "30",
+        },
         {
           label: "FlareSolverr instance is unreachable",
           endpoint:
