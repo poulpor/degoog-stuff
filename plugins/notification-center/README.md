@@ -126,7 +126,7 @@ In this example, the alert triggers when the value exceeds 1073741824 bytes (1 G
 | `count` | display a number with thousand separators. |
 
 <br>
-This setting is useful for readability only. It does not affect when an alert is created, its severity, retries, or notification dismissal.
+This setting is useful for readability only. It does not affect when an alert is created, its severity, retries, or notification dismissal.<br>
 
 **Notification details**<br>This setting controls the amount of information displayed for an API-monitor notification. It is a display option only: it does not affect whether an alert is created, its severity, or its retry behavior.
 | Option | Notification title | Description line |
