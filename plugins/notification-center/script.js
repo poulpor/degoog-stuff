@@ -1,0 +1,1019 @@
+const ITEMS_API = "/api/store/items";
+const REFRESH_API = "/api/store/repos/refresh";
+const GENERAL_SETTINGS_API = "/api/settings/general";
+const PROXY_PING_API = "/api/settings/proxy-ping";
+
+const API_MONITORS_API = `/api/plugin/${__PLUGIN_ID__}/api-monitors`;
+
+const API_MONITOR_STATE_KEY = "degoogApiMonitorState";
+const API_MONITOR_LOCK_KEY = "degoogApiMonitorLock";
+
+const API_MONITOR_LOCK_TTL_MS = 30 * 1000; // 30 seconds
+const API_MONITOR_MIN_DELAY_MS = 1000; // 1 second
+const API_MONITOR_MAX_DELAY_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+const STORE_URL = "/settings/store";
+const PROXY_SETTINGS_URL = "/settings/server";
+
+const LAUNCHER_ID = "notification-center-launcher";
+const PANEL_ID = "notification-center-panel";
+
+const CHECK_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+const REFRESH_INTERVAL_MS = 1 * 60 * 60 * 1000; // 1 hour
+const REFRESH_KEY = "degoogLastStoreRefresh";
+
+const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
+const MIN_API_MONITOR_INTERVAL_MS = 60 * 1000; // 1 minute
+const MAX_API_MONITOR_RETRIES = 5;
+
+const BELL_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a6 6 0 0 0-6 6v3.586l-1.707 1.707A1 1 0 0 0 5 15h14a1 1 0 0 0 .707-1.707L18 11.586V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>`;
+
+const _escapeHtml = (value) => {
+  const container = document.createElement("div");
+  container.textContent = value == null ? "" : String(value);
+  return container.innerHTML;
+};
+
+const _hostOnly = (raw) => {
+  try {
+    return new URL(raw).host;
+  } catch {
+    return "unknown proxy";
+  }
+};
+
+const _sleep = (milliseconds) =>
+  new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+const _formatValue = (value, unit) => {
+  const numericValue = Number(value);
+
+  if (!Number.isFinite(numericValue)) {
+    return value == null ? "" : String(value);
+  }
+
+  switch (unit) {
+    case "MiB":
+      return `${(numericValue / (1024 * 1024)).toFixed(1)} MiB`;
+
+    case "GiB":
+      return `${(numericValue / (1024 * 1024 * 1024)).toFixed(2)} GiB`;
+
+    case "ms":
+      return `${numericValue.toLocaleString()} ms`;
+
+    case "s":
+      return `${numericValue.toLocaleString()} s`;
+
+    case "min":
+      return `${(numericValue / 60).toFixed(1)} min`;
+
+    case "hours":
+      return `${(numericValue / 3600).toFixed(1)} h`;
+
+    case "percent":
+      return `${numericValue.toLocaleString()}%`;
+
+    case "fractionToPercent":
+      return `${(numericValue * 100).toFixed(1)}%`;
+
+    case "count":
+      return numericValue.toLocaleString();
+
+    default:
+      return String(value);
+  }
+};
+
+let notifications = [];
+let pluginUpdateCount = 0;
+let proxyDownHosts = [];
+
+let apiMonitors = [];
+let apiMonitorAlerts = [];
+
+let launcherButton = null;
+let panelElement = null;
+let wrapperElement = null;
+
+let apiMonitorTimer = null;
+let apiMonitorChecking = false;
+
+// Access state: the bell stays hidden until a protected route answers OK.
+let accessGranted = false;
+let sawUnauthorized = false;
+let sawAuthorized = false;
+
+function _readDegoogAuth() {
+  const authenticated = window.__DEGOOG_AUTH__?.authenticated;
+
+  if (authenticated === true) {
+    sawAuthorized = true;
+  } else if (authenticated === false) {
+    sawUnauthorized = true;
+  }
+}
+
+function _trackAuth(response) {
+  if (response.status === 401 || response.status === 403) {
+    sawUnauthorized = true;
+  } else if (response.ok) {
+    sawAuthorized = true;
+  }
+}
+
+function _applyVisibility() {
+  if (!wrapperElement) return;
+
+  wrapperElement.style.display = accessGranted ? "" : "none";
+
+  if (!accessGranted) {
+    _closePanel();
+  }
+}
+
+function _updateAccess() {
+  if (sawUnauthorized) {
+    accessGranted = false;
+  } else if (sawAuthorized) {
+    accessGranted = true;
+  }
+  // Otherwise (network errors only), keep the previous state.
+
+  _applyVisibility();
+}
+
+function _removeBadge() {
+  if (!launcherButton) return;
+  const badge = launcherButton.querySelector(".notification-center-badge");
+  if (badge) badge.remove();
+}
+
+function _renderBadge() {
+  if (!launcherButton) return;
+
+  const totalCount = notifications.reduce(
+    (total, notification) => total + (notification.count || 0),
+    0
+  );
+
+  if (totalCount <= 0) {
+    _removeBadge();
+    launcherButton.setAttribute("aria-label", "Notifications");
+    launcherButton.title = "Notifications";
+    return;
+  }
+
+  const label =
+    totalCount === 1 ? "1 notification" : `${totalCount} notifications`;
+
+  let badge = launcherButton.querySelector(".notification-center-badge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "notification-center-badge";
+    launcherButton.appendChild(badge);
+  }
+
+  badge.textContent = totalCount > 99 ? "99+" : String(totalCount);
+  launcherButton.setAttribute("aria-label", label);
+  launcherButton.title = label;
+}
+
+function _notificationHtml(notification) {
+  const icon = notification.icon || "fa-circle-info";
+  const severity = notification.severity || "info";
+
+  return `
+    <div class="notification-center-entry">
+      <a
+        class="notification-center-item notification-center-item-${_escapeHtml(severity)}"
+        href="${_escapeHtml(notification.url)}"
+      >
+        <span class="notification-center-item-icon">
+          <i class="fa-solid ${_escapeHtml(icon)}" aria-hidden="true"></i>
+        </span>
+        <span class="notification-center-item-content">
+          <span class="notification-center-item-title">
+            ${_escapeHtml(notification.title)}
+          </span>
+          ${
+            notification.description
+              ? `<span class="notification-center-item-description">
+                  ${_escapeHtml(notification.description)}
+                </span>`
+              : ""
+          }
+        </span>
+      </a>
+      <button
+        type="button"
+        class="notification-center-item-dismiss"
+        data-notification-id="${_escapeHtml(notification.id)}"
+        aria-label="Dismiss notification"
+        title="Dismiss notification"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  `;
+}
+
+function _panelHtml() {
+  const header = `
+    <div class="notification-center-header">
+      <span class="notification-center-title">Notifications</span>
+    </div>
+  `;
+
+  if (notifications.length === 0) {
+    return `${header}<div class="notification-center-empty">No notifications.</div>`;
+  }
+
+  return `
+    ${header}
+    <div class="notification-center-list">
+      ${notifications.map(_notificationHtml).join("")}
+    </div>
+  `;
+}
+
+function _renderPanel() {
+  if (!panelElement) return;
+  panelElement.innerHTML = _panelHtml();
+}
+
+function _dismissNotification(event) {
+  const button = event.target.closest(".notification-center-item-dismiss");
+
+  if (!button) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const notificationId = button.getAttribute("data-notification-id");
+
+  notifications = notifications.filter(
+    (notification) => notification.id !== notificationId
+  );
+
+  _renderPanel();
+  _renderBadge();
+}
+
+function _buildNotifications() {
+  const items = [];
+
+  if (pluginUpdateCount > 0) {
+    items.push({
+      id: "plugin-updates",
+      type: "plugin-updates",
+      count: pluginUpdateCount,
+      title:
+        pluginUpdateCount === 1
+          ? "1 plugin update available"
+          : `${pluginUpdateCount} plugin updates available`,
+      description: "Open the plugin store to review available updates.",
+      url: STORE_URL,
+      icon: "fa-circle-arrow-up",
+      severity: "info",
+    });
+  }
+
+  if (proxyDownHosts.length > 0) {
+    const shown = proxyDownHosts.slice(0, 3).join(", ");
+    const extra =
+      proxyDownHosts.length > 3
+        ? ` +${proxyDownHosts.length - 3} more`
+        : "";
+
+    items.push({
+      id: "proxy-unavailable",
+      type: "proxy-status",
+      count: proxyDownHosts.length,
+      title:
+        proxyDownHosts.length === 1
+          ? "1 proxy is unavailable"
+          : `${proxyDownHosts.length} proxies are unavailable`,
+      description: `${shown}${extra}`,
+      url: PROXY_SETTINGS_URL,
+      icon: "fa-triangle-exclamation",
+      severity: "warning",
+    });
+  }
+
+  apiMonitorAlerts.forEach((alert) => {
+    const rawValue =
+      alert.value === null || alert.value === undefined
+        ? alert.reason || "unavailable"
+        : alert.value;
+
+    const value = _formatValue(rawValue, alert.valueUnit || "raw");
+
+    let title = alert.label;
+    let description = "";
+
+    if (alert.showDetails !== "Name") {
+      title = `${alert.label}: ${value}`;
+    }
+
+    if (
+      alert.showDetails === "NameValueEndpoint" ||
+      alert.showDetails === "NameValueEndpointCondition"
+    ) {
+      description = alert.endpoint;
+    }
+
+    if (alert.showDetails === "NameValueEndpointCondition") {
+      const condition = alert.reason
+        ? alert.reason
+        : `${_formatValue(alert.value, alert.valueUnit || "raw")} ${alert.operator} ${_formatValue(alert.threshold, alert.valueUnit || "raw")}`;
+
+      description = `${alert.endpoint} — ${condition}`;
+    }
+
+    items.push({
+      id: alert.id,
+      type: "api-monitor",
+      count: 1,
+      title,
+      description,
+      url: alert.linkUrl || "/settings",
+      icon: "fa-gauge-high",
+      severity: alert.severity || "warning",
+    });
+  });
+
+  notifications = items;
+}
+
+async function _refreshReposIfDue() {
+  const last = Number(localStorage.getItem(REFRESH_KEY) || 0);
+
+  if (Date.now() - last < REFRESH_INTERVAL_MS) return;
+
+  // The timestamp is saved before the request to prevent duplicates across tabs.
+  localStorage.setItem(REFRESH_KEY, String(Date.now()));
+
+  try {
+    const response = await fetch(REFRESH_API, {
+      method: "POST",
+      credentials: "same-origin",
+    });
+
+    _trackAuth(response);
+
+    if (response.status === 401 || response.status === 403) {
+      // Not authenticated or not authorized: not a completed refresh.
+      localStorage.setItem(REFRESH_KEY, String(last));
+      console.warn(
+        "[NotificationCenter] refresh not authorized:",
+        response.status
+      );
+      return;
+    }
+
+    if (!response.ok) {
+      // Temporary failure: retry on the next page load.
+      localStorage.setItem(REFRESH_KEY, String(last));
+      console.warn("[NotificationCenter] refresh failed:", response.status);
+    }
+  } catch (error) {
+    // Network or unexpected client-side failure: retry later.
+    localStorage.setItem(REFRESH_KEY, String(last));
+    console.warn("[NotificationCenter] refresh failed:", error);
+  }
+}
+
+async function _collectPluginUpdates() {
+  try {
+    const response = await fetch(ITEMS_API, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+
+    _trackAuth(response);
+
+    if (response.status === 401 || response.status === 403) {
+      pluginUpdateCount = 0;
+      return;
+    }
+
+    if (!response.ok) {
+      console.warn(
+        "[NotificationCenter] Store API unavailable:",
+        response.status
+      );
+      return;
+    }
+
+    const data = await response.json();
+    const items = Array.isArray(data?.items) ? data.items : [];
+
+    pluginUpdateCount = items.filter(
+      (item) => item.installed && item.updateAvailable
+    ).length;
+  } catch (error) {
+    console.warn("[NotificationCenter] plugin update check failed:", error);
+  }
+}
+
+async function _collectProxyStatus() {
+  try {
+    const settingsResponse = await fetch(GENERAL_SETTINGS_API, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+
+    _trackAuth(settingsResponse);
+
+    if (settingsResponse.status === 401 || settingsResponse.status === 403) {
+      proxyDownHosts = [];
+      return;
+    }
+
+    if (!settingsResponse.ok) {
+      console.warn(
+        "[NotificationCenter] general settings unavailable:",
+        settingsResponse.status
+      );
+      return;
+    }
+
+    const settings = await settingsResponse.json();
+
+    const urls =
+      settings?.proxyEnabled === true && typeof settings.proxyUrls === "string"
+        ? settings.proxyUrls
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter(Boolean)
+        : [];
+
+    if (urls.length === 0) {
+      proxyDownHosts = [];
+      return;
+    }
+
+    const pingResponse = await fetch(PROXY_PING_API, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ urls }),
+    });
+
+    if (pingResponse.status === 401 || pingResponse.status === 403) {
+      proxyDownHosts = [];
+      return;
+    }
+
+    if (!pingResponse.ok) {
+      console.warn(
+        "[NotificationCenter] proxy ping unavailable:",
+        pingResponse.status
+      );
+      return;
+    }
+
+    const data = await pingResponse.json();
+    const results = Array.isArray(data?.results) ? data.results : [];
+
+    const down = [];
+    urls.forEach((url, index) => {
+      const entry = results[index];
+      if (!entry || entry.ok !== true) {
+        down.push(_hostOnly(url));
+      }
+    });
+
+    proxyDownHosts = down;
+  } catch (error) {
+    console.warn("[NotificationCenter] proxy check failed:", error);
+  }
+}
+
+const _getPathValue = (object, path) => {
+  if (!path) return undefined;
+
+  return path
+    .split(".")
+    .reduce((value, key) => {
+      if (value == null) return undefined;
+
+      const match = key.match(/^(.+?)\[(\d+)\]$/);
+
+      if (match) {
+        return value[match[1]]?.[Number(match[2])];
+      }
+
+      return value[key];
+    }, object);
+};
+
+const _compare = (value, operator, threshold) => {
+  if (operator === "always") {
+    return true;
+  }
+
+  const numericValue = Number(value);
+  const numericThreshold = Number(threshold);
+
+  const bothNumeric =
+    Number.isFinite(numericValue) && Number.isFinite(numericThreshold);
+
+  switch (operator) {
+    case ">":
+      return bothNumeric
+        ? numericValue > numericThreshold
+        : String(value) > String(threshold);
+    case ">=":
+      return bothNumeric
+        ? numericValue >= numericThreshold
+        : String(value) >= String(threshold);
+    case "<":
+      return bothNumeric
+        ? numericValue < numericThreshold
+        : String(value) < String(threshold);
+    case "<=":
+      return bothNumeric
+        ? numericValue <= numericThreshold
+        : String(value) <= String(threshold);
+    case "==":
+      return String(value) === String(threshold);
+    case "!=":
+      return String(value) !== String(threshold);
+    default:
+      return false;
+  }
+};
+
+const _getMonitorId = (monitor) => {
+  const label = String(monitor.label || "").trim();
+  const endpoint = String(monitor.endpoint || "").trim();
+
+  return `${label}|${endpoint}`;
+};
+
+const _getMonitorInterval = (monitor) => {
+  const minutes = Number(monitor.intervalMinutes);
+
+  if (!Number.isFinite(minutes) || minutes <= 0) {
+    return DEFAULT_API_MONITOR_INTERVAL_MS;
+  }
+
+  return Math.max(minutes * 60 * 1000, MIN_API_MONITOR_INTERVAL_MS);
+};
+
+const _readMonitorState = () => {
+  try {
+    const state = JSON.parse(
+      localStorage.getItem(API_MONITOR_STATE_KEY) || "{}"
+    );
+
+    return state && typeof state === "object" ? state : {};
+  } catch {
+    return {};
+  }
+};
+
+const _saveMonitorState = (state) => {
+  localStorage.setItem(
+    API_MONITOR_STATE_KEY,
+    JSON.stringify(state)
+  );
+};
+
+const _readStoredApiMonitorAlerts = () => {
+  const state = _readMonitorState();
+
+  return Object.values(state)
+    .filter((entry) => entry?.alert)
+    .map((entry) => entry.alert);
+};
+
+const _acquireApiMonitorLock = () => {
+  const now = Date.now();
+
+  let lock = null;
+
+  try {
+    lock = JSON.parse(
+      localStorage.getItem(API_MONITOR_LOCK_KEY) || "null"
+    );
+  } catch {
+    lock = null;
+  }
+
+  if (
+    lock &&
+    Number.isFinite(lock.timestamp) &&
+    now - lock.timestamp < API_MONITOR_LOCK_TTL_MS
+  ) {
+    return false;
+  }
+
+  localStorage.setItem(
+    API_MONITOR_LOCK_KEY,
+    JSON.stringify({
+      tabId: `${Date.now()}-${Math.random()}`,
+      timestamp: now,
+    })
+  );
+
+  return true;
+};
+
+async function _checkMonitor(monitor) {
+  const endpoint = String(monitor.endpoint || "").trim();
+  const method = monitor.method === "POST" ? "POST" : "GET";
+
+  const showDetails =
+    [
+      "Name",
+      "NameValue",
+      "NameValueEndpoint",
+      "NameValueEndpointCondition"
+    ].includes(monitor.showDetails)
+      ? monitor.showDetails
+      : "NameValueEndpoint";
+
+  const valueUnit = monitor.valueUnit || "raw";
+
+  const linkUrl =
+    String(monitor.linkUrl || "/settings").trim() || "/settings";
+
+  const delaySeconds = Number(monitor.checkDelaySeconds);
+  const retryCount = Number(monitor.retries);
+
+  const delayMs =
+    Number.isFinite(delaySeconds) && delaySeconds > 0
+      ? delaySeconds * 1000
+      : 0;
+
+  const retries =
+    Number.isFinite(retryCount) && retryCount > 0
+      ? Math.min(Math.floor(retryCount), MAX_API_MONITOR_RETRIES)
+      : 0;
+
+  // Allow relative Degoog endpoints, including /healthz.
+  if (!endpoint.startsWith("/")) return null;
+
+  const performCheck = async () => {
+    try {
+      const response = await fetch(endpoint, {
+        method,
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+
+      _trackAuth(response);
+
+      if (!response.ok) {
+        return {
+          alert: true,
+          value: null,
+          reason: `HTTP ${response.status}`,
+        };
+      }
+
+      const data = await response.json();
+      const value = _getPathValue(data, monitor.jsonPath);
+
+      return {
+        alert: _compare(value, monitor.operator, monitor.threshold),
+        value,
+        reason: null,
+      };
+    } catch (error) {
+      return {
+        alert: true,
+        value: null,
+        reason: "Unreachable or invalid JSON",
+      };
+    }
+  };
+
+  let result = await performCheck();
+
+  for (let attempt = 0; attempt < retries && result.alert; attempt += 1) {
+    if (delayMs > 0) {
+      await _sleep(delayMs);
+    }
+
+    result = await performCheck();
+  }
+
+  if (!result.alert) return null;
+
+  return {
+    id: `${monitor.label}:${endpoint}`,
+    label: monitor.label || endpoint,
+    endpoint,
+    value: result.value,
+    threshold: monitor.threshold,
+    operator: monitor.operator,
+    severity: monitor.severity || "warning",
+    reason: result.reason,
+    linkUrl,
+    showDetails,
+    valueUnit,
+  };
+}
+
+const _scheduleNextApiMonitorCheck = () => {
+  if (apiMonitorTimer) {
+    clearTimeout(apiMonitorTimer);
+    apiMonitorTimer = null;
+  }
+
+  const state = _readMonitorState();
+  const now = Date.now();
+
+  const nextChecks = Object.values(state)
+    .map((entry) => Number(entry?.nextCheck || 0))
+    .filter((nextCheck) => nextCheck > now);
+
+  if (nextChecks.length === 0) return;
+
+  const nextCheck = Math.min(...nextChecks);
+  const delay = Math.min(
+    Math.max(nextCheck - now, API_MONITOR_MIN_DELAY_MS),
+    API_MONITOR_MAX_DELAY_MS
+  );
+
+  apiMonitorTimer = setTimeout(() => {
+    _collectApiMonitors();
+  }, delay);
+};
+
+async function _collectApiMonitors() {
+  if (apiMonitorChecking) return;
+
+  apiMonitorChecking = true;
+
+  try {
+    const configResponse = await fetch(API_MONITORS_API, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+
+    _trackAuth(configResponse);
+
+    if (configResponse.status === 401 || configResponse.status === 403) {
+      apiMonitors = [];
+      apiMonitorAlerts = [];
+      _saveMonitorState({});
+      _scheduleNextApiMonitorCheck();
+      return;
+    }
+
+    if (!configResponse.ok) {
+      apiMonitors = [];
+      apiMonitorAlerts = [];
+      _scheduleNextApiMonitorCheck();
+      return;
+    }
+
+    const configData = await configResponse.json();
+    apiMonitors = Array.isArray(configData?.monitors)
+      ? configData.monitors
+      : [];
+
+    const state = _readMonitorState();
+    const now = Date.now();
+
+    // Remove state entries for monitors that no longer exist.
+    const activeMonitorIds = new Set(
+      apiMonitors.map((monitor) => _getMonitorId(monitor))
+    );
+
+    Object.keys(state).forEach((monitorId) => {
+      if (!activeMonitorIds.has(monitorId)) {
+        delete state[monitorId];
+      }
+    });
+
+    const dueMonitors = apiMonitors
+      .slice(0, 10)
+      .filter((monitor) => {
+        const monitorId = _getMonitorId(monitor);
+        const interval = _getMonitorInterval(monitor);
+        const entry = state[monitorId] || {};
+        const nextCheck = Number(entry.nextCheck || 0);
+
+        return nextCheck <= now;
+      });
+
+    if (dueMonitors.length > 0 && _acquireApiMonitorLock()) {
+      await Promise.all(
+        dueMonitors.map(async (monitor) => {
+          const monitorId = _getMonitorId(monitor);
+          const interval = _getMonitorInterval(monitor);
+          const entry = state[monitorId] || {};
+
+          const alert = await _checkMonitor(monitor);
+
+          state[monitorId] = {
+            lastCheck: now,
+            nextCheck: now + interval,
+            alert: alert || null,
+          };
+        })
+      );
+    }
+
+    _saveMonitorState(state);
+
+    apiMonitorAlerts = _readStoredApiMonitorAlerts();
+  } catch (error) {
+    // Keep the last known alerts on a temporary network/configuration error.
+    apiMonitorAlerts = _readStoredApiMonitorAlerts();
+    console.warn("[NotificationCenter] API monitor check failed:", error);
+  } finally {
+    apiMonitorChecking = false;
+    _scheduleNextApiMonitorCheck();
+  }
+}
+
+let refreshInFlight = null;
+
+function _refreshNotifications() {
+  if (refreshInFlight) return refreshInFlight;
+
+  refreshInFlight = (async () => {
+    sawUnauthorized = false;
+    sawAuthorized = false;
+
+    // Optional browser-side display hint. The protected route remains the
+    // real access control.
+    _readDegoogAuth();
+
+    await _refreshReposIfDue();
+    await Promise.all([
+      _collectPluginUpdates(),
+      _collectProxyStatus(),
+      _collectApiMonitors(),
+    ]);
+
+    _updateAccess();
+    _buildNotifications();
+    _renderBadge();
+
+    if (panelElement && panelElement.style.display !== "none") {
+      _renderPanel();
+    }
+  })().finally(() => {
+    refreshInFlight = null;
+  });
+
+  return refreshInFlight;
+}
+
+async function _openPanel() {
+  if (!panelElement) return;
+
+  panelElement.style.display = "block";
+  _renderPanel();
+
+  await _refreshNotifications();
+
+  if (panelElement.style.display === "none") return;
+  _renderPanel();
+}
+
+function _closePanel() {
+  if (!panelElement) return;
+  panelElement.style.display = "none";
+}
+
+function _ensurePanel() {
+  if (panelElement) return panelElement;
+
+  const panel = document.createElement("div");
+  panel.id = PANEL_ID;
+  panel.className = "notification-center-panel ext-card";
+  panel.style.display = "none";
+  panelElement = panel;
+
+  document.addEventListener("click", (event) => {
+    if (!panelElement || panelElement.style.display === "none") return;
+    if (panelElement.contains(event.target)) return;
+    if (launcherButton && launcherButton.contains(event.target)) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest(".notification-center-item")
+    ) {
+      return;
+    }
+    _closePanel();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      panelElement &&
+      panelElement.style.display !== "none"
+    ) {
+      _closePanel();
+    }
+  });
+
+  panel.addEventListener("click", _dismissNotification);
+
+  return panel;
+}
+
+function _placeWrapper(target) {
+  if (!wrapperElement || !target || !target.parentElement) return;
+
+  const alreadyPlaced =
+    wrapperElement.parentElement === target.parentElement &&
+    wrapperElement.nextElementSibling === target;
+
+  if (alreadyPlaced) return;
+
+  // Keep the bell immediately before the gear, wherever other plugins move it.
+  target.parentElement.insertBefore(wrapperElement, target);
+}
+
+function _mountButton(settingsElement) {
+  if (document.getElementById(LAUNCHER_ID)) return;
+  if (!settingsElement.parentElement) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "notification-center-wrapper";
+  wrapperElement = wrapper;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.id = LAUNCHER_ID;
+  button.className = "header-link notification-center-launcher";
+  button.setAttribute("aria-label", "Notifications");
+  button.title = "Notifications";
+  button.innerHTML = BELL_ICON;
+
+  wrapper.appendChild(button);
+
+  const panel = _ensurePanel();
+  wrapper.appendChild(panel);
+
+  launcherButton = button;
+
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    if (panel.style.display === "none") {
+      _openPanel();
+    } else {
+      _closePanel();
+    }
+  });
+
+  _placeWrapper(settingsElement);
+  _applyVisibility();
+  _renderBadge();
+}
+
+function _findTarget() {
+  return (
+    document.getElementById("nav-settings-top") ||
+    document.getElementById("nav-settings-results")
+  );
+}
+
+function _init() {
+  _refreshNotifications();
+
+  const tryMount = () => {
+    const target = _findTarget();
+    if (!target) return;
+
+    if (!document.getElementById(LAUNCHER_ID)) {
+      _mountButton(target);
+    } else {
+      _placeWrapper(target);
+    }
+  };
+
+  tryMount();
+
+  const observer = new MutationObserver(tryMount);
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+
+  // Internal Degoog checks remain on a fixed cycle.
+  setInterval(_refreshNotifications, CHECK_INTERVAL_MS);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      _refreshNotifications();
+    }
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", _init, { once: true });
+} else {
+  _init();
+}
