@@ -1,4 +1,6 @@
 # Notification Center
+
+## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
 A degoog plugin that adds a notification bell next to the `/settings` "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors.
 It is implemented as a Bang plugin. Its client script injects the bell, notification panel, and monitoring scheduler into the degoog interface.
 
