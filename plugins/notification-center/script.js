@@ -19,7 +19,7 @@ const LAUNCHER_ID = "notification-center-launcher";
 const PANEL_ID = "notification-center-panel";
 
 const CHECK_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
-const REFRESH_INTERVAL_MS = 1 * 60 * 60 * 1000; // 1 hour
+const REFRESH_INTERVAL_MS = 3 * 60 * 60 * 1000; // 3 hour
 const REFRESH_KEY = "degoogLastStoreRefresh";
 
 const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
