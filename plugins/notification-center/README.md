@@ -29,7 +29,7 @@ The plugin also asks degoog to refresh its configured store repositories through
 | **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz`. |
 | **HTTP method** | The request method: `GET` or `POST`. |
 | **JSON path** | The JSON property to inspect, for example `ok`, `data.status`, or `items[0].updateAvailable`. |
-| **Condition** | The comparison operator: `>`, `>=`, `<`, `<=`, `==`, or `!=`. |
+| **Condition** | The comparison operator: `always`, `>`, `>=`, `<`, `<=`, `==`, or `!=`. |
 | **Alert value** | The value compared with the JSON value. |
 | **Display unit** | Optional cosmetic formatting for the value shown in the notification. |
 | **Severity** | The notification severity: `info`, `warning`, or `danger`. |
@@ -70,6 +70,7 @@ Available conditions:<br>
 
 | Condition | Meaning |
 |---|---|
+| `always` | Always create a notification, regardless of the returned value |
 | `>` | Greater than |
 | `>=` | Greater than or equal to |
 | `<` | Less than |
