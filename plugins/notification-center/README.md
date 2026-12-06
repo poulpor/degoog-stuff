@@ -10,7 +10,7 @@ It is implemented as a Bang plugin. Its client script injects the bell, notifica
 It reads the currently available store data through `/api/store/items` and shows a notification when an installed plugin has an update available.
 The plugin also asks degoog to refresh its configured store repositories through `/api/store/repos/refresh` at most once every 4 hours. The exact external Git requests and server-side caching behavior are managed by degoog.<br>
 -Local update check frequency: every 10 minutes.
--Store repository refresh frequency: at most every 6 hours.
+-Store repository refresh frequency: at most every 4 hours.
 
 
 **Unavailable proxies**: the plugin checks the status of the proxies configured in degoog.
