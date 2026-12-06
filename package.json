@@ -16,6 +16,7 @@
       "name": "Plugins Update Notifier",
 	  "description": "Adds a notification icon to the main and results pages to indicate when one or more updates are available for your installed plugins from the repositories.",
       "version": "1.0.9c",
+	  "minDegoogVersion": "1.0.0",
       "type": "command"
     },
     {
