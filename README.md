@@ -17,7 +17,7 @@ To use these plugins, install them via the degoog Store:
 | [**Plugins Update Notifier**](https://github.com/poulpor/degoog-stuff/blob/main/plugins/plugins-update-notifier) | Adds a notification icon next to the settings gear to indicate when updates are available for your installed plugins. |
 | [**Animated Background**](https://github.com/poulpor/degoog-stuff/blob/main/plugins/animated-background) | Displays a video as the main homepage background. |
 | [**International days Unesco / UN**](https://github.com/poulpor/degoog-stuff/blob/main/plugins/international-days-unesco-un) | Displays the UNESCO and United Nations international days for the current date. |
-
+| [**Plugins Update Notifier**](https://github.com/poulpor/degoog-stuff/blob/main/plugins/notification-center) | A degoog plugin that adds a notification bell next to the /settings "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors. |
 ## Technical Details
 
 ### Plugins Update Notifier
