@@ -53,7 +53,7 @@ export default {
           linkUrl: "/settings/transports",
           checkDelaySeconds: "5",
           retries: "1",
-          intervalMinutes: "10",
+          intervalMinutes: "30",
         },
         {
           label: " Lolcat 4play extension is unreachable",
@@ -69,7 +69,7 @@ export default {
           linkUrl: "/settings/transports",
           checkDelaySeconds: "5",
           retries: "1",
-          intervalMinutes: "10",
+          intervalMinutes: "30",
         },
         {
           label: "Indexer db size",
