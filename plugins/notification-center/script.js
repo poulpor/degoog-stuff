@@ -110,8 +110,12 @@ function _readDegoogAuth() {
 
   if (authenticated === true) {
     sawAuthorized = true;
+    accessGranted = true;
+    _applyVisibility();
   } else if (authenticated === false) {
     sawUnauthorized = true;
+    accessGranted = false;
+    _applyVisibility();
   }
 }
 
@@ -908,11 +912,13 @@ function _refreshNotifications() {
     sawUnauthorized = false;
     sawAuthorized = false;
 
-    // Optional browser-side display hint. The protected route remains the
-    // real access control.
+    // Fast client-side authentication hint. Protected plugin routes remain
+    // the real access control.
     _readDegoogAuth();
 
-    await _refreshReposIfDue();
+    // Do not block the first notification render on the Store repository refresh.
+    _refreshReposIfDue();
+
     await Promise.all([
       _collectPluginUpdates(),
       _collectProxyStatus(),
