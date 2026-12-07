@@ -1,6 +1,6 @@
 {
   "panelTitle": "",
-  "heading": "Today, {date}",
+  "heading": "{date}",
   "countOne": "1 celebration",
   "countMany": "{count} celebrations",
   "noCelebration": "No celebration",
@@ -82,7 +82,7 @@
     },
     {
       "date": "02-04",
-      "title": "✨🎉Happy birthday, dynacat!🥳🎂",
+      "title": "✨ߎ鈡ppy birthday, dynacat!ߥ㰟,
       "description": "On this glorious day in 2026, dynacat's repository was created!",
       "url": "https://github.com/Panonim/dynacat"
     },
@@ -190,7 +190,7 @@
     },
     {
       "date": "03-04",
-      "title": "✨🎉Happy birthday, degoog!🥳🎂",
+      "title": "✨ߎ鈡ppy birthday, degoog!ߥ㰟,
       "description": "On this glorious day in 2026, degoog's repository was created!",
       "url": "https://github.com/degoog-org/degoog"
     },
