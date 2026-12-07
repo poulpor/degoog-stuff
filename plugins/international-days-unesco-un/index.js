@@ -74,6 +74,7 @@ function formatToday(language, date = new Date()) {
   const formatter = new Intl.DateTimeFormat(localeMap[language] ?? "en-GB", {
     day: "numeric",
     month: "long",
+    year: "numeric",
   });
 
   return formatter.format(date);
