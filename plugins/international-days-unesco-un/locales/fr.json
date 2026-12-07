@@ -1,6 +1,6 @@
 {
   "panelTitle": "",
-  "heading": "Aujourd’hui, {date}",
+  "heading": "{date}",
   "countOne": "1 célébration",
   "countMany": "{count} célébrations",
   "noCelebration": "Aucune célébration",
