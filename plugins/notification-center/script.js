@@ -7,6 +7,7 @@ const API_MONITORS_API = `/api/plugin/${__PLUGIN_ID__}/api-monitors`;
 
 const API_MONITOR_STATE_KEY = "degoogApiMonitorState";
 const API_MONITOR_LOCK_KEY = "degoogApiMonitorLock";
+const DISMISSED_NOTIFICATIONS_KEY = "degoogDismissedNotifications";
 
 const API_MONITOR_LOCK_TTL_MS = 30 * 1000; // 30 seconds
 const API_MONITOR_MIN_DELAY_MS = 1000; // 1 second
@@ -19,7 +20,7 @@ const LAUNCHER_ID = "notification-center-launcher";
 const PANEL_ID = "notification-center-panel";
 
 const CHECK_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
-const REFRESH_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hour
+const REFRESH_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
 const REFRESH_KEY = "degoogLastStoreRefresh";
 
 const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
@@ -242,6 +243,47 @@ function _renderPanel() {
   panelElement.innerHTML = _panelHtml();
 }
 
+const _readDismissedNotifications = () => {
+  try {
+    const dismissed = JSON.parse(
+      localStorage.getItem(DISMISSED_NOTIFICATIONS_KEY) || "{}"
+    );
+
+    return dismissed && typeof dismissed === "object" ? dismissed : {};
+  } catch {
+    return {};
+  }
+};
+
+const _saveDismissedNotifications = (dismissed) => {
+  localStorage.setItem(
+    DISMISSED_NOTIFICATIONS_KEY,
+    JSON.stringify(dismissed)
+  );
+};
+
+const _isNotificationDismissed = (notificationId) => {
+  const dismissed = _readDismissedNotifications();
+  const until = Number(dismissed[notificationId] || 0);
+
+  return until > Date.now();
+};
+
+const _dismissNotificationUntil = (notificationId, until) => {
+  const dismissed = _readDismissedNotifications();
+
+  dismissed[notificationId] = until;
+
+  // Remove expired entries to keep localStorage small.
+  Object.keys(dismissed).forEach((id) => {
+    if (Number(dismissed[id] || 0) <= Date.now()) {
+      delete dismissed[id];
+    }
+  });
+
+  _saveDismissedNotifications(dismissed);
+};
+
 function _dismissNotification(event) {
   const button = event.target.closest(".notification-center-item-dismiss");
 
@@ -252,8 +294,31 @@ function _dismissNotification(event) {
 
   const notificationId = button.getAttribute("data-notification-id");
 
+  if (!notificationId) return;
+
+  const notification = notifications.find(
+    (item) => item.id === notificationId
+  );
+
+  let dismissUntil = Date.now() + CHECK_INTERVAL_MS;
+
+  if (notification?.type === "api-monitor") {
+    const monitorState = _readMonitorState();
+    const monitorEntry = monitorState[notificationId];
+
+    const nextCheck = Number(monitorEntry?.nextCheck || 0);
+
+    if (Number.isFinite(nextCheck) && nextCheck > Date.now()) {
+      dismissUntil = nextCheck;
+    } else {
+      dismissUntil = Date.now() + DEFAULT_API_MONITOR_INTERVAL_MS;
+    }
+  }
+
+  _dismissNotificationUntil(notificationId, dismissUntil);
+
   notifications = notifications.filter(
-    (notification) => notification.id !== notificationId
+    (item) => item.id !== notificationId
   );
 
   _renderPanel();
@@ -343,7 +408,9 @@ function _buildNotifications() {
     });
   });
 
-  notifications = items;
+  notifications = items.filter(
+    (notification) => !_isNotificationDismissed(notification.id)
+  );
 }
 
 async function _refreshReposIfDue() {
@@ -705,7 +772,7 @@ async function _checkMonitor(monitor) {
   if (!result.alert) return null;
 
   return {
-    id: `${monitor.label}:${endpoint}`,
+    id: _getMonitorId(monitor),
     label: monitor.label || endpoint,
     endpoint,
     value: result.value,
@@ -796,7 +863,6 @@ async function _collectApiMonitors() {
       .slice(0, 10)
       .filter((monitor) => {
         const monitorId = _getMonitorId(monitor);
-        const interval = _getMonitorInterval(monitor);
         const entry = state[monitorId] || {};
         const nextCheck = Number(entry.nextCheck || 0);
 
@@ -808,7 +874,6 @@ async function _collectApiMonitors() {
         dueMonitors.map(async (monitor) => {
           const monitorId = _getMonitorId(monitor);
           const interval = _getMonitorInterval(monitor);
-          const entry = state[monitorId] || {};
 
           const alert = await _checkMonitor(monitor);
 
