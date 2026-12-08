@@ -28,7 +28,14 @@
     }
   ],
   "themes": [],
-  "engines": [],
+  "engines": [
+    {
+      "path": "engines/ibou-api-search",
+      "name": "ibou-api-search",
+      "description": "ibou web search. It uses the ibou Platform and requires an API key.",
+      "version": "1.0.0"
+    }
+  ],
   "transports": [],
   "autocomplete": [],
   "favicon": []
