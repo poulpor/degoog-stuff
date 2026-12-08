@@ -33,7 +33,7 @@
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API, it requires an API key.",
-      "version": "1.0.4"
+      "version": "1.0.5"
     }
   ],
   "transports": [],
