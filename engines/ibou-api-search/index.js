@@ -12,6 +12,22 @@ export default class IbouSearchEngine {
   maxResults = 10;
   detail = "results";
 
+  lastUnitsRemaining = null;
+  lastUnitsUpdatedAt = null;
+
+  routes = [
+    {
+      method: "get",
+      path: "/units-remaining",
+      handler: async () => {
+        return Response.json({
+          remaining: this.lastUnitsRemaining,
+          updatedAt: this.lastUnitsUpdatedAt,
+        });
+      },
+    },
+  ];
+
   configure(settings) {
     this.apiKey = settings.apiKey || "";
     this.maxResults = Math.min(
@@ -41,6 +57,17 @@ export default class IbouSearchEngine {
       context?.sentinel?.(response, this.name);
 
       if (!response.ok) return [];
+
+      const unitsRemaining = response.headers.get("x-units-remaining");
+
+      if (unitsRemaining !== null) {
+        const parsedUnits = Number(unitsRemaining);
+
+        if (Number.isFinite(parsedUnits)) {
+          this.lastUnitsRemaining = parsedUnits;
+          this.lastUnitsUpdatedAt = Date.now();
+        }
+      }
 
       return parseResults(await response.json(), this.name);
     } catch (error) {
