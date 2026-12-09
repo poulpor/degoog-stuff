@@ -1,6 +1,12 @@
 # ibou-api-search
 
-You'll need an ibou API key, which you can get at https://platform.ibou.com/fr
+You'll need an API key, which you can get at https://platform.ibou.com/fr<br>
+
+⚠️ IMPORTANT 
+
+This ibou API is reserved for professionals holding a valid VAT number. Any use outside a professional context is strictly forbidden.
+Every account holder must be a professional or represent a registered company.<br>
+Non-compliant use may lead to account suspension.
 
 ## Usage
 For a degoog web engine, use /v1/results (default `results` in plugin's settings): it already returns the host, URL, title, snippet, and language for 2 units per call. /v1/passage adds the most relevant passage but costs 3 units, while /v1/page costs 5 units.
