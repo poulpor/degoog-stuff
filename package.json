@@ -41,7 +41,7 @@
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     }
   ],
   "transports": [],
