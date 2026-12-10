@@ -37,8 +37,6 @@ export default {
         "comment-dots-regular",
         "envelope-solid",
         "envelope-regular",
-        "warning-solid",
-        "warning-regular",
       ],
       default: DEFAULT_NOTIFICATION_ICON,
     },
