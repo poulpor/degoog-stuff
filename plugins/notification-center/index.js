@@ -1,4 +1,7 @@
 let apiMonitors = [];
+let notificationIcon = "bell-solid";
+
+const DEFAULT_NOTIFICATION_ICON = "bell-solid";
 
 const _parseMonitors = (raw) => {
   try {
@@ -19,6 +22,26 @@ export default {
   isClientExposed: false,
 
   settingsSchema: [
+    {
+      key: "notificationIcon",
+      label: "Notification icon",
+      type: "select",
+      options: [
+        "bell-solid",
+        "bell-regular",
+        "message-solid",
+        "message-regular",
+        "comment-solid",
+        "comment-regular",
+        "comment-dots-solid",
+        "comment-dots-regular",
+        "envelope-solid",
+        "envelope-regular",
+        "warning-solid",
+        "warning-regular",
+      ],
+      default: DEFAULT_NOTIFICATION_ICON,
+    },
     {
       key: "apiMonitors",
       label: "API monitors (read Docs for help)",
@@ -93,9 +116,9 @@ export default {
         },
       ]),
       itemSchema: [
-        {
+      	{
           key: "includeInBadge",
-          label: "Badge count",
+          label: "⓵ Include in badge count / ⓿ Exclude from badge count",
           type: "select",
           options: ["⓵", "⓿"],
           default: "⓵",
@@ -211,6 +234,9 @@ export default {
 
   configure(settings) {
     apiMonitors = _parseMonitors(settings.apiMonitors);
+
+    const configuredIcon = String(settings.notificationIcon || "").trim();
+    notificationIcon = configuredIcon || DEFAULT_NOTIFICATION_ICON;
   },
 
   execute() {
@@ -227,6 +253,7 @@ const routes = [
       return new Response(
         JSON.stringify({
           monitors: apiMonitors,
+          notificationIcon,
         }),
         {
           headers: { "Content-Type": "application/json" },
