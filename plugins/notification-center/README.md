@@ -27,6 +27,7 @@ The plugin also asks degoog to refresh its configured store repositories through
 
 | Field | Description |
 |---|---|
+| **Badge count** | ⓵ Include in badge count / ⓿ Exclude from badge count. |
 | **Name** | The monitor name shown in the notification. |
 | **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz`. |
 | **HTTP method** | The request method: `GET` or `POST`. |
@@ -40,6 +41,8 @@ The plugin also asks degoog to refresh its configured store repositories through
 | **Delay between checks** | Optional delay, in seconds, between retry attempts. |
 | **Retries** | Optional number of additional checks before creating a notification. |
 | **Check interval** | The interval, in minutes, at which this monitor is checked. |
+
+**Badge count**<br>Each API monitor includes a Badge setting: ⓵ Include in badge count or ⓿ Exclude from badge count. Monitors marked ⓵ increment the numbered badge on the bell, while ⓿ monitors remain visible in the notification panel but are ignored by the badge counter. This is useful for permanent, low-priority metrics such as remaining ibou units or indexer database size. The default is ⓵, and the previous yes / no values remain compatible, with no treated as ⓿.
 
 **degoog endpoint**<br>This field must contain a relative path starting with `/`.<br>
 Examples:<br>
