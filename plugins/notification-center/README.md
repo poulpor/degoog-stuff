@@ -20,8 +20,8 @@ The plugin also asks degoog to refresh its configured store repositories through
 
 # Settings
 ## Notification icon
-Choose the icon shown in the header.
-Available values are `bell-solid`, `bell-regular`, `message-solid`,
+Choose the icon shown in the header. Check https://fontawesome.com/search?q=notification&ic=free-collection for visuals.
+Available icons are `bell-solid`, `bell-regular`, `message-solid`,
 `message-regular`, `comment-solid`, `comment-regular`, `comment-dots-solid`,
 `comment-dots-regular`, `envelope-solid`, `envelope-regular`, `warning-solid`,
 and `warning-regular`.
