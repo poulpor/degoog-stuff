@@ -1,17 +1,10 @@
 # Notification Center
 
 ## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
-A degoog plugin that adds a notification bell next to the `/settings` "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors.
-It is implemented as a Bang plugin. Its client script injects the bell, notification panel, and monitoring scheduler into the degoog interface.
+A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors.
 <br>
 
 **The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
-
-**Notification icon**<br>Choose the icon shown in the header from the **Notification icon** setting.
-Available values are `bell-solid`, `bell-regular`, `message-solid`,
-`message-regular`, `comment-solid`, `comment-regular`, `comment-dots-solid`,
-`comment-dots-regular`, `envelope-solid`, `envelope-regular`, `warning-solid`,
-and `warning-regular`.
 
 ## Built-in notifications
 **Plugin updates**:<br>checks the plugin-update information exposed by degoog every 10 minutes, when returning to the tab, and when opening the notification panel.
@@ -24,6 +17,14 @@ The plugin also asks degoog to refresh its configured store repositories through
 **Unavailable proxies**:<br>the plugin checks the status of the proxies configured in degoog.
 -Frequency: every 10 minutes, when returning to the tab, and when opening the notification panel.
 -A notification is shown when at least one configured proxy does not respond correctly.
+
+# Settings
+## Notification icon
+Choose the icon shown in the header.
+Available values are `bell-solid`, `bell-regular`, `message-solid`,
+`message-regular`, `comment-solid`, `comment-regular`, `comment-dots-solid`,
+`comment-dots-regular`, `envelope-solid`, `envelope-regular`, `warning-solid`,
+and `warning-regular`.
 
 ## API monitors
 
@@ -48,13 +49,13 @@ The plugin also asks degoog to refresh its configured store repositories through
 | **Retries** | Optional number of additional checks before creating a notification. |
 | **Check interval** | The interval, in minutes, at which this monitor is checked. |
 
-**Badge count**<br>Each API monitor includes a Badge setting: ⓵ Include in badge count or ⓿ Exclude from badge count. Monitors marked ⓵ increment the numbered badge on the bell, while ⓿ monitors remain visible in the notification panel but are ignored by the badge counter. This is useful for permanent, low-priority metrics such as remaining ibou units or indexer database size. The default is ⓵, and the previous yes / no values remain compatible, with no treated as ⓿.
+**Badge count**<br>Monitors marked ⓵ increment the numbered badge on the notification icon, while ⓿ monitors remain visible in the notification panel but are ignored by the badge counter. This is useful for permanent, low-priority metrics such as remaining engine API units or indexer database stats. The default is ⓵.
 
 **degoog endpoint**<br>This field must contain a relative path starting with `/`.<br>
 Examples:<br>
 ```text
 /healthz
-/api/engine/degoog-org-official-extensions-reddit/cookie-status
+/api/settings/update-check?fresh=1
 /api/extensions/transports/degoog-org-official-extensions-flaresolverr-transport/test
 ```
 <br>
