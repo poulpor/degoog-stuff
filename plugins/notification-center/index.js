@@ -118,7 +118,7 @@ export default {
       itemSchema: [
       	{
           key: "includeInBadge",
-          label: "⓵ Include in badge count / ⓿ Exclude from badge count",
+          label: "Badge count",
           type: "select",
           options: ["⓵", "⓿"],
           default: "⓵",
