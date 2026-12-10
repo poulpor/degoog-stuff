@@ -23,7 +23,7 @@
       "path": "plugins/international-days-unesco-un",
       "name": "International Days from Unesco and the United Nations",
       "description": "Displays today's UNESCO and United Nations international days in the sidebar.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "type": "slot"
     }
   ],
