@@ -18,7 +18,7 @@ The plugin also asks degoog to refresh its configured store repositories through
 -Frequency: every 10 minutes, when returning to the tab, and when opening the notification panel.
 -A notification is shown when at least one configured proxy does not respond correctly.
 
-# Settings
+# Settings<br>
 ## Notification icon
 Choose the icon shown in the header. Check https://fontawesome.com/search?q=notification&ic=free-collection for visuals.
 Available icons are `bell solid/regular`, `message solid/regular`, `comment solid/regular`, `comment-dots solid/regular`, `envelope solid/regular`, `warning solid/regular`.
@@ -209,6 +209,7 @@ To monitor a FlareSolverr transport test:
 
 | Setting | Value |
 |---|---|
+| Badge count | `⓵` |
 | Name | `FlareSolverr is unreachable` |
 | degoog endpoint | `/api/extensions/transports/degoog-org-official-extensions-flaresolverr-transport/test` |
 | HTTP method | `POST` |
