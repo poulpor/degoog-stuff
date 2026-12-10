@@ -30,30 +30,30 @@
   font-size: 0.9rem;
   opacity: 0.85;
 }
+
 .id-empty {
   margin: 0;
   font-size: 0.9rem;
   opacity: 0.85;
 }
+
 .results-slot-panel-title.id-days-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
 }
+
 .results-slot-panel-title.id-days-title .accordion-chevron {
   transition: transform 0.2s ease;
 }
-.degoog-accordion:not(.open) .accordion-chevron {
-  transform: rotate(0deg);
-}
-.degoog-accordion.open .accordion-chevron {
-  transform: rotate(180deg);
-}
-.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] .degoog-panel--slot-body-padded {
-  padding-top: 0rem !important; /* Utilisez !important si nécessaire pour outrepasser les styles existants */
+
+.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-panel--slot-body-padded {
+  padding-top: 0rem !important;
   padding-bottom: 0rem !important;
 }
+
 [data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
   .results-slot-panel-title {
   display: none;
@@ -62,12 +62,18 @@
 [data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] {
   order: -2;
 }
-.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"] .degoog-accordion-toggle {
+
+.results-slot-panel[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion-toggle {
   padding: 0.5rem 0rem;
 }
 
-/* Panel smooth animation */
-.degoog-accordion > .degoog-accordion-body {
+/* Panel smooth animation, limitée au plugin */
+
+.id-days .degoog-accordion > .degoog-accordion-body,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion
+  > .degoog-accordion-body {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
@@ -76,7 +82,10 @@
     opacity 0.2s ease;
 }
 
-.degoog-accordion.open > .degoog-accordion-body {
+.id-days .degoog-accordion.open > .degoog-accordion-body,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion.open
+  > .degoog-accordion-body {
   grid-template-rows: 1fr;
   opacity: 1;
   transition:
@@ -84,11 +93,29 @@
     opacity 0.3s ease;
 }
 
-.degoog-accordion-inner {
+.id-days .degoog-accordion-inner,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion-inner {
   overflow: hidden;
   min-height: 0;
 }
 
-.accordion-chevron {
+.id-days .accordion-chevron,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .accordion-chevron {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.id-days .degoog-accordion:not(.open) .accordion-chevron,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion:not(.open)
+  .accordion-chevron {
+  transform: rotate(0deg);
+}
+
+.id-days .degoog-accordion.open .accordion-chevron,
+[data-slot="poulpor-degoog-stuff-international-days-unesco-un-slot"]
+  .degoog-accordion.open
+  .accordion-chevron {
+  transform: rotate(180deg);
 }
