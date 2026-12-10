@@ -9,7 +9,7 @@ A degoog plugin that adds a notification icon next to the `/settings` "cog" icon
 ## Built-in notifications
 **Plugin updates**:<br>checks the plugin-update information exposed by degoog every 10 minutes, when returning to the tab, and when opening the notification panel.
 It reads the currently available store data through `/api/store/items` and shows a notification when an installed plugin has an update available.
-The plugin also asks degoog to refresh its configured store repositories through `/api/store/repos/refresh` at most once every 4 hours. The exact external Git requests and server-side caching behavior are managed by degoog.<br>
+The plugin also asks degoog to refresh its configured store repositories through `/api/store/repos/refresh` at most once every 4 hours.
 -Local update check frequency: every 10 minutes.
 -Store repository refresh frequency: at most every 4 hours.
 
@@ -21,12 +21,12 @@ The plugin also asks degoog to refresh its configured store repositories through
 # Settings
 ## Notification icon
 Choose the icon shown in the header. Check https://fontawesome.com/search?q=notification&ic=free-collection for visuals.
-Available icons are `bell-solid`, `bell-regular`, `message-solid`,
-`message-regular`, `comment-solid`, `comment-regular`, `comment-dots-solid`,
-`comment-dots-regular`, `envelope-solid`, `envelope-regular`, `warning-solid`,
-and `warning-regular`.
+Available icons are `bell solid/regular`, `message solid/regular`, `comment solid/regular`, `comment-dots solid/regular`, `envelope solid/regular`, `warning solid/regular`.
 
 ## API monitors
+
+> [!IMPORTANT]
+> An API playground was introduced in degoog v1.3.0 to experiment with and test endpoint responses. Enable it in `degoog settings > Server > API key > API playground`.<br>
 
 **API monitors** let you watch degoog endpoints and create a notification when a configured condition is met.<br>Each monitor has its own check interval. Checks are scheduled independently: a monitor set to 5 minutes is checked approximately every 5 minutes, even if another monitor is set to 30 minutes or 1 hour.
 
@@ -59,7 +59,7 @@ Examples:<br>
 /api/extensions/transports/degoog-org-official-extensions-flaresolverr-transport/test
 ```
 <br>
-External URLs are not supported. The plugin only calls routes served by degoog.
+External URLs are not supported. The plugin only calls routes served by degoog.<br>
 
 **JSON path and Condition**<br>The plugin extracts a value from the JSON response using the **JSON path** field.<br>
 Example response:
