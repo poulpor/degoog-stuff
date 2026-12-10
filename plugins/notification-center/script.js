@@ -27,7 +27,39 @@ const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
 const MIN_API_MONITOR_INTERVAL_MS = 60 * 1000; // 1 minute
 const MAX_API_MONITOR_RETRIES = 5;
 
-const BELL_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a6 6 0 0 0-6 6v3.586l-1.707 1.707A1 1 0 0 0 5 15h14a1 1 0 0 0 .707-1.707L18 11.586V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>`;
+const DEFAULT_NOTIFICATION_ICON = "bell-solid";
+
+const NOTIFICATION_ICONS = {
+  "bell-solid": "fa-solid fa-bell",
+  "bell-regular": "fa-regular fa-bell",
+  "message-solid": "fa-solid fa-message",
+  "message-regular": "fa-regular fa-message",
+  "comment-solid": "fa-solid fa-comment",
+  "comment-regular": "fa-regular fa-comment",
+  "comment-dots-solid": "fa-solid fa-comment-dots",
+  "comment-dots-regular": "fa-regular fa-comment-dots",
+  "envelope-solid": "fa-solid fa-envelope",
+  "envelope-regular": "fa-regular fa-envelope",
+  "warning-solid": "fa-solid fa-circle-exclamation",
+  "warning-regular": "fa-regular fa-circle-exclamation",
+};
+
+let notificationIcon = DEFAULT_NOTIFICATION_ICON;
+
+const _resolveIconClasses = (value) => {
+  const key = String(value || "").trim();
+
+  if (NOTIFICATION_ICONS[key]) {
+    return NOTIFICATION_ICONS[key];
+  }
+
+  // Backward compatibility with a previously stored raw class string.
+  if (key.includes("fa-")) {
+    return key;
+  }
+
+  return NOTIFICATION_ICONS[DEFAULT_NOTIFICATION_ICON];
+};
 
 const _escapeHtml = (value) => {
   const container = document.createElement("div");
@@ -104,6 +136,17 @@ let apiMonitorChecking = false;
 let accessGranted = false;
 let sawUnauthorized = false;
 let sawAuthorized = false;
+
+function _launcherIconHtml() {
+  const iconClasses = _resolveIconClasses(notificationIcon);
+  return `<i class="${_escapeHtml(iconClasses)} fa-xl" aria-hidden="true"></i>`;
+}
+
+function _renderLauncherIcon() {
+  if (!launcherButton) return;
+  launcherButton.innerHTML = _launcherIconHtml();
+  _renderBadge();
+}
 
 function _readDegoogAuth() {
   const authenticated = window.__DEGOOG_AUTH__?.authenticated;
@@ -854,6 +897,16 @@ async function _collectApiMonitors() {
     }
 
     const configData = await configResponse.json();
+
+    const configuredIcon = String(
+      configData?.notificationIcon || ""
+    ).trim();
+
+    if (configuredIcon && configuredIcon !== notificationIcon) {
+      notificationIcon = configuredIcon;
+      _renderLauncherIcon();
+    }
+
     apiMonitors = Array.isArray(configData?.monitors)
       ? configData.monitors
       : [];
@@ -1029,7 +1082,7 @@ function _mountButton(settingsElement) {
   button.className = "header-link notification-center-launcher";
   button.setAttribute("aria-label", "Notifications");
   button.title = "Notifications";
-  button.innerHTML = BELL_ICON;
+  button.innerHTML = _launcherIconHtml();
 
   wrapper.appendChild(button);
 
