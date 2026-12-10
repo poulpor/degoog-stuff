@@ -40,8 +40,6 @@ const NOTIFICATION_ICONS = {
   "comment-dots-regular": "fa-regular fa-comment-dots",
   "envelope-solid": "fa-solid fa-envelope",
   "envelope-regular": "fa-regular fa-envelope",
-  "warning-solid": "fa-solid fa-circle-exclamation",
-  "warning-regular": "fa-regular fa-circle-exclamation",
 };
 
 let notificationIcon = DEFAULT_NOTIFICATION_ICON;
