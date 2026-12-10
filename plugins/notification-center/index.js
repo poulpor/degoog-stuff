@@ -11,7 +11,9 @@ const _parseMonitors = (raw) => {
 
 export default {
   name: "Notification Center",
-  description: "Notification bell for plugin updates, proxy status, and custom Degoog API monitors.",
+  description:
+    "Notification bell for plugin updates, proxy status, and custom Degoog API monitors.",
+
   trigger: "",
 
   isClientExposed: false,
@@ -23,10 +25,9 @@ export default {
       type: "list",
       addLabel: "+ Add API monitor",
       default: JSON.stringify([
-      	{
+        {
           label: "degoog is unhealthy",
-          endpoint:
-            "/health",
+          endpoint: "/health",
           method: "GET",
           jsonPath: "ok",
           operator: "!=",
@@ -38,6 +39,7 @@ export default {
           checkDelaySeconds: "0",
           retries: "0",
           intervalMinutes: "30",
+          includeInBadge: "⓵",
         },
         {
           label: "FlareSolverr instance is unreachable",
@@ -54,9 +56,10 @@ export default {
           checkDelaySeconds: "5",
           retries: "1",
           intervalMinutes: "30",
+          includeInBadge: "⓵",
         },
         {
-          label: " Lolcat 4play extension is unreachable",
+          label: "Lolcat 4play extension is unreachable",
           endpoint:
             "/api/extensions/transports/degoog-org-official-extensions-lolcat-4play-transport/test",
           method: "POST",
@@ -70,6 +73,7 @@ export default {
           checkDelaySeconds: "5",
           retries: "1",
           intervalMinutes: "30",
+          includeInBadge: "⓵",
         },
         {
           label: "Indexer db size",
@@ -85,9 +89,17 @@ export default {
           checkDelaySeconds: "0",
           retries: "0",
           intervalMinutes: "30",
+          includeInBadge: "⓿",
         },
       ]),
       itemSchema: [
+        {
+          key: "includeInBadge",
+          label: "Badge count",
+          type: "select",
+          options: ["⓵", "⓿"],
+          default: "⓵",
+        },
         {
           key: "label",
           label: "Name",
