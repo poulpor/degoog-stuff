@@ -3,19 +3,25 @@
 ## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
 A degoog plugin that adds a notification bell next to the `/settings` "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors.
 It is implemented as a Bang plugin. Its client script injects the bell, notification panel, and monitoring scheduler into the degoog interface.
+<br>
 
+**The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
 
-**The bell remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**
+**Notification icon**<br>Choose the icon shown in the header from the **Notification icon** setting.
+Available values are `bell-solid`, `bell-regular`, `message-solid`,
+`message-regular`, `comment-solid`, `comment-regular`, `comment-dots-solid`,
+`comment-dots-regular`, `envelope-solid`, `envelope-regular`, `warning-solid`,
+and `warning-regular`.
 
 ## Built-in notifications
-**Plugin updates**: checks the plugin-update information exposed by degoog every 10 minutes, when returning to the tab, and when opening the notification panel.
+**Plugin updates**:<br>checks the plugin-update information exposed by degoog every 10 minutes, when returning to the tab, and when opening the notification panel.
 It reads the currently available store data through `/api/store/items` and shows a notification when an installed plugin has an update available.
 The plugin also asks degoog to refresh its configured store repositories through `/api/store/repos/refresh` at most once every 4 hours. The exact external Git requests and server-side caching behavior are managed by degoog.<br>
 -Local update check frequency: every 10 minutes.
 -Store repository refresh frequency: at most every 4 hours.
 
 
-**Unavailable proxies**: the plugin checks the status of the proxies configured in degoog.
+**Unavailable proxies**:<br>the plugin checks the status of the proxies configured in degoog.
 -Frequency: every 10 minutes, when returning to the tab, and when opening the notification panel.
 -A notification is shown when at least one configured proxy does not respond correctly.
 
