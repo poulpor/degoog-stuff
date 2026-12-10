@@ -400,10 +400,12 @@ function _buildNotifications() {
       description = `${alert.endpoint} — ${condition}`;
     }
 
+    const includeInBadge = alert.includeInBadge !== "no";
+
     items.push({
       id: alert.id,
       type: "api-monitor",
-      count: 1,
+      count: includeInBadge ? 1 : 0,
       title,
       description,
       url: alert.linkUrl || "/settings",
@@ -702,7 +704,7 @@ async function _checkMonitor(monitor) {
       "Name",
       "NameValue",
       "NameValueEndpoint",
-      "NameValueEndpointCondition"
+      "NameValueEndpointCondition",
     ].includes(monitor.showDetails)
       ? monitor.showDetails
       : "NameValueEndpoint";
@@ -711,6 +713,12 @@ async function _checkMonitor(monitor) {
 
   const linkUrl =
     String(monitor.linkUrl || "/settings").trim() || "/settings";
+
+  const includeInBadge =
+    monitor.includeInBadge === "⓿" ||
+    monitor.includeInBadge === "no"
+      ? "no"
+      : "yes";
 
   const delaySeconds = Number(monitor.checkDelaySeconds);
   const retryCount = Number(monitor.retries);
@@ -787,6 +795,7 @@ async function _checkMonitor(monitor) {
     linkUrl,
     showDetails,
     valueUnit,
+    includeInBadge,
   };
 }
 
