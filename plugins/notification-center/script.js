@@ -671,8 +671,18 @@ const _collectDegoogUpdate = async () => {
       return state;
     }
 
+    // Degoog currently returns the available version in the JSON body:
+    // { "newest": "1.3.0" }
+    // Keep the header fallback for older or alternative deployments.
+    const data = await response.json().catch(() => ({}));
+
     const newestVersion = String(
-      response.headers.get("newest") || ""
+      response.headers.get("newest") ||
+        data?.newest ||
+        data?.newestVersion ||
+        data?.latestVersion ||
+        data?.version ||
+        ""
     ).trim();
 
     if (!newestVersion) {
