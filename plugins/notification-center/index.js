@@ -1,7 +1,7 @@
 let apiMonitors = [];
 let notificationIcon = "bell-solid";
 
-const DEFAULT_NOTIFICATION_ICON = "bell-solid";
+const DEFAULT_NOTIFICATION_ICON = "bell-regular";
 
 const _parseMonitors = (raw) => {
   try {
@@ -24,7 +24,9 @@ export default {
   settingsSchema: [
     {
       key: "notificationIcon",
-      label: "Notification icon",
+      fieldset: "Notification icon",
+      description:
+        "**Choose the icon shown in the header.**\n",
       type: "select",
       options: [
         "bell-solid",
@@ -40,9 +42,24 @@ export default {
       ],
       default: DEFAULT_NOTIFICATION_ICON,
     },
-    {
+  	{
+      key: "NotificationsInfo",
+      type: "info",
+      fieldset: "Included Notifications",
+      description:
+        "The following notifications are included and require no setup:\n" +
+        "\n" +
+        "**degoog updates**: compares the installed version with the latest version advertised by the degoog repository. The release check is cached for 4 hours.\n" +
+        "**Plugin updates**: counts installed plugins with an available update. The store repositories are refreshed every 4 hours.\n" +
+        "**Proxy status**: reports proxies that fail the configured ping check. Checks every 10 minutes and when the tab becomes visible.\n",
+    },
+  	{
       key: "apiMonitors",
-      label: "API monitors (read Docs for help)",
+      type: "info",
+      fieldset: "API monitors",
+      description:
+        "Add your own notifications based on endpoint checks; an alert is raised when a condition is met.\n" +
+        "**Please see the documentation (link in the bootom left corner of this panel) for details and examples for how to set them up.**",
       type: "list",
       addLabel: "+ Add API monitor",
       default: JSON.stringify([
