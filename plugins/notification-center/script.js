@@ -2,12 +2,14 @@ const ITEMS_API = "/api/store/items";
 const REFRESH_API = "/api/store/repos/refresh";
 const GENERAL_SETTINGS_API = "/api/settings/general";
 const PROXY_PING_API = "/api/settings/proxy-ping";
+const VERSION_API = "/api/version";
 
 const API_MONITORS_API = `/api/plugin/${__PLUGIN_ID__}/api-monitors`;
 
 const API_MONITOR_STATE_KEY = "degoogApiMonitorState";
 const API_MONITOR_LOCK_KEY = "degoogApiMonitorLock";
 const DISMISSED_NOTIFICATIONS_KEY = "degoogDismissedNotifications";
+const UPDATE_CHECK_STATE_KEY = "degoogUpdateCheckState";
 
 const API_MONITOR_LOCK_TTL_MS = 30 * 1000; // 30 seconds
 const API_MONITOR_MIN_DELAY_MS = 1000; // 1 second
@@ -15,6 +17,11 @@ const API_MONITOR_MAX_DELAY_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const STORE_URL = "/settings/store";
 const PROXY_SETTINGS_URL = "/settings/server";
+const DEGOOG_RELEASES_URL =
+  "https://github.com/degoog-org/degoog/releases/latest";
+
+const UPDATE_CHECK_API = "/api/settings/update-check?fresh=1";
+const UPDATE_CHECK_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
 
 const LAUNCHER_ID = "notification-center-launcher";
 const PANEL_ID = "notification-center-panel";
@@ -42,7 +49,39 @@ const NOTIFICATION_ICONS = {
   "envelope-regular": "fa-regular fa-envelope",
 };
 
+const VERSION_PATTERN =
+  /^v?\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?$/;
+
 let notificationIcon = DEFAULT_NOTIFICATION_ICON;
+
+const _storageGet = (key, fallback = null) => {
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const _storageSet = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    console.warn(
+      `[NotificationCenter] localStorage write failed for "${key}":`,
+      error
+    );
+    return false;
+  }
+};
+
+const _storageRemove = (key) => {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Ignore storage access errors.
+  }
+};
 
 const _resolveIconClasses = (value) => {
   const key = String(value || "").trim();
@@ -63,6 +102,26 @@ const _escapeHtml = (value) => {
   const container = document.createElement("div");
   container.textContent = value == null ? "" : String(value);
   return container.innerHTML;
+};
+
+const _safeNotificationUrl = (value) => {
+  const raw = String(value || "").trim();
+
+  if (!raw) return "/settings";
+
+  if (raw.startsWith("/")) return raw;
+
+  try {
+    const url = new URL(raw, window.location.origin);
+
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return url.href;
+    }
+  } catch {
+    // Invalid URL.
+  }
+
+  return "/settings";
 };
 
 const _hostOnly = (raw) => {
@@ -122,6 +181,14 @@ let proxyDownHosts = [];
 
 let apiMonitors = [];
 let apiMonitorAlerts = [];
+
+let degoogUpdate = {
+  installedVersion: "",
+  newestVersion: "",
+  available: false,
+};
+
+let installedVersionCache = "";
 
 let launcherButton = null;
 let panelElement = null;
@@ -233,7 +300,7 @@ function _notificationHtml(notification) {
     <div class="notification-center-entry">
       <a
         class="notification-center-item notification-center-item-${_escapeHtml(severity)}"
-        href="${_escapeHtml(notification.url)}"
+        href="${_escapeHtml(_safeNotificationUrl(notification.url))}"
       >
         <span class="notification-center-item-icon">
           <i class="fa-solid ${_escapeHtml(icon)}" aria-hidden="true"></i>
@@ -291,7 +358,7 @@ function _renderPanel() {
 const _readDismissedNotifications = () => {
   try {
     const dismissed = JSON.parse(
-      localStorage.getItem(DISMISSED_NOTIFICATIONS_KEY) || "{}"
+      _storageGet(DISMISSED_NOTIFICATIONS_KEY, "{}")
     );
 
     return dismissed && typeof dismissed === "object" ? dismissed : {};
@@ -301,7 +368,7 @@ const _readDismissedNotifications = () => {
 };
 
 const _saveDismissedNotifications = (dismissed) => {
-  localStorage.setItem(
+  _storageSet(
     DISMISSED_NOTIFICATIONS_KEY,
     JSON.stringify(dismissed)
   );
@@ -389,6 +456,19 @@ function _buildNotifications() {
     });
   }
 
+  if (degoogUpdate.available) {
+    items.push({
+      id: "degoog-update",
+      type: "degoog-update",
+      count: 1,
+      title: `degoog ${degoogUpdate.newestVersion} is available`,
+      description: `Installed version: ${degoogUpdate.installedVersion}`,
+      url: DEGOOG_RELEASES_URL,
+      icon: "fa-circle-arrow-up",
+      severity: "info",
+    });
+  }
+
   if (proxyDownHosts.length > 0) {
     const shown = proxyDownHosts.slice(0, 3).join(", ");
     const extra =
@@ -460,13 +540,188 @@ function _buildNotifications() {
   );
 }
 
+const _parseVersion = (version) => {
+  const clean = String(version || "")
+    .trim()
+    .replace(/^v/i, "");
+
+  const [main, prerelease = ""] = clean.split("-");
+
+  return {
+    main: main.split(".").map((part) => Number(part) || 0),
+    prerelease,
+  };
+};
+
+const _compareVersions = (left, right) => {
+  const a = _parseVersion(left);
+  const b = _parseVersion(right);
+
+  const length = Math.max(a.main.length, b.main.length);
+
+  for (let index = 0; index < length; index += 1) {
+    const aPart = a.main[index] || 0;
+    const bPart = b.main[index] || 0;
+
+    if (aPart > bPart) return 1;
+    if (aPart < bPart) return -1;
+  }
+
+  // A stable release is newer than its prereleases.
+  if (!a.prerelease && b.prerelease) return 1;
+  if (a.prerelease && !b.prerelease) return -1;
+
+  if (a.prerelease === b.prerelease) return 0;
+
+  return a.prerelease.localeCompare(b.prerelease, undefined, {
+    numeric: true,
+  });
+};
+
+const _readInstalledVersion = async () => {
+  if (installedVersionCache) {
+    return installedVersionCache;
+  }
+
+  try {
+    const response = await fetch(VERSION_API, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+
+    // Do not call _trackAuth() here: /api/version may be public,
+    // so a 200 response does not prove access to protected routes.
+    if (!response.ok) {
+      console.warn(
+        "[NotificationCenter] /api/version unavailable:",
+        response.status
+      );
+      return "";
+    }
+
+    const data = await response.json();
+
+    const rawVersion =
+      data?.installedVersion ??
+      data?.version ??
+      data?.installed ??
+      data?.currentVersion ??
+      "";
+
+    const version = String(rawVersion).trim().replace(/^v/i, "");
+
+    if (!VERSION_PATTERN.test(version)) {
+      console.warn(
+        "[NotificationCenter] invalid installed version:",
+        rawVersion
+      );
+      return "";
+    }
+
+    installedVersionCache = version;
+    return version;
+  } catch (error) {
+    console.warn(
+      "[NotificationCenter] failed to read /api/version:",
+      error
+    );
+    return "";
+  }
+};
+
+const _readUpdateCheckState = () => {
+  try {
+    const state = JSON.parse(
+      _storageGet(UPDATE_CHECK_STATE_KEY, "{}")
+    );
+
+    return state && typeof state === "object" ? state : {};
+  } catch {
+    return {};
+  }
+};
+
+const _saveUpdateCheckState = (state) => {
+  _storageSet(
+    UPDATE_CHECK_STATE_KEY,
+    JSON.stringify(state)
+  );
+};
+
+const _collectDegoogUpdate = async () => {
+  const now = Date.now();
+  const state = _readUpdateCheckState();
+
+  if (
+    Number(state.checkedAt || 0) + UPDATE_CHECK_INTERVAL_MS > now &&
+    state.newestVersion
+  ) {
+    return state;
+  }
+
+  try {
+    const response = await fetch(UPDATE_CHECK_API, {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+
+    _trackAuth(response);
+
+    if (!response.ok) {
+      return state;
+    }
+
+    const newestVersion = String(
+      response.headers.get("newest") || ""
+    ).trim();
+
+    if (!newestVersion) {
+      return state;
+    }
+
+    const nextState = {
+      ...state,
+      newestVersion,
+      checkedAt: now,
+    };
+
+    _saveUpdateCheckState(nextState);
+    return nextState;
+  } catch (error) {
+    console.warn("[NotificationCenter] update check failed:", error);
+    return state;
+  }
+};
+
+async function _collectDegoogVersion() {
+  const [installedVersion, updateState] = await Promise.all([
+    _readInstalledVersion(),
+    _collectDegoogUpdate(),
+  ]);
+
+  const newestVersion = String(
+    updateState?.newestVersion || ""
+  ).trim();
+
+  const available =
+    Boolean(installedVersion) &&
+    Boolean(newestVersion) &&
+    _compareVersions(newestVersion, installedVersion) > 0;
+
+  degoogUpdate = {
+    installedVersion,
+    newestVersion,
+    available,
+  };
+}
+
 async function _refreshReposIfDue() {
-  const last = Number(localStorage.getItem(REFRESH_KEY) || 0);
+  const last = Number(_storageGet(REFRESH_KEY, "0") || 0);
 
   if (Date.now() - last < REFRESH_INTERVAL_MS) return;
 
   // The timestamp is saved before the request to prevent duplicates across tabs.
-  localStorage.setItem(REFRESH_KEY, String(Date.now()));
+  _storageSet(REFRESH_KEY, String(Date.now()));
 
   try {
     const response = await fetch(REFRESH_API, {
@@ -478,7 +733,7 @@ async function _refreshReposIfDue() {
 
     if (response.status === 401 || response.status === 403) {
       // Not authenticated or not authorized: not a completed refresh.
-      localStorage.setItem(REFRESH_KEY, String(last));
+      _storageSet(REFRESH_KEY, String(last));
       console.warn(
         "[NotificationCenter] refresh not authorized:",
         response.status
@@ -488,12 +743,12 @@ async function _refreshReposIfDue() {
 
     if (!response.ok) {
       // Temporary failure: retry on the next page load.
-      localStorage.setItem(REFRESH_KEY, String(last));
+      _storageSet(REFRESH_KEY, String(last));
       console.warn("[NotificationCenter] refresh failed:", response.status);
     }
   } catch (error) {
     // Network or unexpected client-side failure: retry later.
-    localStorage.setItem(REFRESH_KEY, String(last));
+    _storageSet(REFRESH_KEY, String(last));
     console.warn("[NotificationCenter] refresh failed:", error);
   }
 }
@@ -680,7 +935,7 @@ const _getMonitorInterval = (monitor) => {
 const _readMonitorState = () => {
   try {
     const state = JSON.parse(
-      localStorage.getItem(API_MONITOR_STATE_KEY) || "{}"
+      _storageGet(API_MONITOR_STATE_KEY, "{}")
     );
 
     return state && typeof state === "object" ? state : {};
@@ -690,7 +945,7 @@ const _readMonitorState = () => {
 };
 
 const _saveMonitorState = (state) => {
-  localStorage.setItem(
+  _storageSet(
     API_MONITOR_STATE_KEY,
     JSON.stringify(state)
   );
@@ -711,7 +966,7 @@ const _acquireApiMonitorLock = () => {
 
   try {
     lock = JSON.parse(
-      localStorage.getItem(API_MONITOR_LOCK_KEY) || "null"
+      _storageGet(API_MONITOR_LOCK_KEY, "null")
     );
   } catch {
     lock = null;
@@ -725,7 +980,7 @@ const _acquireApiMonitorLock = () => {
     return false;
   }
 
-  localStorage.setItem(
+  _storageSet(
     API_MONITOR_LOCK_KEY,
     JSON.stringify({
       tabId: `${Date.now()}-${Math.random()}`,
@@ -979,11 +1234,28 @@ function _refreshNotifications() {
     // Do not block the first notification render on the Store repository refresh.
     _refreshReposIfDue();
 
-    await Promise.all([
+    const results = await Promise.allSettled([
       _collectPluginUpdates(),
       _collectProxyStatus(),
       _collectApiMonitors(),
+      _collectDegoogVersion(),
     ]);
+
+    const labels = [
+      "plugin updates",
+      "proxy status",
+      "API monitors",
+      "degoog version",
+    ];
+
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        console.warn(
+          `[NotificationCenter] ${labels[index]} collection failed:`,
+          result.reason
+        );
+      }
+    });
 
     _updateAccess();
     _buildNotifications();
@@ -1127,11 +1399,29 @@ function _init() {
 
   tryMount();
 
-  const observer = new MutationObserver(tryMount);
+  let mountScheduled = false;
+
+  const observer = new MutationObserver(() => {
+    if (mountScheduled) return;
+
+    mountScheduled = true;
+
+    requestAnimationFrame(() => {
+      mountScheduled = false;
+      tryMount();
+    });
+  });
+
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
   });
+
+  window.addEventListener(
+    "pagehide",
+    () => observer.disconnect(),
+    { once: true }
+  );
 
   // Internal Degoog checks remain on a fixed cycle.
   setInterval(_refreshNotifications, CHECK_INTERVAL_MS);
