@@ -7,16 +7,13 @@ A degoog plugin that adds a notification icon next to the `/settings` "cog" icon
 **The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
 
 ## Built-in notifications
-**Plugin updates**:<br>checks the plugin-update information exposed by degoog every 10 minutes, when returning to the tab, and when opening the notification panel.
-It reads the currently available store data through `/api/store/items` and shows a notification when an installed plugin has an update available.
-The plugin also asks degoog to refresh its configured store repositories through `/api/store/repos/refresh` at most once every 4 hours.
--Local update check frequency: every 10 minutes.
--Store repository refresh frequency: at most every 4 hours.
+- **degoog updates** — compares the installed version with the latest version advertised by Degoog.<br>
+- **Plugin updates** — counts installed plugins with an available update.<br>
+- **Proxy status** — reports proxies that fail the configured ping check.<br>
+<br>
 
+- **API monitors** — add your own notifications based on endpoint checks; an alert is raised when a condition is met.
 
-**Unavailable proxies**:<br>the plugin checks the status of the proxies configured in degoog.
--Frequency: every 10 minutes, when returning to the tab, and when opening the notification panel.
--A notification is shown when at least one configured proxy does not respond correctly.
 
 # Settings<br>
 ## Notification icon
