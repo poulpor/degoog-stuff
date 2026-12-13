@@ -7,7 +7,7 @@ A degoog plugin that adds a notification icon next to the `/settings` "cog" icon
 **The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
 
 ## Built-in notifications
-- **degoog updates** — compares the installed version with the latest version advertised by Degoog.<br>
+- **degoog updates** — Compares the installed version against the latest stable version advertised by degoog, not the develop version.
 - **Plugin updates** — counts installed plugins with an available update.<br>
 - **Proxy status** — reports proxies that fail the configured ping check.<br>
 <br>
