@@ -1,7 +1,7 @@
 # Notification Center
 
 ## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
-A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available plugin updates, unavailable proxies, and custom API monitors.
+A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available degoog updates, plugin updates, unavailable proxies, and custom API monitors.
 <br>
 
 **The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
