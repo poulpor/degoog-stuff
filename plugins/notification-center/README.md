@@ -1,6 +1,6 @@
 # Notification Center
-
-## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
+> [!IMPORTANT]
+>## !!! If you're on the degoog dev branch, fccview forgot to increment the dev build number, so you're stuck with a "degoog 1.3.0 is available" notification until we get a 1.4.0-beta.x build number ;) !!!
 A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available degoog updates, plugin updates, unavailable proxies, and custom API monitors. 
 <br>
 
