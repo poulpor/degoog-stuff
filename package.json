@@ -42,6 +42,12 @@
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
       "version": "1.0.6"
+    },
+    {
+      "path": "engines/staan-api-search",
+      "name": "Staan API Search",
+      "description": "Staan web search through their API. Access to this API requires a key.",
+      "version": "1.0.0"
     }
   ],
   "transports": [],
