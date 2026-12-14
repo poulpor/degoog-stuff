@@ -932,6 +932,22 @@ const _getMonitorId = (monitor) => {
   return `${label}|${endpoint}`;
 };
 
+const _isMonitorEnabled = (monitor) => {
+  const value = String(monitor?.enabled ?? "✔️").trim();
+
+  if (value.includes("❌")) return false;
+  if (value.includes("✔")) return true;
+
+  const normalized = value.toLowerCase();
+
+  return (
+    normalized !== "disabled" &&
+    normalized !== "false" &&
+    normalized !== "no" &&
+    normalized !== "0"
+  );
+};
+
 const _getMonitorInterval = (monitor) => {
   const minutes = Number(monitor.intervalMinutes);
 
@@ -1114,8 +1130,15 @@ const _scheduleNextApiMonitorCheck = () => {
   const state = _readMonitorState();
   const now = Date.now();
 
-  const nextChecks = Object.values(state)
-    .map((entry) => Number(entry?.nextCheck || 0))
+  const enabledMonitorIds = new Set(
+    apiMonitors
+      .filter(_isMonitorEnabled)
+      .map((monitor) => _getMonitorId(monitor))
+  );
+
+  const nextChecks = Object.entries(state)
+    .filter(([monitorId]) => enabledMonitorIds.has(monitorId))
+    .map(([, entry]) => Number(entry?.nextCheck || 0))
     .filter((nextCheck) => nextCheck > now);
 
   if (nextChecks.length === 0) return;
@@ -1188,7 +1211,17 @@ async function _collectApiMonitors() {
       }
     });
 
+    // Clear alerts for monitors that have been disabled.
+    apiMonitors.forEach((monitor) => {
+      const monitorId = _getMonitorId(monitor);
+
+      if (!_isMonitorEnabled(monitor) && state[monitorId]) {
+        state[monitorId].alert = null;
+      }
+    });
+
     const dueMonitors = apiMonitors
+      .filter(_isMonitorEnabled)
       .slice(0, 10)
       .filter((monitor) => {
         const monitorId = _getMonitorId(monitor);
