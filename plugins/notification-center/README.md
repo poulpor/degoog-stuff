@@ -1,18 +1,20 @@
 # Notification Center
 
-## !!! slopcode in test mode until further notice. It works, but expect some bugs !!!
-A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available degoog updates, plugin updates, unavailable proxies, and custom API monitors.
+A degoog plugin that adds a notification icon next to the `/settings` "cog" icon. It collects notifications related to available degoog updates, plugin updates, unavailable proxies, and custom API monitors. 
 <br>
 
-**The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
+> [!IMPORTANT]
+> An API playground was introduced in [degoog v1.3.0](https://github.com/degoog-org/degoog/releases#release-1.3.0) to experiment with and test endpoint responses. Enable it in `degoog settings > Server > API key > API playground`.<br>You can use this plugin to take advantage of these newly documented API routes and easily create your own notifications.
+
+❗**The notification icon remains hidden when degoog indicates that the current user is not authorized to access the protected routes used by the plugin.**<br>
 
 ## Built-in notifications
 - **degoog updates** — Compares the installed version against the latest stable version advertised by degoog, not the develop version.
 - **Plugin updates** — counts installed plugins with an available update.<br>
 - **Proxy status** — reports proxies that fail the configured ping check.<br>
-<br>
 
-- **API monitors** — add your own notifications based on endpoint checks; an alert is raised when a condition is met.
+## Create your own degoog notifications
+- **API monitors** — add your own notifications based on endpoint checks, an alert is raised when a condition is met.
 
 
 # Settings<br>
@@ -22,8 +24,7 @@ Available icons are `bell solid/regular`, `message solid/regular`, `comment soli
 
 ## API monitors
 
-> [!IMPORTANT]
-> An API playground was introduced in degoog v1.3.0 to experiment with and test endpoint responses. Enable it in `degoog settings > Server > API key > API playground`.<br>
+
 
 **API monitors** let you watch degoog endpoints and create a notification when a configured condition is met.<br>Each monitor has its own check interval. Checks are scheduled independently: a monitor set to 5 minutes is checked approximately every 5 minutes, even if another monitor is set to 30 minutes or 1 hour.
 
@@ -31,20 +32,21 @@ Available icons are `bell solid/regular`, `message solid/regular`, `comment soli
 
 | Field | Description |
 |---|---|
-| **Badge count** | ⓵ Include in badge count / ⓿ Exclude from badge count. |
+| **Monitoring** | Use ✔️ to enable a monitor and ❌ to disable it without deleting its settings. |
 | **Name** | The monitor name shown in the notification. |
-| **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz`. |
+| **Badge count** | ⓵ Include in badge count / ⓿ (see more details below). |
+| **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz` (see more details below). |
 | **HTTP method** | The request method: `GET` or `POST`. |
-| **JSON path** | The JSON property to inspect, for example `ok`, `data.status`, or `items[0].updateAvailable`. |
-| **Condition** | The comparison operator: `always`, `>`, `>=`, `<`, `<=`, `==`, or `!=`. |
+| **JSON path** | The JSON property to inspect, for example `ok`, `data.status`, or `items[0].updateAvailable` (see more details below). |
+| **Condition** | The comparison operator: `always`, `>`, `>=`, `<`, `<=`, `==`, or `!=` (see more details below). |
 | **Alert value** | The value compared with the JSON value. |
-| **Display unit** | Optional cosmetic formatting for the value shown in the notification. |
+| **Display unit** | Optional cosmetic formatting for the value shown in the notification (see more details below). |
 | **Severity** | The notification severity: `info`, `warning`, or `danger`. |
-| **Notification details** | Controls how much information is shown in the notification. |
-| **Notification link** | The Degoog page opened when the notification is clicked. |
-| **Delay between checks** | Optional delay, in seconds, between retry attempts. |
+| **Notification details** | Controls how much information is shown in the notification (see more details below). |
+| **Notification link** | The Degoog page opened when the notification is clicked (see more details below). |
+| **Delay between checks** | Optional delay, in seconds, between retry attempts (see more details below). |
 | **Retries** | Optional number of additional checks before creating a notification. |
-| **Check interval** | The interval, in minutes, at which this monitor is checked. |
+| **Check interval** | The interval, in minutes, at which this monitor is checked (see more details below). |
 
 **Badge count**<br>Monitors marked ⓵ increment the numbered badge on the notification icon, while ⓿ monitors remain visible in the notification panel but are ignored by the badge counter. This is useful for permanent, low-priority metrics such as remaining engine API units or indexer database stats. The default is ⓵.
 

@@ -42,7 +42,7 @@ export default {
       ],
       default: DEFAULT_NOTIFICATION_ICON,
     },
-  	{
+    {
       key: "NotificationsInfo",
       type: "info",
       fieldset: "Included Notifications",
@@ -53,13 +53,13 @@ export default {
         "**Plugin updates**: counts installed plugins with an available update. The store repositories are refreshed every 4 hours.\n" +
         "**Proxy status**: reports proxies that fail the configured ping check. Checks every 10 minutes and when the tab becomes visible.\n",
     },
-  	{
+    {
       key: "apiMonitors",
-      type: "info",
       fieldset: "API monitors",
       description:
         "Add your own notifications based on endpoint checks; an alert is raised when a condition is met.\n" +
-        "**Please see the documentation (link in the bootom left corner of this panel) for details and examples for how to set them up.**",
+        "Use **✔️** to enable a monitor and **❌** to disable it without deleting its settings.\n" +
+        "**Please see the documentation (link in the bottom left corner of this panel) for details and examples for how to set them up.**",
       type: "list",
       addLabel: "+ Add API monitor",
       default: JSON.stringify([
@@ -78,6 +78,7 @@ export default {
           retries: "0",
           intervalMinutes: "30",
           includeInBadge: "⓵",
+          enabled: "✔️",
         },
         {
           label: "FlareSolverr instance is unreachable",
@@ -95,6 +96,7 @@ export default {
           retries: "1",
           intervalMinutes: "30",
           includeInBadge: "⓵",
+          enabled: "✔️",
         },
         {
           label: "Lolcat 4play extension is unreachable",
@@ -112,6 +114,7 @@ export default {
           retries: "1",
           intervalMinutes: "30",
           includeInBadge: "⓵",
+          enabled: "✔️",
         },
         {
           label: "Indexer db size",
@@ -128,15 +131,16 @@ export default {
           retries: "0",
           intervalMinutes: "30",
           includeInBadge: "⓿",
+          enabled: "✔️",
         },
       ]),
       itemSchema: [
       	{
-          key: "includeInBadge",
-          label: "Badge count",
+          key: "enabled",
+          label: "Monitoring: (enabled) ✔️/ (disabled) ❌",
           type: "select",
-          options: ["⓵", "⓿"],
-          default: "⓵",
+          options: ["✔️", "❌"],
+          default: "✔️",
         },
         {
           key: "label",
@@ -144,6 +148,13 @@ export default {
           type: "text",
           required: true,
           placeholder: "FlareSolverr test",
+        },
+        {
+          key: "includeInBadge",
+          label: "Badge count: (enabled) ⓵, (disabled) ⓿",
+          type: "select",
+          options: ["⓵", "⓿"],
+          default: "⓵",
         },
         {
           key: "endpoint",
