@@ -26,7 +26,7 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     placeholder: "YOUR_CONSOLE_API_KEY",
     description:
-      "Console key used to read /v1/usage. Search keys cannot access this endpoint.",
+      "Console key used to read /v1/usage. It seems Search API keys can also access this endpoint for now.",
   },
   {
     key: "periodStart",
