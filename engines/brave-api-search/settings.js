@@ -22,6 +22,6 @@ export const SETTINGS_SCHEMA = [
     type: "password",
     secret: true,
     placeholder: "bsk_admin_live_...",
-    description: "Optional. Admin key with the `usage:read` scope, used to read monthly usage. Admin keys cannot run searches.",
+    description: "Optional. Admin key with the `usage:read` scope, used to read monthly usage in the `/settings/API playground`menu or Notification Center plugin. Admin keys cannot run searches.",
   },
 ];
