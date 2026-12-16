@@ -10,7 +10,7 @@
   const STORE_URL = "/settings/store";
 
   const CHECK_INTERVAL_MS = 10 * 60 * 1000;        // Re-check status: 10 min
-  const REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000; // Refresh: 6 h
+  const REFRESH_INTERVAL_MS = 3 * 60 * 60 * 1000; // Refresh: 3 h
   const REFRESH_KEY = "degoogLastStoreRefresh";
 
   let updateCount = 0;
