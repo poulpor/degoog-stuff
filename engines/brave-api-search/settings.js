@@ -5,8 +5,8 @@ export const SETTINGS_SCHEMA = [
     type: "password",
     secret: true,
     required: true,
-    placeholder: "Enter your API key",
-    description: "Get an API key at brave.com/search/api",
+    placeholder: "bsk_live_v1_...",
+    description: "Get an API key at brave.com/search/api. Make sure to create and use an API key, not the search 'Plan key'",
   },
   {
     key: "safeSearch",
