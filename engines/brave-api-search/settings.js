@@ -16,4 +16,13 @@ export const SETTINGS_SCHEMA = [
     default: "moderate",
     description: "Filter explicit content from results.",
   },
+  {
+    key: "adminKey",
+    label: "Admin Key",
+    type: "password",
+    secret: true,
+    placeholder: "bsk_admin_live_...",
+    description:
+      "Admin key with the usage:read scope, used to read monthly usage. Admin keys cannot run searches.",
+  },
 ];
