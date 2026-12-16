@@ -6,7 +6,7 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     required: true,
     placeholder: "bsk_live_v1_...",
-    description: "Get an API key at brave.com/search/api. Make sure to create and use an API key, not the search 'Plan key'",
+    description: "Get an API key at brave.com/search/api. To access Brave Admin API usage metrics, create a dedicated API key for this engine instead of using the initial search 'Plan key'.",
   },
   {
     key: "safeSearch",
@@ -22,7 +22,6 @@ export const SETTINGS_SCHEMA = [
     type: "password",
     secret: true,
     placeholder: "bsk_admin_live_...",
-    description:
-      "Admin key with the usage:read scope, used to read monthly usage. Admin keys cannot run searches.",
+    description: "Optional. Admin key with the `usage:read` scope, used to read monthly usage. Admin keys cannot run searches.",
   },
 ];
