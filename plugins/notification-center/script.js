@@ -36,6 +36,12 @@ const MAX_API_MONITOR_RETRIES = 5;
 
 const DEFAULT_NOTIFICATION_ICON = "bell-solid";
 
+const BUILT_IN_NOTIFICATION_TYPES = [
+  "plugin-updates",
+  "degoog-update",
+  "proxy-status",
+];
+
 const NOTIFICATION_ICONS = {
   "bell-solid": "fa-solid fa-bell",
   "bell-regular": "fa-regular fa-bell",
@@ -296,10 +302,14 @@ function _notificationHtml(notification) {
   const icon = notification.icon || "fa-circle-info";
   const severity = notification.severity || "info";
 
+  const builtInClass = BUILT_IN_NOTIFICATION_TYPES.includes(notification.type)
+    ? " notification-center-item-builtin"
+    : "";
+
   return `
     <div class="notification-center-entry">
       <a
-        class="notification-center-item notification-center-item-${_escapeHtml(severity)}"
+        class="notification-center-item notification-center-item-${_escapeHtml(severity)}${builtInClass}"
         href="${_escapeHtml(_safeNotificationUrl(notification.url))}"
       >
         <span class="notification-center-item-icon">
