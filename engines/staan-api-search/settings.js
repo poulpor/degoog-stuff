@@ -26,7 +26,11 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     placeholder: "YOUR_CONSOLE_API_KEY",
     description:
-      "Console key used to read /v1/usage. It seems Search API keys can also access this endpoint for now.",
+      "Used to access the `https://api.staan.ai/v1/usage` endpoint (see [Staan documentation](https://docs.staan.ai/api/management#usage) for details). " +
+      "You can use the same Search API key you set above to access this endpoint.\n" +
+      "If set, an API endpoint will be available at `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`, " +
+      "exposing information such as your monthly credits remaining. You can then create a notification in the " +
+      "[Notification Center](https://degoog-org.github.io/community-extensions/#/extension/github.com/poulpor/degoog-stuff/plugins/notification-center) plugin.",
   },
   {
     key: "periodStart",
