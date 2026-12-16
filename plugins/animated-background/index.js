@@ -325,7 +325,7 @@ export default {
         "If set, this remote video takes priority over local video(s).\n" +
         "The video is downloaded once and cached locally. **Maximum size: 20 MB**.\n" +
         "\n" +
-        "I share a selection of various short videos at https://pics.pmchan.ovh/album/37C\n" +
+        "I share a selection of various short videos at https://pics.pmchan.ovh/album/CX\n" +
         "Click on a video preview, right-click the download link at the bottom right,\n" +
         "copy the link, then paste it here.\n" +
         "\n" +

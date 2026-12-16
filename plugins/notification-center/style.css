@@ -230,3 +230,6 @@ html[dir="rtl"] .notification-center-panel {
   background: var(--bg-hover);
   color: var(--text-primary);
 }
+.notification-center-item.notification-center-item-builtin .notification-center-item-icon {
+  color: var(--accent);
+}
