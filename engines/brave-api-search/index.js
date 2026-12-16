@@ -9,7 +9,7 @@ export { regions } from "./const/regions.js";
 export default class BraveApiSearchEngine {
   isClientExposed = false;
   name = "Brave Search API";
-  bangShortcut = "brave-api";
+  bangShortcut = "brave";
   settingsSchema = SETTINGS_SCHEMA;
 
   apiKey = "";
