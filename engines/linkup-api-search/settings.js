@@ -1,0 +1,44 @@
+import {
+  DEFAULT_DEPTH,
+  DEFAULT_MAX_RESULTS,
+  DEPTHS,
+  DEPTH_LABELS,
+  MAX_RESULTS,
+} from "./const/search.js";
+
+export const SETTINGS_SCHEMA = [
+  {
+    key: "apiKey",
+    label: "API Key",
+    type: "password",
+    secret: true,
+    required: true,
+    placeholder: "Enter your API key",
+    description: "Get an API key at app.linkup.so",
+  },
+  {
+    key: "depth",
+    label: "Search depth",
+    type: "select",
+    options: DEPTHS,
+    default: DEFAULT_DEPTH,
+    description:
+      "`flash` and `fast` pass the query to the index as written, without LLM interpretation. `standard` interprets the query and can run parallel sub-searches. See the [depth documentation](https://docs.linkup.so/pages/documentation/endpoints/search/overview.md).",
+  },
+  {
+    key: "maxResults",
+    label: "Results per search",
+    type: "number",
+    default: DEFAULT_MAX_RESULTS,
+    min: 1,
+    max: MAX_RESULTS,
+    description: "Number of sources returned by Linkup (1–20).",
+  },
+  {
+    key: "includeImages",
+    label: "Include images",
+    type: "checkbox",
+    default: false,
+    description: "Let Linkup surface relevant images alongside text results.",
+  },
+];
