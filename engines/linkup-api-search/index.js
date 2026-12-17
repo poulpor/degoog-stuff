@@ -43,7 +43,16 @@ export default class LinkupApiSearchEngine {
           );
         }
 
-        const result = await fetchBalance({ apiKey: this.apiKey });
+        let result;
+
+        try {
+          result = await fetchBalance({ apiKey: this.apiKey });
+        } catch {
+          return Response.json(
+            { error: "Unable to reach the Linkup balance API." },
+            { status: 502 }
+          );
+        }
 
         if (result.error) {
           return Response.json(
@@ -57,12 +66,13 @@ export default class LinkupApiSearchEngine {
 
         return Response.json({
           balance,
-          unit: "credits",
+          unit: "usd",
           depth: this.depth,
           costPerSearchUsd: costPerSearch,
-          estimatedSearches: Number.isFinite(balance)
-            ? Math.floor(balance / costPerSearch)
-            : null,
+          estimatedSearches:
+            Number.isFinite(balance) && costPerSearch > 0
+              ? Math.floor(balance / costPerSearch)
+              : null,
           source: "linkup-credits-balance",
         });
       },
