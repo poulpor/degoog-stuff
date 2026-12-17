@@ -4,7 +4,7 @@ import { parseResults } from "./parse.js";
 
 export default class IbouSearchEngine {
   isClientExposed = false;
-  name = "ibou Search";
+  name = "ibou";
   bangShortcut = "ibou";
   settingsSchema = SETTINGS_SCHEMA;
 
