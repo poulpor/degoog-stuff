@@ -3,6 +3,7 @@ const CACHE_TTL = 60 * 60 * 1000;
 const MAX_PERIOD_DAYS = 366;
 
 let cache = null;
+const pending = new Map();
 
 export const isValidDate = (value) =>
   typeof value === "string" &&
@@ -34,86 +35,96 @@ export const validatePeriod = (from, to) => {
 };
 
 export const currentMonthPeriod = (now = new Date()) => {
-  const year = now.getFullYear();
-  const month = now.getMonth();
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0));
 
-  const start = new Date(year, month, 1);
-  const end = new Date(year, month + 1, 0);
-
-  const format = (date) =>
-    [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, "0"),
-      String(date.getDate()).padStart(2, "0"),
-    ].join("-");
+  const format = (date) => date.toISOString().slice(0, 10);
 
   return { from: format(start), to: format(end) };
 };
 
 export async function fetchUsage({ consoleKey, from, to, keyId, doFetch = fetch }) {
-  const cacheKey = `${consoleKey.slice(-6)}:${from}:${to}:${keyId ?? ""}`;
+  const cacheKey = `${consoleKey}:${from}:${to}:${keyId ?? ""}`;
 
   if (cache?.key === cacheKey && Date.now() - cache.time < CACHE_TTL) {
     return cache.value;
   }
 
-  const params = new URLSearchParams({
-    from,
-    to,
-    granularity: "monthly",
-  });
+  if (pending.has(cacheKey)) return pending.get(cacheKey);
 
-  if (keyId) params.set("key_id", keyId);
+  const request = (async () => {
+    const params = new URLSearchParams({
+      from,
+      to,
+      granularity: "monthly",
+    });
 
-  const response = await doFetch(`${USAGE_URL}?${params}`, {
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${consoleKey}`,
-    },
-  });
+    if (keyId) params.set("key_id", keyId);
 
-  if (!response.ok) {
-    if (response.status === 401) {
-      return { error: "Invalid console API key.", status: 502 };
-    }
+    const response = await doFetch(`${USAGE_URL}?${params}`, {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${consoleKey}`,
+      },
+    });
 
-    if (response.status === 403) {
+    if (!response.ok) {
+      if (response.status === 401) {
+        return { error: "Invalid console API key.", status: 502 };
+      }
+
+      if (response.status === 403) {
+        return {
+          error: "This key cannot read usage. Use a console key.",
+          status: 502,
+        };
+      }
+
+      if (response.status === 410) {
+        return {
+          error: "This key has expired or been revoked.",
+          status: 502,
+        };
+      }
+
+      if (response.status === 429) {
+        return {
+          error: "staan rate limit reached. Try again shortly.",
+          status: 503,
+        };
+      }
+
       return {
-        error: "This key cannot read usage. Use a console key.",
+        error: `staan usage error (HTTP ${response.status}).`,
         status: 502,
       };
     }
 
-    if (response.status === 429) {
-      return {
-        error: "staan rate limit reached. Try again shortly.",
-        status: 503,
-      };
-    }
+    const data = await response.json();
+    const webSearch = data?.total?.web_search ?? 0;
+    const webSearchForAi = data?.total?.web_search_for_ai ?? 0;
 
     return {
-      error: `staan usage error (HTTP ${response.status}).`,
-      status: 502,
+      from: data?.from ?? from,
+      to: data?.to ?? to,
+      webSearch,
+      webSearchForAi,
+      billedTotal: data?.total?.total ?? webSearch + webSearchForAi,
+      keys: (data?.keys ?? []).map((key) => ({
+        keyId: key?.key_id ?? "",
+        name: key?.name ?? "",
+        webSearch: key?.total?.web_search ?? 0,
+      })),
     };
+  })();
+
+  pending.set(cacheKey, request);
+
+  try {
+    const value = await request;
+    if (!value.error) cache = { key: cacheKey, time: Date.now(), value };
+    return value;
+  } finally {
+    pending.delete(cacheKey);
   }
-
-  const data = await response.json();
-  const webSearch = data?.total?.web_search ?? 0;
-  const webSearchForAi = data?.total?.web_search_for_ai ?? 0;
-
-  const value = {
-    from: data?.from ?? from,
-    to: data?.to ?? to,
-    webSearch,
-    webSearchForAi,
-    billedTotal: data?.total?.total ?? webSearch + webSearchForAi,
-    keys: (data?.keys ?? []).map((key) => ({
-      keyId: key?.key_id ?? "",
-      name: key?.name ?? "",
-      webSearch: key?.total?.web_search ?? 0,
-    })),
-  };
-
-  cache = { key: cacheKey, time: Date.now(), value };
-  return value;
 }
