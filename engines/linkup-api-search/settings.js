@@ -39,6 +39,5 @@ export const SETTINGS_SCHEMA = [
     label: "Include images",
     type: "checkbox",
     default: false,
-    description: "Let Linkup surface relevant images alongside text results.",
-  },
+    "Not tested. Image results are currently filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
 ];
