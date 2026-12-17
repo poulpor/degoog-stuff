@@ -41,7 +41,7 @@
       "path": "engines/linkup-api-search",
       "name": "linkup API Search",
       "description": "linkup web search through their API. Access to this API requires a key.",
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "path": "engines/brave-api-search",
@@ -53,13 +53,13 @@
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
     {
       "path": "engines/staan-api-search",
       "name": "Staan API Search",
       "description": "Staan web search through their API. Access to this API requires a key.",
-      "version": "1.0.4"
+      "version": "1.0.5"
     }
   ],
   "transports": [],
