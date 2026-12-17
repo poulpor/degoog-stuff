@@ -42,4 +42,15 @@ export const SETTINGS_SCHEMA = [
     description:
       "Not tested. Image results are filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
   },
+  {
+    key: "linkupApiInfo",
+    type: "info",
+    fieldset: "API endpoint information",
+    description:
+      "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining balance.**\n\n" +
+      "In Notification Center, add an API monitor with:\n" +
+      "**API endpoint:** `/api/engine/poulpor-degoog-stuff-linkup-api-search/balance`\n" +
+      "**JSON path:** `balance`\n\n" +
+      "The balance is expressed in USD. The same response also provides `estimatedSearches` and `costPerSearchUsd`, based on the depth selected below.",
+  },
 ];
