@@ -23,13 +23,13 @@ export const SETTINGS_SCHEMA = [
     options: DEPTHS,
     default: DEFAULT_DEPTH,
     description:
-      "`flash` and `fast` pass the query to the index as written, without LLM interpretation. `standard` interprets the query and can run parallel sub-searches. See the [depth documentation](https://docs.linkup.so/pages/documentation/endpoints/search/overview.md) for costs differences.",
+      "`flash` and `fast` pass the query to the index as written, without LLM interpretation. `standard` interprets the query and can run parallel sub-searches. `deep` chains multiple searches and scrapes and costs ten times more per call. See the [depth documentation](https://docs.linkup.so/pages/documentation/endpoints/search/overview.md).",
   },
   {
     key: "maxResults",
     label: "Results per search",
     type: "number",
-    default: DEFAULT_MAX_RESULTS,
+    default: String(DEFAULT_MAX_RESULTS),
     min: 1,
     max: MAX_RESULTS,
     description: "Number of sources returned by Linkup (1–20).",
@@ -40,5 +40,6 @@ export const SETTINGS_SCHEMA = [
     type: "checkbox",
     default: false,
     description:
-      "Not tested. Image results are currently filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
+      "Not tested. Image results are filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
+  },
 ];
