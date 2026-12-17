@@ -41,7 +41,7 @@
       "path": "engines/linkup-api-search",
       "name": "linkup API Search",
       "description": "linkup web search through their API. Access to this API requires a key.",
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "path": "engines/brave-api-search",
