@@ -54,10 +54,9 @@ export default class IbouSearchEngine {
 
     try {
       const response = await doFetch(url, options);
-      context?.sentinel?.(response, this.name);
 
-      if (!response.ok) return [];
-
+      // Capturer les en-têtes avant tout retour anticipé :
+      // une réponse en erreur (429 par exemple) contient encore le solde.
       const unitsRemaining = response.headers.get("x-units-remaining");
 
       if (unitsRemaining !== null) {
@@ -65,9 +64,13 @@ export default class IbouSearchEngine {
 
         if (Number.isFinite(parsedUnits)) {
           this.lastUnitsRemaining = parsedUnits;
-          this.lastUnitsUpdatedAt = Date.now();
+          this.lastUnitsUpdatedAt = new Date().toISOString();
         }
       }
+
+      context?.sentinel?.(response, this.name);
+
+      if (!response.ok) return [];
 
       return parseResults(await response.json(), this.name);
     } catch (error) {

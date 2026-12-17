@@ -8,7 +8,7 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     required: true,
     placeholder: "Enter your API key",
-    description: "Get an API key at staan.ai",
+    description: "Search key used to run web searches. Get one at staan.ai.",
   },
   {
     key: "market",
@@ -26,11 +26,20 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     placeholder: "YOUR_CONSOLE_API_KEY",
     description:
-      "Used to access the `https://api.staan.ai/v1/usage` endpoint (see [Staan documentation](https://docs.staan.ai/api/management#usage) for details). " +
-      "You can use the same Search API key you set above to access this endpoint.\n" +
-      "If set, an API endpoint will be available at `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`, " +
+      "Key used to read usage from `https://api.staan.ai/v1/usage` (see [Staan documentation](https://docs.staan.ai/api/management#usage)). " +
+      "Some search keys also have account scope and work here; if the route returns a 403, use a key created in the staan console instead.\n" +
+      "If set, an API endpoint is available at `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`, " +
       "exposing information such as your monthly credits remaining. You can then create a notification in the " +
       "[Notification Center](https://degoog-org.github.io/community-extensions/#/extension/github.com/poulpor/degoog-stuff/plugins/notification-center) plugin.",
+  },
+  {
+    key: "monthlyCredits",
+    label: "Monthly credit limit",
+    type: "number",
+    default: "2000",
+    min: 1,
+    description:
+      "Credit allowance of your staan plan, used to compute remaining credits and usage percentage.",
   },
   {
     key: "periodStart",
@@ -48,4 +57,15 @@ export const SETTINGS_SCHEMA = [
     description:
       "Leave empty to use the current calendar month automatically.",
   },
+  {
+    key: "staanApiInfo",
+    type: "info",
+    fieldset: "API endpoint information",
+    description:
+      "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
+      "In Notification Center, add an API monitor with:\n" +
+      "**API endpoint:** `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`\n" +
+      "**JSON path:** `remaining`\n\n" +
+      "Other useful fields in the same response: `used`, `total`, `percentUsed` and `overLimit`. Figures are available through the previous day. Requires the Console API Key below.",
+  }, 
 ];

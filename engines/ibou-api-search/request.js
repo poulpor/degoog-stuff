@@ -2,12 +2,7 @@ export const API_URL = "https://platform.ibou.com/api/v1";
 
 export const MAX_RESULTS = 20;
 
-const DATE_FILTER_MAP = {
-  day: "date:" + formatDate(-1),
-  week: "date:" + formatDate(-7),
-  month: "date:" + formatDate(-30),
-  year: "date:" + formatDate(-365),
-};
+const DATE_FILTER_DAYS = { day: 1, week: 7, month: 30, year: 365 };
 
 function formatDate(daysAgo) {
   const date = new Date();
@@ -15,11 +10,13 @@ function formatDate(daysAgo) {
   return date.toISOString().slice(0, 10);
 }
 
+const buildDateFilter = (days) => `date:${formatDate(-days)}`;
+
 export const buildRequestBody = (query, timeFilter, maxResults) => {
   let finalQuery = query;
 
-  if (timeFilter && DATE_FILTER_MAP[timeFilter]) {
-    finalQuery = `${query} ${DATE_FILTER_MAP[timeFilter]}`;
+  if (timeFilter && DATE_FILTER_DAYS[timeFilter]) {
+    finalQuery = `${query} ${buildDateFilter(DATE_FILTER_DAYS[timeFilter])}`;
   }
 
   return {

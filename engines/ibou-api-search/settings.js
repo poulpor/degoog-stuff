@@ -12,7 +12,7 @@ export const SETTINGS_SCHEMA = [
     key: "maxResults",
     label: "Results per search",
     type: "number",
-    default: 10,
+    default: "10",
     min: 1,
     max: 20,
     description: "Number of results returned by ibou (1–20).",
@@ -25,5 +25,16 @@ export const SETTINGS_SCHEMA = [
     default: "results",
     description:
       "results costs 2 units per call; passage adds the best matching passage and costs 3 units.",
+  },
+  {
+    key: "ibouApiInfo",
+    type: "info",
+    fieldset: "API endpoint information",
+    description:
+      "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining units.**\n\n" +
+      "In Notification Center, add an API monitor with:\n" +
+      "**API endpoint:** `/api/engine/poulpor-degoog-stuff-ibou-api-search/units-remaining`\n" +
+      "**JSON path:** `remaining`\n\n" +
+      "The value is read from the `x-units-remaining` header of the last search, so it stays `null` until at least one search has been run since the plugin started.",
   },
 ];
