@@ -57,4 +57,15 @@ export const SETTINGS_SCHEMA = [
     description:
       "Leave empty to use the current calendar month automatically.",
   },
+  {
+    key: "staanApiInfo",
+    type: "info",
+    fieldset: "API endpoint information",
+    description:
+      "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
+      "In Notification Center, add an API monitor with:\n" +
+      "**API endpoint:** `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`\n" +
+      "**JSON path:** `remaining`\n\n" +
+      "Other useful fields in the same response: `used`, `total`, `percentUsed` and `overLimit`. Figures are available through the previous day. Requires the Console API Key below.",
+  }, 
 ];
