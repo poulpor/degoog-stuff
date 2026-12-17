@@ -12,7 +12,7 @@ export const SETTINGS_SCHEMA = [
     key: "maxResults",
     label: "Results per search",
     type: "number",
-    default: 10,
+    default: "10",
     min: 1,
     max: 20,
     description: "Number of results returned by ibou (1–20).",
