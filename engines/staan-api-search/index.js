@@ -4,7 +4,7 @@ import { parseResults } from "./parse.js";
 import { DEFAULT_MARKET, isPageInRange } from "./const/search.js";
 import { currentMonthPeriod, fetchUsage, validatePeriod } from "./usage.js";
 
-const MONTHLY_CREDITS = 2000;
+const DEFAULT_MONTHLY_CREDITS = 2000;
 
 export default class StaanApiSearchEngine {
   isClientExposed = false;
@@ -15,6 +15,7 @@ export default class StaanApiSearchEngine {
   apiKey = "";
   market = DEFAULT_MARKET;
   consoleApiKey = "";
+  monthlyCredits = DEFAULT_MONTHLY_CREDITS;
   periodStart = "";
   periodEnd = "";
 
@@ -22,6 +23,8 @@ export default class StaanApiSearchEngine {
     this.apiKey = settings.apiKey || "";
     this.market = settings.market || DEFAULT_MARKET;
     this.consoleApiKey = settings.consoleApiKey || "";
+    this.monthlyCredits =
+      Number(settings.monthlyCredits) || DEFAULT_MONTHLY_CREDITS;
     this.periodStart = settings.periodStart || "";
     this.periodEnd = settings.periodEnd || "";
   }
@@ -62,11 +65,20 @@ export default class StaanApiSearchEngine {
           return Response.json({ error: period.error }, { status: 400 });
         }
 
-        const usage = await fetchUsage({
-          consoleKey: this.consoleApiKey,
-          from,
-          to,
-        });
+        let usage;
+
+        try {
+          usage = await fetchUsage({
+            consoleKey: this.consoleApiKey,
+            from,
+            to,
+          });
+        } catch {
+          return Response.json(
+            { error: "Unable to reach the staan usage API." },
+            { status: 502 }
+          );
+        }
 
         if (usage.error) {
           return Response.json(
@@ -75,21 +87,19 @@ export default class StaanApiSearchEngine {
           );
         }
 
+        const limit = this.monthlyCredits;
         const used = usage.webSearch;
-        const remaining = Math.max(MONTHLY_CREDITS - used, 0);
+        const remaining = Math.max(limit - used, 0);
 
         return Response.json({
           periodStart: usage.from,
           periodEnd: usage.to,
           periodMode: customPeriod ? "custom" : "current-month",
-          total: MONTHLY_CREDITS,
+          total: limit,
           used,
           remaining,
-          percentUsed: Math.min(
-            Math.round((used / MONTHLY_CREDITS) * 100),
-            100
-          ),
-          overLimit: used > MONTHLY_CREDITS,
+          percentUsed: Math.min(Math.round((used / limit) * 100), 100),
+          overLimit: used > limit,
           webSearchForAi: usage.webSearchForAi,
           billedTotal: usage.billedTotal,
           keys: usage.keys,
