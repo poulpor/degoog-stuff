@@ -34,24 +34,31 @@ export default class BraveApiSearchEngine {
           );
         }
 
-        const usage = await fetchMonthlyUsage({ adminKey: this.adminKey });
+        try {
+          const usage = await fetchMonthlyUsage({ adminKey: this.adminKey });
 
-        if (usage.error) {
+          if (usage.error) {
+            return Response.json(
+              { error: usage.error },
+              { status: usage.status ?? 502 }
+            );
+          }
+
+          return Response.json({
+            month: usage.month,
+            periodStart: usage.periodStart,
+            periodEnd: usage.periodEnd,
+            totalRequests: usage.totalRequests,
+            plans: usage.plans,
+            dataRefreshedAt: usage.dataRefreshedAt,
+            source: "brave-admin-usage-api",
+          });
+        } catch {
           return Response.json(
-            { error: usage.error },
-            { status: usage.status ?? 502 }
+            { error: "Unable to reach the Brave Admin API." },
+            { status: 502 }
           );
         }
-
-        return Response.json({
-          month: usage.month,
-          periodStart: usage.periodStart,
-          periodEnd: usage.periodEnd,
-          totalRequests: usage.totalRequests,
-          plans: usage.plans,
-          dataRefreshedAt: usage.dataRefreshedAt,
-          source: "brave-admin-usage-api",
-        });
       },
     },
   ];
