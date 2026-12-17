@@ -23,7 +23,7 @@ export const SETTINGS_SCHEMA = [
     options: DEPTHS,
     default: DEFAULT_DEPTH,
     description:
-      "`flash` and `fast` pass the query to the index as written, without LLM interpretation. `standard` interprets the query and can run parallel sub-searches. See the [depth documentation](https://docs.linkup.so/pages/documentation/endpoints/search/overview.md).",
+      "`flash` and `fast` pass the query to the index as written, without LLM interpretation. `standard` interprets the query and can run parallel sub-searches. See the [depth documentation](https://docs.linkup.so/pages/documentation/endpoints/search/overview.md) for costs differences.",
   },
   {
     key: "maxResults",
@@ -39,5 +39,6 @@ export const SETTINGS_SCHEMA = [
     label: "Include images",
     type: "checkbox",
     default: false,
-    "Not tested. Image results are currently filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
+    description:
+      "Not tested. Image results are currently filtered out by the parser, so this has no visible effect in web search. Kept as a proof of concept for a possible future image search engine.",
 ];
