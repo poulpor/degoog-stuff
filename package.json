@@ -38,10 +38,16 @@
   "themes": [],
   "engines": [
     {
-      "path": "engines/brave-api-search",
-      "name": "Brave Search API",
-      "description": "Fork of the official Brave Search API engine by fccview. Adds an optional Admin key setting that exposes monthly Brave API usage through a degoog endpoint.",
+      "path": "engines/linkup-api-search",
+      "name": "linkup API Search",
+      "description": "linkup web search through their API. Access to this API requires a key.",
       "version": "1.0.0"
+    },
+    {
+      "path": "engines/brave-api-search",
+      "name": "Brave API Search",
+      "description": "Fork of the official Brave Search API engine by fccview. Adds an optional Admin key setting that exposes monthly Brave API usage through a degoog endpoint.",
+      "version": "1.0.1"
     },
     {
       "path": "engines/ibou-api-search",
