@@ -50,12 +50,6 @@
       "version": "1.0.4"
     },
     {
-      "path": "engines/brave-api-search",
-      "name": "Brave API Search",
-      "description": "Fork of the official Brave Search API engine by fccview. Adds an optional Admin key setting that exposes monthly Brave API usage through a degoog endpoint.",
-      "version": "1.0.4"
-    },
-    {
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
