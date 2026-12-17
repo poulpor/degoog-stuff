@@ -8,7 +8,7 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     required: true,
     placeholder: "Enter your API key",
-    description: "Get an API key at staan.ai",
+    description: "Search key used to run web searches. Get one at staan.ai.",
   },
   {
     key: "market",
@@ -26,11 +26,20 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     placeholder: "YOUR_CONSOLE_API_KEY",
     description:
-      "Used to access the `https://api.staan.ai/v1/usage` endpoint (see [Staan documentation](https://docs.staan.ai/api/management#usage) for details). " +
-      "You can use the same Search API key you set above to access this endpoint.\n" +
-      "If set, an API endpoint will be available at `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`, " +
+      "Key used to read usage from `https://api.staan.ai/v1/usage` (see [Staan documentation](https://docs.staan.ai/api/management#usage)). " +
+      "Some search keys also have account scope and work here; if the route returns a 403, use a key created in the staan console instead.\n" +
+      "If set, an API endpoint is available at `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`, " +
       "exposing information such as your monthly credits remaining. You can then create a notification in the " +
       "[Notification Center](https://degoog-org.github.io/community-extensions/#/extension/github.com/poulpor/degoog-stuff/plugins/notification-center) plugin.",
+  },
+  {
+    key: "monthlyCredits",
+    label: "Monthly credit limit",
+    type: "number",
+    default: "2000",
+    min: 1,
+    description:
+      "Credit allowance of your staan plan, used to compute remaining credits and usage percentage.",
   },
   {
     key: "periodStart",
