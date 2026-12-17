@@ -6,7 +6,7 @@ import { isCountryCode, isPageInRange } from "./const/search.js";
 
 export default class FirecrawlApiSearchEngine {
   isClientExposed = false;
-  name = "Firecrawl Search";
+  name = "Firecrawl";
   bangShortcut = "firecrawl";
   settingsSchema = SETTINGS_SCHEMA;
 
