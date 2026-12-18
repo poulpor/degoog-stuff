@@ -62,6 +62,12 @@
       "version": "1.1.0"
     },
     {
+      "path": "engines/ibou-api-search",
+      "name": "Exa API Search",
+      "description": "Exa web search through their API. Access to this API requires a key.",
+      "version": "1.0.0"
+    },
+    {
       "path": "engines/staan-api-search",
       "name": "Staan API Search",
       "description": "Staan web search through their API. Access to this API requires a key.",
