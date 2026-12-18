@@ -71,7 +71,7 @@
       "path": "engines/tavily-api-search",
       "name": "Tavily API Search",
       "description": "Tavily web search through their API. Access to this API requires a key.",
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "path": "engines/staan-api-search",
