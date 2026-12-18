@@ -10,7 +10,7 @@ import {
 
 export default class TavilyApiSearchEngine {
   isClientExposed = false;
-  name = "Tavily";
+  name = "Tavily Search";
   bangShortcut = "tavily";
   settingsSchema = SETTINGS_SCHEMA;
 
@@ -21,6 +21,10 @@ export default class TavilyApiSearchEngine {
   safeSearch = false;
   filterByDate = false;
   language = "";
+
+  // Local counters, used to verify billing when the usage API lags.
+  sessionCreditsUsed = 0;
+  sessionSearches = 0;
 
   routes = [
     {
@@ -52,7 +56,12 @@ export default class TavilyApiSearchEngine {
           );
         }
 
-        return Response.json({ ...usage, source: "tavily-usage" });
+        return Response.json({
+          ...usage,
+          sessionCreditsUsed: this.sessionCreditsUsed,
+          sessionSearches: this.sessionSearches,
+          source: "tavily-usage",
+        });
       },
     },
   ];
@@ -109,8 +118,18 @@ export default class TavilyApiSearchEngine {
         throw new Error("Tavily API error: HTTP " + response.status);
       }
 
+      const data = await response.json();
+
+      // Credits billed for this specific search, returned because
+      // include_usage is set in the request body.
+      const credits = Number(data?.usage?.credits);
+      if (Number.isFinite(credits)) {
+        this.sessionCreditsUsed += credits;
+        this.sessionSearches += 1;
+      }
+
       context?.sentinel?.(response, this.name);
-      return parseResults(await response.json(), this.name);
+      return parseResults(data, this.name);
     } catch (e) {
       if (e?.name === "SentinelBreach") throw e;
       return [];
