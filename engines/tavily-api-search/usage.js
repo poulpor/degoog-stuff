@@ -44,33 +44,54 @@ export async function fetchUsage({ apiKey, doFetch = fetch }) {
     }
 
     const data = await response.json();
-    const usage = Number(data?.key?.usage);
 
-    if (!Number.isFinite(usage)) {
+    const key = data?.key ?? {};
+    const account = data?.account ?? {};
+
+    // Limit and usage live at the account level on free plans, and at the
+    // key level on paid keys with an individual cap. Prefer whichever is set.
+    const rawLimit = Number.isFinite(key?.limit)
+      ? key.limit
+      : account?.plan_limit;
+    const rawUsage = Number.isFinite(key?.usage)
+      ? key.usage
+      : account?.plan_usage;
+
+    const usageCredits = Number.isFinite(rawUsage) ? rawUsage : null;
+    const limit = Number.isFinite(rawLimit) ? rawLimit : null;
+
+    // Only treat the response as invalid when neither level reports usage.
+    if (usageCredits === null && limit === null) {
       return { error: "Unexpected usage response.", status: 502 };
     }
 
-    // limit is null when the key is unlimited.
-    const rawLimit = data?.key?.limit;
-    const limit = Number.isFinite(rawLimit) ? rawLimit : null;
-    const remaining = limit === null ? null : Math.max(limit - usage, 0);
+    const remaining =
+      usageCredits === null || limit === null
+        ? null
+        : Math.max(limit - usageCredits, 0);
+
     const percentUsed =
-      limit === null ? null : Math.min(Math.round((usage / limit) * 100), 100);
+      usageCredits === null || limit === null || limit === 0
+        ? null
+        : Math.min(Math.round((usageCredits / limit) * 100), 100);
 
     return {
-      creditsUsed: usage,
+      creditsUsed: usageCredits,
       creditsLimit: limit,
       creditsRemaining: remaining,
       percentUsed,
-      estimatedCostUsd: Number((usage * COST_PER_CREDIT_USD).toFixed(4)),
+      estimatedCostUsd:
+        usageCredits === null
+          ? null
+          : Number((usageCredits * COST_PER_CREDIT_USD).toFixed(4)),
       costPerCreditUsd: COST_PER_CREDIT_USD,
-      searchUsage: data?.key?.search_usage ?? null,
-      extractUsage: data?.key?.extract_usage ?? null,
-      crawlUsage: data?.key?.crawl_usage ?? null,
-      mapUsage: data?.key?.map_usage ?? null,
-      researchUsage: data?.key?.research_usage ?? null,
-      planUsage: data?.account?.plan_usage ?? null,
-      planLimit: data?.account?.plan_limit ?? null,
+      searchUsage: key?.search_usage ?? null,
+      extractUsage: key?.extract_usage ?? null,
+      crawlUsage: key?.crawl_usage ?? null,
+      mapUsage: key?.map_usage ?? null,
+      researchUsage: key?.research_usage ?? null,
+      planUsage: account?.plan_usage ?? null,
+      planLimit: account?.plan_limit ?? null,
     };
   })();
 
