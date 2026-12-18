@@ -62,6 +62,12 @@
       "version": "1.1.1"
     },
     {
+      "path": "engines/kagi-api-search",
+      "name": "kagi API Search",
+      "description": "kagi web search through their API. Access to this API requires a key.",
+      "version": "1.0.0"
+    },
+    {
       "path": "engines/exa-api-search",
       "name": "Exa API Search",
       "description": "Exa web search through their API. Access to this API requires a key.",
