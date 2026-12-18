@@ -10,7 +10,7 @@ import {
 
 export default class TavilyApiSearchEngine {
   isClientExposed = false;
-  name = "Tavily Search";
+  name = "Tavily";
   bangShortcut = "tavily";
   settingsSchema = SETTINGS_SCHEMA;
 
