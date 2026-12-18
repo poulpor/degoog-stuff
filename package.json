@@ -53,7 +53,25 @@
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
-      "version": "1.1.0"
+      "version": "1.1.2"
+    },
+    {
+      "path": "engines/kagi-api-search",
+      "name": "kagi API Search",
+      "description": "kagi web search through their API. Access to this API requires a key.",
+      "version": "1.0.0"
+    },
+    {
+      "path": "engines/exa-api-search",
+      "name": "Exa API Search",
+      "description": "Exa web search through their API. Access to this API requires a key.",
+      "version": "1.0.0"
+    },
+    {
+      "path": "engines/tavily-api-search",
+      "name": "Tavily API Search",
+      "description": "Tavily web search through their API. Access to this API requires a key.",
+      "version": "1.0.1"
     },
     {
       "path": "engines/staan-api-search",

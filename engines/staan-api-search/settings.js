@@ -66,6 +66,6 @@ export const SETTINGS_SCHEMA = [
       "In Notification Center, add an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`\n" +
       "**JSON path:** `remaining`\n\n" +
-      "Other useful fields in the same response: `used`, `total`, `percentUsed` and `overLimit`. Figures are available through the previous day. Requires the Console API Key below.",
+      "Other useful fields in the same response: `used`, `total`, `percentUsed` and `overLimit`. Figures are available through the previous day. Requires the Console API Key you set above.",
   }, 
 ];
