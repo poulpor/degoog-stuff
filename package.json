@@ -53,7 +53,7 @@
       "path": "engines/brave-api-search",
       "name": "Brave API Search",
       "description": "⚠️This fork is deprecated, as an API endpoint was recently added in Brave API Search v1.2.0 engine, maintained by fccview in the `official-extensions` store.",
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "path": "engines/ibou-api-search",
