@@ -325,7 +325,7 @@ const ENGINE_MONITORS = [
     jsonPath: "totalRequests",
     operator: ">",
     valueUnit: "count",
-    defaultSuffix: "requests this month",
+    defaultSuffix: "/1000 requests this month",
     intervalMinutes: "15",
     what: "monthly requests",
     verb: "exceeds",
