@@ -70,7 +70,7 @@ html[dir="rtl"] .notification-center-panel {
   z-index: 9999;
   top: calc(100% + 8px);
   right: 0;
-  width: min(320px, calc(100vw - 16px));
+  width: min(330px, calc(100vw - 16px));
   max-height: 80vh;
   overflow: auto;
   padding: 12px;
