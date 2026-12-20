@@ -50,22 +50,10 @@
       "version": "1.0.4"
     },
     {
-      "path": "engines/brave-api-search",
-      "name": "Brave API Search",
-      "description": "⚠️This fork is deprecated, as an API endpoint was recently added in Brave API Search v1.2.0 engine, maintained by fccview in the `official-extensions` store.",
-      "version": "1.1.1"
-    },
-    {
       "path": "engines/ibou-api-search",
       "name": "ibou API Search",
       "description": "ibou web search through their API. Access to this API requires a key and is reserved for professionals with a valid VAT number.",
       "version": "1.1.2"
-    },
-    {
-      "path": "engines/kagi-api-search",
-      "name": "kagi API Search",
-      "description": "kagi web search through their API. Access to this API requires a key.",
-      "version": "1.0.0"
     },
     {
       "path": "engines/exa-api-search",
