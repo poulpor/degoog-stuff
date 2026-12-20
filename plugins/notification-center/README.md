@@ -11,11 +11,21 @@ A degoog plugin that adds a notification icon next to the `/settings` "cog" icon
 ## Built-in notifications
 - **degoog updates** — Compares the installed version against the latest stable version advertised by degoog, not the develop version.
 - **Plugin updates** — counts installed plugins with an available update.<br>
-- **Proxy status** — reports proxies that fail the configured ping check.<br>
+- **Proxy status** — reports proxies that fail the configured ping check.<br><br>
+- **Integrated search engine API monitors** - Brave, Exa, Firecrawl, ibou, Linkup, Staan, and Tavily API engines from the [`pmc-degoog-extensions`](github.com/poulpor/degoog-stuff) store are automatically monitored. Each has a setting with an alert value field (numeric, blank = display only) and a "Text after the value" if you want to add some extra description."
 
-## Create your own degoog notifications
-- **API monitors** — add your own notifications based on endpoint checks, an alert is raised when a condition is met.
+    Threshold behavior:<br>
+    blank threshold => "info" notification, the value is simply displayed and will never trigger a "warning" notification<br> 
+    filled threshold => switches to "warning" when the condition is met.<br> 
+    The condition is hardcoded: `<` for balances, `>` for Brave and Exa. Decimal numbers are not supported for Linkup.<br>
 
+    
+    Routes returning 401, 403, or 404: ignored, for example, for a disabled or not installed engine.<br>
+    Exa: **MONITORING NOT TESTED YET**, The API returns an expense in dollars (`total_cost_usd`), not a remaining balance. It requires a Team Management service key, which must be requested from Exa via email.<br><br>
+    **Interval: 15 minutes for these monitors.**<br>
+
+
+    ## "API monitors" list: manual monitors remain possible. A manual rule active on the same endpoint and the same JSON path will override the integrated monitor. A disabled rule with the same name and endpoint will be ignored.
 
 # Settings<br>
 ## Notification icon
@@ -23,8 +33,6 @@ Choose the icon shown in the header. Check https://fontawesome.com/search?q=noti
 Available icons are `bell solid/regular`, `message solid/regular`, `comment solid/regular`, `comment-dots solid/regular`, `envelope solid/regular`.
 
 ## API monitors
-
-
 
 **API monitors** let you watch degoog endpoints and create a notification when a configured condition is met.<br>Each monitor has its own check interval. Checks are scheduled independently: a monitor set to 5 minutes is checked approximately every 5 minutes, even if another monitor is set to 30 minutes or 1 hour.
 
@@ -38,9 +46,11 @@ Available icons are `bell solid/regular`, `message solid/regular`, `comment soli
 | **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz` (see more details below). |
 | **HTTP method** | The request method: `GET` or `POST`. |
 | **JSON path** | The JSON property to inspect, for example `ok`, `data.status`, or `items[0].updateAvailable` (see more details below). |
-| **Condition** | The comparison operator: `always`, `>`, `>=`, `<`, `<=`, `==`, or `!=` (see more details below). |
+| **Condition** | The comparison operator: `none`, `>`, `>=`, `<`, `<=`, `==`, or `!=` (see more details below). |
 | **Alert value** | The value compared with the JSON value. |
+| **Keep showing the value as info while the condition is not met (ignored if Condition is none)** | `yes`, `no`. |
 | **Display unit** | Optional cosmetic formatting for the value shown in the notification (see more details below). |
+| **Text after the value** | add some informative text after the value (e.g., "credits left," "€," "units spent", etc). |
 | **Severity** | The notification severity: `info`, `warning`, or `danger`. |
 | **Notification details** | Controls how much information is shown in the notification (see more details below). |
 | **Notification link** | The Degoog page opened when the notification is clicked (see more details below). |
