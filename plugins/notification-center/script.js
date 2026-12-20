@@ -33,6 +33,20 @@ const REFRESH_KEY = "degoogLastStoreRefresh";
 const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
 const MIN_API_MONITOR_INTERVAL_MS = 60 * 1000; // 1 minute
 const MAX_API_MONITOR_RETRIES = 5;
+const MAX_API_MONITORS = 20;
+
+// Operators that define an alert condition. Anything else (empty, "none",
+// legacy "always") means "no condition": the value is simply displayed.
+const CONDITION_OPERATORS = new Set([">", ">=", "<", "<=", "==", "!="]);
+
+// Ordering operators need a real numeric value: a missing value (null, empty,
+// not a number) must never be coerced to 0 and trigger an alert.
+const ORDERING_OPERATORS = new Set([">", ">=", "<", "<="]);
+
+// A monitored route answering with one of these statuses is treated as
+// "not applicable" (disabled or missing engine, expired session): no alert,
+// no notification, and it must not influence the bell visibility.
+const SKIPPED_STATUSES = new Set([401, 403, 404]);
 
 const DEFAULT_NOTIFICATION_ICON = "bell-solid";
 
@@ -186,7 +200,9 @@ let pluginUpdateCount = 0;
 let proxyDownHosts = [];
 
 let apiMonitors = [];
-let apiMonitorAlerts = [];
+// Stored monitor results: alerts (state "alert") and, optionally,
+// "all good" value displays (state "ok").
+let apiMonitorItems = [];
 
 let degoogUpdate = {
   installedVersion: "",
@@ -406,6 +422,15 @@ const _dismissNotificationUntil = (notificationId, until) => {
   _saveDismissedNotifications(dismissed);
 };
 
+const _clearDismissedNotification = (notificationId) => {
+  const dismissed = _readDismissedNotifications();
+
+  if (!(notificationId in dismissed)) return;
+
+  delete dismissed[notificationId];
+  _saveDismissedNotifications(dismissed);
+};
+
 function _dismissNotification(event) {
   const button = event.target.closest(".notification-center-item-dismiss");
 
@@ -426,7 +451,7 @@ function _dismissNotification(event) {
 
   if (notification?.type === "api-monitor") {
     const monitorState = _readMonitorState();
-    const monitorEntry = monitorState[notificationId];
+    const monitorEntry = monitorState[notification.monitorId];
 
     const nextCheck = Number(monitorEntry?.nextCheck || 0);
 
@@ -501,7 +526,9 @@ function _buildNotifications() {
     });
   }
 
-  apiMonitorAlerts.forEach((alert) => {
+  apiMonitorItems.forEach((alert) => {
+    const isOk = alert.state === "ok";
+
     const rawValue =
       alert.value === null || alert.value === undefined
         ? alert.reason || "unavailable"
@@ -513,7 +540,18 @@ function _buildNotifications() {
     let description = "";
 
     if (alert.showDetails !== "Name") {
-      title = `${alert.label}: ${value}`;
+      // No forced separator: the user decides how Name, value and suffix read
+      // together (for example "Linkup: US$" + 2.35 + "balance left").
+      // The suffix only follows a real value, never an error reason.
+      const suffix =
+        alert.value === null || alert.value === undefined
+          ? ""
+          : String(alert.valueSuffix || "").trim();
+
+      title = [alert.label, value, suffix]
+        .map((part) => String(part ?? "").trim())
+        .filter(Boolean)
+        .join(" ");
     }
 
     if (
@@ -524,24 +562,37 @@ function _buildNotifications() {
     }
 
     if (alert.showDetails === "NameValueEndpointCondition") {
-      const condition = alert.reason
-        ? alert.reason
-        : `${_formatValue(alert.value, alert.valueUnit || "raw")} ${alert.operator} ${_formatValue(alert.threshold, alert.valueUnit || "raw")}`;
+      let condition = "";
 
-      description = `${alert.endpoint} — ${condition}`;
+      if (isOk) {
+        condition = _hasCondition(alert.operator)
+          ? `alert if ${alert.operator} ${_formatValue(alert.threshold, alert.valueUnit || "raw")}`
+          : "";
+      } else {
+        condition = alert.reason
+          ? alert.reason
+          : `${_formatValue(alert.value, alert.valueUnit || "raw")} ${alert.operator} ${_formatValue(alert.threshold, alert.valueUnit || "raw")}`;
+      }
+
+      description = condition
+        ? `${alert.endpoint} — ${condition}`
+        : alert.endpoint;
     }
 
-    const includeInBadge = alert.includeInBadge !== "no";
+    const includeInBadge = !isOk && alert.includeInBadge !== "no";
 
     items.push({
-      id: alert.id,
+      // "All good" displays get their own id so that dismissing one never
+      // hides the alert that may replace it later.
+      id: isOk ? `${alert.id}|ok` : alert.id,
+      monitorId: alert.id,
       type: "api-monitor",
       count: includeInBadge ? 1 : 0,
       title,
       description,
       url: alert.linkUrl || "/settings",
       icon: "fa-gauge-high",
-      severity: alert.severity || "warning",
+      severity: isOk ? "info" : alert.severity || "warning",
     });
   });
 
@@ -898,11 +949,21 @@ const _getPathValue = (object, path) => {
     }, object);
 };
 
-const _compare = (value, operator, threshold) => {
-  if (operator === "always") {
-    return true;
-  }
+const _hasCondition = (operator) =>
+  CONDITION_OPERATORS.has(String(operator || "").trim());
 
+const _isChecked = (value) => {
+  const normalized = String(value ?? "").trim().toLowerCase();
+
+  return (
+    normalized.includes("✔") ||
+    normalized === "true" ||
+    normalized === "yes" ||
+    normalized === "1"
+  );
+};
+
+const _compare = (value, operator, threshold) => {
   const numericValue = Number(value);
   const numericThreshold = Number(threshold);
 
@@ -987,7 +1048,7 @@ const _saveMonitorState = (state) => {
   );
 };
 
-const _readStoredApiMonitorAlerts = () => {
+const _readStoredApiMonitorItems = () => {
   const state = _readMonitorState();
 
   return Object.values(state)
@@ -1042,6 +1103,7 @@ async function _checkMonitor(monitor) {
       : "NameValueEndpoint";
 
   const valueUnit = monitor.valueUnit || "raw";
+  const valueSuffix = String(monitor.valueSuffix || "").trim();
 
   const linkUrl =
     String(monitor.linkUrl || "/settings").trim() || "/settings";
@@ -1068,6 +1130,13 @@ async function _checkMonitor(monitor) {
   // Allow relative Degoog endpoints, including /healthz.
   if (!endpoint.startsWith("/")) return null;
 
+  const operator = String(monitor.operator || "").trim();
+  const hasCondition = _hasCondition(operator);
+
+  // Without a condition the value is always displayed (info, no badge).
+  const showWhenOk = !hasCondition || _isChecked(monitor.showValueWhenOk);
+
+  // Possible statuses: "alert", "ok", "skip" (nothing to report).
   const performCheck = async () => {
     try {
       const response = await fetch(endpoint, {
@@ -1076,36 +1145,64 @@ async function _checkMonitor(monitor) {
         cache: "no-store",
       });
 
-      _trackAuth(response);
+      // Intentionally no _trackAuth() here: a disabled or missing engine
+      // answers 403/404, which must not hide the bell.
+      if (SKIPPED_STATUSES.has(response.status)) {
+        return { status: "skip", value: null, reason: null };
+      }
 
       if (!response.ok) {
-        return {
-          alert: true,
-          value: null,
-          reason: `HTTP ${response.status}`,
-        };
+        return hasCondition
+          ? { status: "alert", value: null, reason: `HTTP ${response.status}` }
+          : { status: "skip", value: null, reason: null };
       }
 
       const data = await response.json();
       const value = _getPathValue(data, monitor.jsonPath);
 
+      // Missing or non-numeric value with an ordering operator: nothing to
+      // report (for example an engine that has no balance yet).
+      if (hasCondition && ORDERING_OPERATORS.has(operator)) {
+        const isMissing =
+          value === undefined ||
+          value === null ||
+          (typeof value === "string" && value.trim() === "") ||
+          !Number.isFinite(Number(value));
+
+        if (isMissing) {
+          return { status: "skip", value: null, reason: null };
+        }
+      }
+
+      if (!hasCondition) {
+        return value === undefined || value === null
+          ? { status: "skip", value: null, reason: null }
+          : { status: "ok", value, reason: null };
+      }
+
       return {
-        alert: _compare(value, monitor.operator, monitor.threshold),
+        status: _compare(value, operator, monitor.threshold) ? "alert" : "ok",
         value,
         reason: null,
       };
     } catch (error) {
-      return {
-        alert: true,
-        value: null,
-        reason: "Unreachable or invalid JSON",
-      };
+      return hasCondition
+        ? {
+            status: "alert",
+            value: null,
+            reason: "Unreachable or invalid JSON",
+          }
+        : { status: "skip", value: null, reason: null };
     }
   };
 
   let result = await performCheck();
 
-  for (let attempt = 0; attempt < retries && result.alert; attempt += 1) {
+  for (
+    let attempt = 0;
+    attempt < retries && result.status === "alert";
+    attempt += 1
+  ) {
     if (delayMs > 0) {
       await _sleep(delayMs);
     }
@@ -1113,23 +1210,41 @@ async function _checkMonitor(monitor) {
     result = await performCheck();
   }
 
-  if (!result.alert) return null;
+  if (result.status === "skip") return null;
+  if (result.status === "ok" && !showWhenOk) return null;
+
+  const isOk = result.status === "ok";
 
   return {
     id: _getMonitorId(monitor),
+    state: isOk ? "ok" : "alert",
     label: monitor.label || endpoint,
     endpoint,
     value: result.value,
     threshold: monitor.threshold,
-    operator: monitor.operator,
-    severity: monitor.severity || "warning",
+    operator,
+    severity: isOk ? "info" : monitor.severity || "warning",
     reason: result.reason,
     linkUrl,
     showDetails,
     valueUnit,
-    includeInBadge,
+    valueSuffix,
+    includeInBadge: isOk ? "no" : includeInBadge,
   };
 }
+
+const _runScheduledApiMonitors = async () => {
+  await _collectApiMonitors();
+
+  // Rebuild the notifications so that results found by the timer show up
+  // without waiting for the next global refresh.
+  _buildNotifications();
+  _renderBadge();
+
+  if (panelElement && panelElement.style.display !== "none") {
+    _renderPanel();
+  }
+};
 
 const _scheduleNextApiMonitorCheck = () => {
   if (apiMonitorTimer) {
@@ -1160,7 +1275,7 @@ const _scheduleNextApiMonitorCheck = () => {
   );
 
   apiMonitorTimer = setTimeout(() => {
-    _collectApiMonitors();
+    _runScheduledApiMonitors();
   }, delay);
 };
 
@@ -1179,7 +1294,7 @@ async function _collectApiMonitors() {
 
     if (configResponse.status === 401 || configResponse.status === 403) {
       apiMonitors = [];
-      apiMonitorAlerts = [];
+      apiMonitorItems = [];
       _saveMonitorState({});
       _scheduleNextApiMonitorCheck();
       return;
@@ -1187,7 +1302,7 @@ async function _collectApiMonitors() {
 
     if (!configResponse.ok) {
       apiMonitors = [];
-      apiMonitorAlerts = [];
+      apiMonitorItems = [];
       _scheduleNextApiMonitorCheck();
       return;
     }
@@ -1232,7 +1347,7 @@ async function _collectApiMonitors() {
 
     const dueMonitors = apiMonitors
       .filter(_isMonitorEnabled)
-      .slice(0, 10)
+      .slice(0, MAX_API_MONITORS)
       .filter((monitor) => {
         const monitorId = _getMonitorId(monitor);
         const entry = state[monitorId] || {};
@@ -1247,12 +1362,18 @@ async function _collectApiMonitors() {
           const monitorId = _getMonitorId(monitor);
           const interval = _getMonitorInterval(monitor);
 
-          const alert = await _checkMonitor(monitor);
+          const item = await _checkMonitor(monitor);
+
+          // Back to normal (or nothing to report): forget any dismissal of
+          // the alert so that a future alert is shown again.
+          if (!item || item.state !== "alert") {
+            _clearDismissedNotification(monitorId);
+          }
 
           state[monitorId] = {
             lastCheck: now,
             nextCheck: now + interval,
-            alert: alert || null,
+            alert: item || null,
           };
         })
       );
@@ -1260,10 +1381,10 @@ async function _collectApiMonitors() {
 
     _saveMonitorState(state);
 
-    apiMonitorAlerts = _readStoredApiMonitorAlerts();
+    apiMonitorItems = _readStoredApiMonitorItems();
   } catch (error) {
     // Keep the last known alerts on a temporary network/configuration error.
-    apiMonitorAlerts = _readStoredApiMonitorAlerts();
+    apiMonitorItems = _readStoredApiMonitorItems();
     console.warn("[NotificationCenter] API monitor check failed:", error);
   } finally {
     apiMonitorChecking = false;
