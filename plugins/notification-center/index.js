@@ -388,7 +388,7 @@ const ENGINE_MONITORS = [
     id: "parallel",
     title: "Parallel",
     name: "Parallel:",
-    endpoint: "/api/engine/parallel-api-search/creditsRemaining",
+    endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
     jsonPath: "searches",
     operator: ">",
     valueUnit: "count",
