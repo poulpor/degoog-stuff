@@ -13,7 +13,22 @@ export const SETTINGS_SCHEMA = [
     secret: true,
     required: true,
     placeholder: "Enter your API key",
-    description: "Generate an API key on platform.parallel.ai.\n**!!! IMPORTANT !!!**\nUsage counting: `/creditsRemaining` is a local counter, not a balance query.\nAfter each successful search, the plugin adds the count of the response's usage entry (sku_search, fallback 1) to a monthly total stored in `usage-counter.json`, reset on the 1st of each month (UTC).\nIt only covers searches made through this plugin, and resets if the file is deleted.\nParallel's [Get Balance](https://docs.parallel.ai/service-api/balance/get-balance) endpoint is not used: it requires a short-lived Account API OAuth token (scope balance:read), not a standard API key.\nCheck your real balance on platform.parallel.ai.",
+    description: "Generate an API key on platform.parallel.ai.\n**!!! IMPORTANT !!!**\nUsage counting: `/creditsRemaining` always returns a local counter.\nAfter each successful search, the plugin adds the count of the response's usage entry (sku_search, fallback 1) to a monthly total stored in `usage-counter.json`, reset on the 1st of each month (UTC).\nIt only covers searches made through this plugin, and resets if the file is deleted.\nFill in the optional Client ID and Refresh token below to also get your real balance.",
+  },
+  {
+    key: "clientId",
+    label: "Account API Client ID",
+    type: "text",
+    placeholder: "Optional",
+    description: "Optional, enables the real balance in `/creditsRemaining`.\nRegister once:\n`curl -X POST https://platform.parallel.ai/getServiceKeys/register -H \"Content-Type: application/json\" -d '{\"client_name\": \"degoog\"}'`\nCopy the returned `client_id`.",
+  },
+  {
+    key: "refreshToken",
+    label: "Account API Refresh token",
+    type: "password",
+    secret: true,
+    placeholder: "Optional",
+    description: "Get one with the [device code flow](https://docs.parallel.ai/integrations/account-api) using scope `balance:read`.\nThe plugin requests a 10 minute access token only when `/creditsRemaining` is called.\nParallel rotates the refresh token on each use, so the latest one is kept in `oauth-token.json`. Paste a new token here to replace it.\nIt expires after 30 days without use.",
   },
   {
     key: "mode",
