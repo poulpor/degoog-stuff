@@ -2,6 +2,7 @@ import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildHeaders, buildSearchBody, buildSearchUrl } from "./request.js";
 import { parseResults } from "./parse.js";
 import { getSnapshot, recordUsage } from "./counter.js";
+import { fetchBalance } from "./balance.js";
 import {
   DEFAULT_MAX_RESULTS,
   DEFAULT_MODE,
@@ -16,12 +17,16 @@ export default class ParallelApiSearchEngine {
   settingsSchema = SETTINGS_SCHEMA;
 
   apiKey = "";
+  clientId = "";
+  refreshToken = "";
   mode = DEFAULT_MODE;
   maxResults = DEFAULT_MAX_RESULTS;
   snippetChars = DEFAULT_SNIPPET_CHARS;
 
   configure(settings) {
     this.apiKey = settings.apiKey || "";
+    this.clientId = String(settings.clientId ?? "").trim();
+    this.refreshToken = String(settings.refreshToken ?? "").trim();
     this.mode = MODES.includes(settings.mode) ? settings.mode : DEFAULT_MODE;
     this.maxResults = Number(settings.maxResults) || DEFAULT_MAX_RESULTS;
     this.snippetChars = Number(settings.snippetChars) || DEFAULT_SNIPPET_CHARS;
@@ -31,12 +36,21 @@ export default class ParallelApiSearchEngine {
     {
       method: "get",
       path: "/creditsRemaining",
-      handler: async () =>
-        Response.json({
+      handler: async () => {
+        const counter = {
           ...getSnapshot(),
           source: "local-counter",
           note: "Searches made through this plugin only. Check your balance on platform.parallel.ai.",
-        }),
+        };
+        if (!this.clientId || !this.refreshToken) return Response.json(counter);
+
+        try {
+          const balance = await fetchBalance(this.clientId, this.refreshToken);
+          return Response.json({ ...counter, ...balance, source: "parallel-balance" });
+        } catch (e) {
+          return Response.json({ ...counter, error: e?.message || "Balance unavailable." });
+        }
+      },
     },
   ];
 

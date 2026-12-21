@@ -71,7 +71,7 @@
       "path": "engines/parallel-api-search",
       "name": "Parallel API Search",
       "description": "Parallel web search through their API. Access to this API requires a key.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "path": "engines/staan-api-search",
