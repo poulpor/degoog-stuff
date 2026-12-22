@@ -1054,9 +1054,19 @@ const _saveMonitorState = (state) => {
 const _readStoredApiMonitorItems = () => {
   const state = _readMonitorState();
 
-  return Object.values(state)
-    .filter((entry) => entry?.alert)
-    .map((entry) => entry.alert);
+  // Follow the order of the configured monitors (the drag & drop order of
+  // the settings list), not the order in which results were stored.
+  const position = new Map(
+    apiMonitors.map((monitor, index) => [_getMonitorId(monitor), index])
+  );
+
+  const rank = (monitorId) =>
+    position.has(monitorId) ? position.get(monitorId) : Number.MAX_SAFE_INTEGER;
+
+  return Object.entries(state)
+    .filter(([, entry]) => entry?.alert)
+    .sort(([left], [right]) => rank(left) - rank(right))
+    .map(([, entry]) => entry.alert);
 };
 
 const _acquireApiMonitorLock = () => {
