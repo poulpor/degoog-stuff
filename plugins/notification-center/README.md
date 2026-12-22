@@ -12,7 +12,7 @@ A degoog plugin that adds a notification icon next to the `/settings` "cog" icon
 - **degoog updates** — Compares the installed version against the latest stable version advertised by degoog, not the develop version.
 - **Plugin updates** — counts installed plugins with an available update.<br>
 - **Proxy status** — reports proxies that fail the configured ping check.<br><br>
-- **Integrated search engine API monitors** - Brave, Exa, Firecrawl, ibou, Linkup, Staan, and Tavily API engines from the [`pmc-degoog-extensions`](github.com/poulpor/degoog-stuff) store are automatically monitored. Each has a setting with an alert value field (numeric, blank = display only) and a "Text after the value" if you want to add some extra description."
+- **Integrated search engine API monitors** - [official Brave Search API engine](https://degoog-org.github.io/community-extensions/#/extension/github.com/degoog-org/official-extensions/engines/brave-api-search), Exa, Firecrawl, ibou, Linkup, Parallel, Staan, and Tavily API engines from my [pmc-degoog-extensions](https://degoog-org.github.io/community-extensions/#/?repos=github.com%2Fpoulpor%2Fdegoog-stuff) store are automatically monitored. Each has a setting with an alert value field (numeric, blank = display only) and a "Text after the value" if you want to add some extra description."
 
     Threshold behavior:<br>
     blank threshold => "info" notification, the value is simply displayed and will never trigger a "warning" notification<br> 
