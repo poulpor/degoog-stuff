@@ -27,6 +27,7 @@ const VALUE_UNIT_OPTIONS = [
   "percent",
   "fractionToPercent",
   "count",
+  "centsToDollars",
 ];
 
 const _parseMonitors = (raw) => {
@@ -385,8 +386,25 @@ const ENGINE_MONITORS = [
     verb: "falls below",
   },
   {
+    id: "parallelBalance",
+    title: "Parallel (balance and/or monthly searches, see the engine's own settings for details)",
+    name: "Parallel: US$",
+    endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
+    jsonPath: "creditBalanceCents",
+    operator: "<",
+    valueUnit: "centsToDollars",
+    defaultSuffix: "balance left",
+    intervalMinutes: "15",
+    what: "balance (US$)",
+    wholeNumbersOnly: true,
+    // The route returns cents, the alert value is entered in dollars.
+    thresholdFactor: 100,
+    suffixLabel: "Text after the balance",
+    verb: "falls below",
+  },
+  {
     id: "parallel",
-    title: "Parallel",
+    title: "Parallel (balance and/or monthly searches, see the engine's own settings for details)",
     name: "Parallel:",
     endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
     jsonPath: "searches",
@@ -395,6 +413,7 @@ const ENGINE_MONITORS = [
     defaultSuffix: "searches this month",
     intervalMinutes: "15",
     what: "monthly searches",
+    suffixLabel: "Text after the search count",
     verb: "exceeds",
   },
   {
@@ -452,7 +471,7 @@ const engineMonitorSettings = ENGINE_MONITORS.flatMap((engine) => [
   {
     key: _suffixKey(engine),
     fieldset: engine.title,
-    label: "Text after the value",
+    label: engine.suffixLabel || "Text after the value",
     type: "text",
     default: engine.defaultSuffix,
     placeholder: engine.defaultSuffix || "optional",
@@ -475,6 +494,10 @@ const _buildEngineMonitors = (settings, userMonitors) => {
       .trim()
       .replace(",", ".");
     const hasThreshold = rawThreshold !== "" && Number.isFinite(Number(rawThreshold));
+    let threshold = hasThreshold ? rawThreshold : "";
+    if (hasThreshold && engine.thresholdFactor) {
+      threshold = String(Math.round(Number(rawThreshold) * engine.thresholdFactor));
+    }
 
     const storedSuffix = settings[_suffixKey(engine)];
     const suffix =
@@ -490,7 +513,7 @@ const _buildEngineMonitors = (settings, userMonitors) => {
       method: "GET",
       jsonPath: engine.jsonPath,
       operator: hasThreshold ? engine.operator : "none",
-      threshold: hasThreshold ? rawThreshold : "",
+      threshold,
       showValueWhenOk: "yes",
       valueUnit: engine.valueUnit,
       valueSuffix: suffix,
