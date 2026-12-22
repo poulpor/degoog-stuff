@@ -23,7 +23,7 @@
       "path": "plugins/notification-center",
       "name": "Notification Center",
       "description": "Adds a notification icon to the main and results pages for degoog updates, plugin updates, proxy status and custom degoog API monitors.",
-      "version": "0.6.0",
+      "version": "0.6.2",
 	  "minDegoogVersion": "1.3.0",
       "type": "command"
     },
@@ -68,10 +68,22 @@
       "version": "1.0.2"
     },
     {
+      "path": "engines/parallel-api-search",
+      "name": "Parallel API Search",
+      "description": "Parallel web search through their API. Access to this API requires a key.",
+      "version": "1.0.2"
+    },
+    {
       "path": "engines/staan-api-search",
       "name": "Staan API Search",
       "description": "Staan web search through their API. Access to this API requires a key.",
       "version": "1.0.6"
+    },
+	{
+      "path": "engines/kagi-api-search",
+      "name": "Kagi",
+      "description": "Kagi web search through their API. Access to this API requires a key.",
+      "version": "1.0.1"
     }
   ],
   "transports": [],

@@ -190,6 +190,9 @@ const _formatValue = (value, unit) => {
     case "count":
       return numericValue.toLocaleString();
 
+    case "centsToDollars":
+      return (numericValue / 100).toFixed(2);
+
     default:
       return String(value);
   }
