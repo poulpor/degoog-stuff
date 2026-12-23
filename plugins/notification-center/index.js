@@ -338,7 +338,6 @@ const ENGINE_MONITORS = [
     operator: ">",
     valueUnit: "count",
     defaultSuffix: "requests this month",
-    intervalMinutes: "15",
     what: "monthly requests",
     verb: "exceeds",
   },
@@ -352,7 +351,6 @@ const ENGINE_MONITORS = [
     operator: ">",
     valueUnit: "raw",
     defaultSuffix: "spent this month",
-    intervalMinutes: "15",
     what: "monthly spend (US$)",
     wholeNumbersOnly: true,
     verb: "exceeds",
@@ -367,7 +365,6 @@ const ENGINE_MONITORS = [
     operator: "<",
     valueUnit: "raw",
     defaultSuffix: "monthly credits left",
-    intervalMinutes: "15",
     what: "credits remaining",
     verb: "falls below",
   },
@@ -381,7 +378,6 @@ const ENGINE_MONITORS = [
     operator: "<",
     valueUnit: "count",
     defaultSuffix: "units remaining",
-    intervalMinutes: "15",
     what: "units remaining",
     verb: "falls below",
   },
@@ -395,7 +391,6 @@ const ENGINE_MONITORS = [
     operator: "<",
     valueUnit: "raw",
     defaultSuffix: "",
-    intervalMinutes: "15",
     what: "balance (US$)",
     wholeNumbersOnly: true,
     verb: "falls below",
@@ -405,12 +400,11 @@ const ENGINE_MONITORS = [
     logo: "parallel",
     title: "Parallel",
     name: "Parallel: US$",
-    endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
+    endpoint: "/api/engine/parallel-api-search/creditsRemaining",
     jsonPath: "creditBalanceCents",
     operator: "<",
     valueUnit: "centsToDollars",
     defaultSuffix: "balance left",
-    intervalMinutes: "15",
     what: "balance (US$)",
     wholeNumbersOnly: true,
     // The route returns cents, the alert value is entered in dollars.
@@ -423,12 +417,11 @@ const ENGINE_MONITORS = [
     logo: "parallel",
     title: "Parallel",
     name: "Parallel:",
-    endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
+    endpoint: "/api/engine/parallel-api-search/creditsRemaining",
     jsonPath: "searches",
     operator: ">",
     valueUnit: "count",
     defaultSuffix: "searches this month",
-    intervalMinutes: "15",
     what: "monthly searches",
     suffixLabel: "Text after the search count",
     verb: "exceeds",
@@ -443,7 +436,6 @@ const ENGINE_MONITORS = [
     operator: "<",
     valueUnit: "count",
     defaultSuffix: "credits",
-    intervalMinutes: "15",
     what: "credits remaining",
     verb: "falls below",
   },
@@ -457,11 +449,36 @@ const ENGINE_MONITORS = [
     operator: "<",
     valueUnit: "raw",
     defaultSuffix: "monthly credits left",
-    intervalMinutes: "15",
     what: "credits remaining",
     verb: "falls below",
   },
 ];
+
+const ENGINE_INTERVAL_DEFAULT = 15;
+const ENGINE_INTERVAL_MIN = 5;
+const ENGINE_INTERVAL_MAX = 1440;
+
+const _engineInterval = (settings) => {
+  const raw = Number(
+    String(settings.engineIntervalMinutes ?? "").trim().replace(",", ".")
+  );
+
+  if (!Number.isFinite(raw) || raw <= 0) return ENGINE_INTERVAL_DEFAULT;
+
+  return Math.min(
+    ENGINE_INTERVAL_MAX,
+    Math.max(ENGINE_INTERVAL_MIN, Math.round(raw))
+  );
+};
+
+const engineIntervalSetting = {
+  key: "engineIntervalMinutes",
+  fieldset: "API search engines",
+  label: "Check interval for all API search engines (minutes, 5 to 1440)",
+  type: "number",
+  default: String(ENGINE_INTERVAL_DEFAULT),
+  placeholder: String(ENGINE_INTERVAL_DEFAULT),
+};
 
 const _thresholdKey = (engine) => `${engine.id}Threshold`;
 const _suffixKey = (engine) => `${engine.id}Suffix`;
@@ -474,7 +491,7 @@ const engineMonitorsInfo = {
     "Credit and usage counters of the API search engines are monitored automatically (an engine that is not installed, or has no value yet, is ignored).\n" +
     "Each one is displayed as an info notification. Enter an **alert value** to get a warning when the value crosses it, and optionally change the **text after the value**.\n" +
     "Leave the alert value empty for display only.\n" +
-    "These counters are checked every 15 minutes.\n",
+    "These counters are checked at the interval set below (15 minutes by default).\n",
 };
 
 const engineMonitorSettings = ENGINE_MONITORS.flatMap((engine) => [
@@ -541,7 +558,7 @@ const _buildEngineMonitors = (settings, userMonitors) => {
       linkUrl: "/settings/engines",
       checkDelaySeconds: "0",
       retries: "0",
-      intervalMinutes: engine.intervalMinutes,
+      intervalMinutes: String(_engineInterval(settings)),
       logo: engine.logo,
     };
   });
@@ -581,6 +598,7 @@ export default {
     notificationIconSetting,
     includedNotificationsInfo,
     engineMonitorsInfo,
+    engineIntervalSetting,
     ...engineMonitorSettings,
     apiMonitorsSetting,
   ],
