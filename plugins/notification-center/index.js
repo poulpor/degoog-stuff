@@ -109,6 +109,7 @@ const includedNotificationsInfo = {
 const DEFAULT_API_MONITORS = [
   {
     label: "degoog is unhealthy",
+    icon: "fa-solid fa-triangle-exclamation",
     endpoint: "/health",
     method: "GET",
     jsonPath: "ok",
@@ -128,6 +129,7 @@ const DEFAULT_API_MONITORS = [
   },
   {
     label: "FlareSolverr instance is unreachable",
+    icon: "fa-solid fa-face-dizzy",
     endpoint:
       "/api/extensions/transports/degoog-org-official-extensions-flaresolverr-transport/test",
     method: "POST",
@@ -148,6 +150,7 @@ const DEFAULT_API_MONITORS = [
   },
   {
     label: "Lolcat 4play browser's extension is unreachable.",
+    icon: "fa-solid fa-face-dizzy",
     endpoint:
       "/api/extensions/transports/degoog-org-official-extensions-lolcat-4play-transport/test",
     method: "POST",
@@ -169,6 +172,7 @@ const DEFAULT_API_MONITORS = [
   {
     label: "Indexer db size",
     endpoint: "/api/indexer/stats",
+    icon: "fa-solid fa-database",
     method: "GET",
     jsonPath: "dbSizeBytes",
     operator: "none",
@@ -551,7 +555,8 @@ const apiMonitorsSetting = {
     "Use **✔️** to enable a monitor and **❌** to disable it without deleting its settings.\n" +
     "Set **Condition** to **none** to simply display the value returned by the JSON path (info, never counted in the badge).\n" +
     "With a condition, set the **Keep showing the value** option to **yes** to keep displaying the value as info while no alert is triggered.\n" +
-    "A monitored route answering 401, 403 or 404 (for example a disabled engine) is ignored. Up to 20 enabled monitors are checked.\n" +
+    "A monitored route answering 401, 403 or 404 (for example a disabled engine) is ignored. Up to 20 enabled monitors are checked.\n\n" +
+    "**Drag and drop the monitors to change their order in the notification panel. Built-in notifications (updates, proxies) always come first, and the API search engine monitors always come last.**\n\n" +
     "**Please see the documentation (link in the bottom left corner of this panel) for details and examples for how to set them up.**",
   type: "list",
   addLabel: "+ Add API monitor",
