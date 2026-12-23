@@ -42,6 +42,7 @@ Available icons are `bell solid/regular`, `message solid/regular`, `comment soli
 |---|---|
 | **Monitoring** | Use ✔️ to enable a monitor and ❌ to disable it without deleting its settings. |
 | **Name** | The monitor name shown in the notification. |
+| **Icon** | optional, Font Awesome classes, fa-database, fa-triangle-exclamation, ... |
 | **Badge count** | ⓵ Include in badge count / ⓿ (see more details below). |
 | **degoog endpoint** | The relative Degoog API endpoint to request, for example `/healthz` (see more details below). |
 | **HTTP method** | The request method: `GET` or `POST`. |
