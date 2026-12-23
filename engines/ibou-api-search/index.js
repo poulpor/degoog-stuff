@@ -1,6 +1,9 @@
 import { SETTINGS_SCHEMA } from "./settings.js";
 import { buildRequest } from "./request.js";
 import { parseResults } from "./parse.js";
+import { loadUnits, saveUnits } from "./units.js";
+
+const initialUnits = loadUnits();
 
 export default class IbouSearchEngine {
   isClientExposed = false;
@@ -12,8 +15,8 @@ export default class IbouSearchEngine {
   maxResults = 10;
   detail = "results";
 
-  lastUnitsRemaining = null;
-  lastUnitsUpdatedAt = null;
+  lastUnitsRemaining = initialUnits.remaining;
+  lastUnitsUpdatedAt = initialUnits.updatedAt;
 
   routes = [
     {
@@ -65,6 +68,7 @@ export default class IbouSearchEngine {
         if (Number.isFinite(parsedUnits)) {
           this.lastUnitsRemaining = parsedUnits;
           this.lastUnitsUpdatedAt = new Date().toISOString();
+          saveUnits(this.lastUnitsRemaining, this.lastUnitsUpdatedAt);
         }
       }
 
