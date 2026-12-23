@@ -203,6 +203,12 @@ const API_MONITOR_ITEM_SCHEMA = [
     placeholder: "FlareSolverr test",
   },
   {
+    key: "icon",
+    label: "Icon (optional, Font Awesome classes)",
+    type: "text",
+    placeholder: "fa-solid fa-database",
+  },
+  {
     key: "includeInBadge",
     label: "Badge count when alerting: (enabled) ⓵, (disabled) ⓿",
     type: "select",
@@ -320,6 +326,7 @@ const API_MONITOR_ITEM_SCHEMA = [
 const ENGINE_MONITORS = [
   {
     id: "brave",
+    logo: "brave",
     title: "Brave",
     name: "Brave:",
     endpoint: "/api/engine/degoog-org-official-extensions-brave-api-search/usage",
@@ -333,6 +340,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "exa",
+    logo: "exa",
     title: "Exa",
     name: "Exa: US$",
     endpoint: "/api/engine/poulpor-degoog-stuff-exa-api-search/credits",
@@ -347,6 +355,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "firecrawl",
+    logo: "firecrawl",
     title: "Firecrawl",
     name: "Firecrawl:",
     endpoint: "/api/engine/poulpor-degoog-stuff-firecrawl-api-search/credits",
@@ -360,6 +369,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "ibou",
+    logo: "ibou",
     title: "ibou",
     name: "ibou:",
     endpoint: "/api/engine/poulpor-degoog-stuff-ibou-api-search/units-remaining",
@@ -373,6 +383,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "linkup",
+    logo: "linkup",
     title: "Linkup",
     name: "Linkup credit balance: US$",
     endpoint: "/api/engine/poulpor-degoog-stuff-linkup-api-search/balance",
@@ -387,7 +398,8 @@ const ENGINE_MONITORS = [
   },
   {
     id: "parallelBalance",
-    title: "Parallel (balance and/or monthly searches, see the engine's own settings for details)",
+    logo: "parallel",
+    title: "Parallel",
     name: "Parallel: US$",
     endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
     jsonPath: "creditBalanceCents",
@@ -404,7 +416,8 @@ const ENGINE_MONITORS = [
   },
   {
     id: "parallel",
-    title: "Parallel (balance and/or monthly searches, see the engine's own settings for details)",
+    logo: "parallel",
+    title: "Parallel",
     name: "Parallel:",
     endpoint: "/api/engine/poulpor-degoog-stuff-parallel-api-search/creditsRemaining",
     jsonPath: "searches",
@@ -418,6 +431,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "staan",
+    logo: "staan",
     title: "Staan",
     name: "Staan:",
     endpoint: "/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining",
@@ -431,6 +445,7 @@ const ENGINE_MONITORS = [
   },
   {
     id: "tavily",
+    logo: "tavily",
     title: "Tavily",
     name: "Tavily:",
     endpoint: "/api/engine/poulpor-degoog-stuff-tavily-api-search/credits",
@@ -523,6 +538,7 @@ const _buildEngineMonitors = (settings, userMonitors) => {
       checkDelaySeconds: "0",
       retries: "0",
       intervalMinutes: engine.intervalMinutes,
+      logo: engine.logo,
     };
   });
 };
@@ -531,12 +547,11 @@ const apiMonitorsSetting = {
   key: "apiMonitors",
   label: "API monitors",
   description:
-    "Add your own notifications based on endpoint checks (the API search engines above are already monitored); an alert is raised when a condition is met.\n\n" +
+    "Add your own notifications based on endpoint checks (the API search engines above are already monitored); an alert is raised when a condition is met.\n" +
     "Use **✔️** to enable a monitor and **❌** to disable it without deleting its settings.\n" +
     "Set **Condition** to **none** to simply display the value returned by the JSON path (info, never counted in the badge).\n" +
     "With a condition, set the **Keep showing the value** option to **yes** to keep displaying the value as info while no alert is triggered.\n" +
-    "A monitored route answering 401, 403 or 404 (for example a disabled engine) is ignored. Up to 20 enabled monitors are checked.\n\n" +
-    "**Drag and drop the monitors to change their order in the notification panel. Built-in notifications (updates, proxies) always come first, and the API search engine monitors always come last.**\n\n" +
+    "A monitored route answering 401, 403 or 404 (for example a disabled engine) is ignored. Up to 20 enabled monitors are checked.\n" +
     "**Please see the documentation (link in the bottom left corner of this panel) for details and examples for how to set them up.**",
   type: "list",
   addLabel: "+ Add API monitor",
