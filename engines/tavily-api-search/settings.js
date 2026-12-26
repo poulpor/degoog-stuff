@@ -67,7 +67,8 @@ export const SETTINGS_SCHEMA = [
     fieldset: "API endpoint information",
     description:
       "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
-      "In Notification Center, add an API monitor with:\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your remaining credits as an info notification, and you can set an alert value in that plugin's \"tavily\" settings to be warned when the credits falls below it.\n\n" +
+      "If you prefer, you can define a rule to monitor this endpoint in the Notification Center by adding an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-tavily-api-search/credits`\n" +
       "**JSON path:** `creditsRemaining`\n\n" +
       "Use `creditsUsed` instead if you want to display consumed credits. The same API key is used for both search and usage.",
