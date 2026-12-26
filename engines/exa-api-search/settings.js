@@ -52,7 +52,8 @@ export const SETTINGS_SCHEMA = [
     fieldset: "API endpoint information",
     description:
       "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
-      "In Notification Center, add an API monitor with:\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your balance as an info notification, and you can set an alert value in that plugin's \"Exa\" settings to be warned when the balance falls below it.\n\n" +
+      "If you prefer, you can define a rule to monitor this endpoint in the Notification Center by adding an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-exa-api-search/credits`\n" +
       "**JSON path:** `creditsUsd`\n\n" +
       "The balance is the team's prepaid credit in USD, and can lag real usage by up to 5 minutes. It requires the service key below, not the search key.",

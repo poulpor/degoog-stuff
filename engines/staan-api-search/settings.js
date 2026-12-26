@@ -63,7 +63,8 @@ export const SETTINGS_SCHEMA = [
     fieldset: "API endpoint information",
     description:
       "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
-      "In Notification Center, add an API monitor with:\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your remaining searches as an info notification, and you can set an alert value in that plugin's \"staan\" settings to be warned when the remaining allowed searches falls below it.\n\n" +
+      "If you prefer, you can define a rule to monitor this endpoint in the Notification Center by adding an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`\n" +
       "**JSON path:** `remaining`\n\n" +
       "Other useful fields in the same response: `used`, `total`, `percentUsed` and `overLimit`. Figures are available through the previous day. Requires the Console API Key you set above.",
