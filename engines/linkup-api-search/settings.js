@@ -48,7 +48,8 @@ export const SETTINGS_SCHEMA = [
     fieldset: "API endpoint information",
     description:
       "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining balance.**\n\n" +
-      "In Notification Center, add an API monitor with:\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your balance as an info notification, and you can set an alert value in that plugin's \"linkup\" settings to be warned when the balance falls below it.\n\n" +
+      "If you prefer, you can define a rule to monitor this endpoint in the Notification Center by adding an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-linkup-api-search/balance`\n" +
       "**JSON path:** `balance`\n\n" +
       "The balance is expressed in USD. The same response also provides `estimatedSearches` and `costPerSearchUsd`, based on the depth selected below.",
