@@ -30,8 +30,12 @@ export const SETTINGS_SCHEMA = [
     type: "info",
     fieldset: "API endpoint information",
     description:
-      "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
-      "In Notification Center, add an API monitor with:\n" +
+
+    type: "info",
+    fieldset: "API endpoint information",
+    description:
+      "**This engine exposes an API endpoint (visible in degoog's API playground) that returns the remaining credits.**\n\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your balance as an info notification, and you can set an alert value in that plugin's \"Firecrawl\" settings to be warned when the balance falls below it.\n\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-firecrawl-api-search/credits`\n" +
       "**JSON path:** `remainingCredits`\n\n" +
       "The same response also provides `estimatedSearches`, `billingPeriodEnd` and `daysRemaining`, following the 30-day billing cycle of your account rather than the calendar month.",
