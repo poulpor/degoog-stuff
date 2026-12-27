@@ -1,6 +1,7 @@
 const CREDITS_URL = "https://api.firecrawl.dev/v2/team/credit-usage";
 
 const CACHE_TTL = 5 * 60 * 1000;
+const REQUEST_TIMEOUT_MS = 15000;
 
 // Coût d'une recherche : 2 crédits, quel que soit le limit demandé.
 const CREDITS_PER_SEARCH = 2;
@@ -32,6 +33,7 @@ export async function fetchCredits({ apiKey, doFetch = fetch }) {
         Accept: "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
     if (!response.ok) {
