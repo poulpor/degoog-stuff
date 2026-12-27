@@ -70,4 +70,3 @@ export const SETTINGS_SCHEMA = [
       "The balance is expressed in USD. The same response also provides `estimatedSearches` and `costPerSearchUsd`, based on the depth selected below.",
   },
 ];
-];
