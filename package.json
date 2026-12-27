@@ -41,7 +41,7 @@
       "path": "engines/firecrawl-api-search",
       "name": "Firecrawl API Search",
       "description": "Firecrawl web search through their API. Access to this API requires a key.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "path": "engines/linkup-api-search",
