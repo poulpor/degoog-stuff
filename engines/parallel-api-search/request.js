@@ -5,6 +5,7 @@ import {
   FRESHNESS_DAYS,
   MAX_RESULTS_LIMIT,
   MODES,
+  SUPPORTED_LOCATIONS,
 } from "./const/search.js";
 
 const toDateString = (daysAgo) => {
@@ -13,8 +14,12 @@ const toDateString = (daysAgo) => {
   return date.toISOString().slice(0, 10);
 };
 
-const toCountry = (region) =>
-  typeof region === "string" && /^[a-z]{2}$/i.test(region) ? region.toLowerCase() : "";
+const toLocation = (region) => {
+  if (typeof region !== "string" || !/^[a-z]{2}$/i.test(region.trim())) return "";
+  const code = region.trim().toLowerCase();
+  const normalized = code === "uk" ? "gb" : code;
+  return SUPPORTED_LOCATIONS.has(normalized) ? normalized : "";
+};
 
 export const buildSearchBody = (query, timeFilter, context, options = {}) => {
   const q = String(query ?? "").trim();
@@ -27,8 +32,8 @@ export const buildSearchBody = (query, timeFilter, context, options = {}) => {
 
   const advanced_settings = { max_results: maxResults };
 
-  const country = toCountry(context?.region);
-  if (country) advanced_settings.location = country;
+  const location = toLocation(context?.region);
+  if (location) advanced_settings.location = location;
 
   if (timeFilter && FRESHNESS_DAYS[timeFilter]) {
     advanced_settings.source_policy = {
