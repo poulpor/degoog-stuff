@@ -12,7 +12,7 @@ export const SETTINGS_SCHEMA = [
   {
     key: "safeSearch",
     label: "Safe search",
-    type: "checkbox",
+    type: "toggle",
     default: false,
     description:
       "Enable Firecrawl's `safe` filter to omit explicit content from results.",
@@ -23,7 +23,31 @@ export const SETTINGS_SCHEMA = [
     type: "text",
     placeholder: "FR",
     description:
-      "Optional two-letter ISO country code used to geo-target results. Defaults to US on Firecrawl's side when empty.",
+      "Optional two-letter ISO country code used to geo-target results. Defaults to US on Firecrawl's side when empty. The region of the current search, when present, takes precedence.",
+  },
+  {
+    key: "location",
+    label: "Location",
+    type: "text",
+    placeholder: "Paris,Ile-de-France,France",
+    description:
+      "Optional location to geo-target results more precisely, for example `Germany` or `San Francisco,California,United States`. Firecrawl recommends setting it together with the country. It is ignored when the region of the current search differs from the country configured above.",
+  },
+  {
+    key: "includeDomains",
+    label: "Only these domains",
+    type: "textarea",
+    placeholder: "example.com\ndocs.example.org",
+    description:
+      "Optional. Restrict results to these domains, one per line or separated by commas. Hostnames only: protocol and path are removed automatically. Takes precedence over the exclusion list below.",
+  },
+  {
+    key: "excludeDomains",
+    label: "Excluded domains",
+    type: "textarea",
+    placeholder: "pinterest.com\nquora.com",
+    description:
+      "Optional. Remove results from these domains, one per line or separated by commas. Ignored when the list above is filled in.",
   },
   {
     key: "firecrawlApiInfo",
