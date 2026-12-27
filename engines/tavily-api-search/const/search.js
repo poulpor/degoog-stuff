@@ -1,5 +1,6 @@
 export const API_URL = "https://api.tavily.com/search";
-
+// Recommandation de la documentation (best practices), pas une limite dure.
+export const MAX_QUERY_LENGTH = 1500;
 // Tavily has no pagination: max_results is capped at 20.
 export const PAGE_SIZE = 10;
 export const MAX_PAGE = 1;
