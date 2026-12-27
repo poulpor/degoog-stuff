@@ -32,27 +32,27 @@ export const SETTINGS_SCHEMA = [
   {
     key: "includeImages",
     label: "Include images",
-    type: "checkbox",
-    default: false,
+    type: "toggle",
+    default: true,
     description:
       "Ask Tavily for images on each result, used as the result thumbnail in degoog.",
   },
   {
     key: "safeSearch",
     label: "Safe search",
-    type: "checkbox",
+    type: "toggle",
     default: false,
     description:
       "Filter adult or unsafe content. Not supported with `fast` or `ultra-fast` search depths.",
   },
-  {
-    key: "filterByDate",
-    label: "Strict date filtering",
-    type: "checkbox",
-    default: false,
-    description:
-      "When enabled, results outside the selected time range are removed, including pages with no detectable publish date. This can return fewer results, and older but relevant pages may disappear.",
-  },
+//  {
+//    key: "filterByDate",
+//    label: "Strict date filtering",
+//    type: "toggle",
+//    default: false,
+//    description:
+//      "When enabled, results outside the selected time range are removed, including pages with no detectable publish date. This can return fewer results, and older but relevant pages may disappear.",
+//  },
   {
     key: "language",
     label: "Language",
