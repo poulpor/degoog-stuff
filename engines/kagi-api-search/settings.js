@@ -7,7 +7,7 @@ export const SETTINGS_SCHEMA = [
     required: true,
     placeholder: "Enter your Kagi API key",
     description:
-      "Search API key from your Kagi account settings. The Search API requires a paid plan.",
+      "**Please use the 'Kagi API Search' engine available in the official-extensions repo instead of this one!** Search API key from your Kagi account settings. The Search API requires a paid plan.",
   },
   {
     key: "safeSearch",

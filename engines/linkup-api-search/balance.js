@@ -2,6 +2,8 @@ import { BALANCE_URL } from "./const/search.js";
 
 const CACHE_TTL = 30 * 1000;
 
+const REQUEST_TIMEOUT_MS = 15_000;
+
 let cache = null;
 const pending = new Map();
 
@@ -20,6 +22,8 @@ export async function fetchBalance({ apiKey, doFetch = fetch }) {
         Accept: "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),   
+      
     });
 
     if (!response.ok) {

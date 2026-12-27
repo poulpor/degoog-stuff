@@ -23,7 +23,7 @@
       "path": "plugins/notification-center",
       "name": "Notification Center",
       "description": "Adds a notification icon to the main and results pages for degoog updates, plugin updates, proxy status and custom degoog API monitors.",
-      "version": "0.7.4",
+      "version": "0.7.5",
 	  "minDegoogVersion": "1.3.0",
       "type": "command"
     },
@@ -41,13 +41,13 @@
       "path": "engines/firecrawl-api-search",
       "name": "Firecrawl API Search",
       "description": "Firecrawl web search through their API. Access to this API requires a key.",
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "path": "engines/linkup-api-search",
       "name": "linkup API Search",
       "description": "linkup web search through their API. Access to this API requires a key.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "path": "engines/ibou-api-search",
@@ -65,7 +65,7 @@
       "path": "engines/tavily-api-search",
       "name": "Tavily API Search",
       "description": "Tavily web search through their API. Access to this API requires a key.",
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "path": "engines/parallel-api-search",
@@ -77,12 +77,12 @@
       "path": "engines/staan-api-search",
       "name": "Staan API Search",
       "description": "Staan web search through their API. Access to this API requires a key.",
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
 	{
       "path": "engines/kagi-api-search",
       "name": "Kagi",
-      "description": "Please use the 'Kagi API Search' engine available in the official-extensions repo instead of this one!",
+      "description": "Please use the 'Kagi API Search' engine available in the official-extensions repo instead of this one! Kagi web search through their API. Access to this API requires a key.",
       "version": "1.0.2"
     }
   ],

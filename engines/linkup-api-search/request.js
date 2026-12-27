@@ -37,8 +37,6 @@ export const buildSearchBody = (
     maxResults: Math.min(Math.max(Number(maxResults) || 10, 1), MAX_RESULTS),
   };
 
-  if (options.includeImages) body.includeImages = true;
-
   if (
     Number.isFinite(Number(options.maxTokensPerSnippet)) &&
     Number(options.maxTokensPerSnippet) > 0

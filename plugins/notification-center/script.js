@@ -27,8 +27,9 @@ const LAUNCHER_ID = "notification-center-launcher";
 const PANEL_ID = "notification-center-panel";
 
 const CHECK_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
-const REFRESH_INTERVAL_MS = 4 * 60 * 60 * 1000; // 4 hours
-const REFRESH_KEY = "degoogLastStoreRefresh";
+const STORE_REFRESH_CLAIM_API = `/api/plugin/${__PLUGIN_ID__}/store-refresh/claim`;
+const STORE_REFRESH_SUCCESS_API = `/api/plugin/${__PLUGIN_ID__}/store-refresh/success`;
+const STORE_REFRESH_FAILURE_API = `/api/plugin/${__PLUGIN_ID__}/store-refresh/failure`;
 
 const DEFAULT_API_MONITOR_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes
 const MIN_API_MONITOR_INTERVAL_MS = 60 * 1000; // 1 minute
@@ -860,13 +861,47 @@ async function _collectDegoogVersion() {
   };
 }
 
+// The 4-hour rhythm of the store repository refresh is shared by every
+// browser and computer: the server (index.js) keeps the timestamp in a JSON
+// file and decides who may refresh.
+let storeRefreshNextAllowed = 0;
+
+const _reportStoreRefresh = async (ok) => {
+  try {
+    await fetch(ok ? STORE_REFRESH_SUCCESS_API : STORE_REFRESH_FAILURE_API, {
+      method: "POST",
+      credentials: "same-origin",
+    });
+  } catch {
+    // The server will allow a new attempt after its own safety delay.
+  }
+};
+
 async function _refreshReposIfDue() {
-  const last = Number(_storageGet(REFRESH_KEY, "0") || 0);
+  if (Date.now() < storeRefreshNextAllowed) return;
 
-  if (Date.now() - last < REFRESH_INTERVAL_MS) return;
+  try {
+    const claim = await fetch(STORE_REFRESH_CLAIM_API, {
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+    });
 
-  // The timestamp is saved before the request to prevent duplicates across tabs.
-  _storageSet(REFRESH_KEY, String(Date.now()));
+    _trackAuth(claim);
+
+    // Not authorized, or the route is unavailable: never refresh blindly.
+    if (!claim.ok) return;
+
+    const data = await claim.json().catch(() => null);
+    const next = Number(data?.nextAllowedAt);
+
+    if (Number.isFinite(next)) storeRefreshNextAllowed = next;
+
+    if (!data?.allowed) return;
+  } catch (error) {
+    console.warn("[NotificationCenter] refresh claim failed:", error);
+    return;
+  }
 
   try {
     const response = await fetch(REFRESH_API, {
@@ -876,25 +911,14 @@ async function _refreshReposIfDue() {
 
     _trackAuth(response);
 
-    if (response.status === 401 || response.status === 403) {
-      // Not authenticated or not authorized: not a completed refresh.
-      _storageSet(REFRESH_KEY, String(last));
-      console.warn(
-        "[NotificationCenter] refresh not authorized:",
-        response.status
-      );
-      return;
-    }
-
     if (!response.ok) {
-      // Temporary failure: retry on the next page load.
-      _storageSet(REFRESH_KEY, String(last));
       console.warn("[NotificationCenter] refresh failed:", response.status);
     }
+
+    await _reportStoreRefresh(response.ok);
   } catch (error) {
-    // Network or unexpected client-side failure: retry later.
-    _storageSet(REFRESH_KEY, String(last));
     console.warn("[NotificationCenter] refresh failed:", error);
+    await _reportStoreRefresh(false);
   }
 }
 

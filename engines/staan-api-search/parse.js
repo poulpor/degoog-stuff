@@ -1,28 +1,34 @@
-// Parser des réponses de l'API Web Search de Staan
-// Documentation : https://docs.staan.ai/api/search
-//
-// Structure de réponse attendue :
-// {
-//   search_id: string,
-//   query: { q, market, count, offset, altered_query },
-//   web: { results: [{ title, url, snippet, display_url, hostname,
-//                      favicon_url, thumbnail, extra_snippets,
-//                      full_content, published_date }] }
-// }
+const text = (value) =>
+  typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
 
-export const parseResults = (data, engineName) => {
-  const results = data?.web?.results ?? [];
-  if (!Array.isArray(results)) return [];
+const safeUrl = (value) => {
+  try {
+    const url = new URL(text(value));
+    return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
+};
 
-  return results.map((item) => ({
-    title: item?.title ?? item?.url ?? "",
-    url: item?.url ?? "",
-    snippet: item?.snippet ?? item?.description ?? item?.content ?? "",
-    source: engineName ?? "",
-    thumbnail: typeof item?.thumbnail === "string" ? item.thumbnail : "",
-    favicon: item?.favicon_url ?? "",
-    hostname: item?.hostname ?? "",
-    displayUrl: item?.display_url ?? "",
-    publishedDate: item?.published_date ?? "",
-  }));
+export const parseResults = (rows, source) => {
+  const seen = new Set();
+
+  return rows.flatMap((item) => {
+    const url = safeUrl(item?.url);
+    const title = text(item?.title);
+    if (!url || !title || seen.has(url)) return [];
+    seen.add(url);
+
+    return [
+      {
+        title,
+        url,
+        snippet: text(item?.snippet),
+        source,
+        thumbnail: safeUrl(item?.thumbnail),
+      },
+    ];
+  });
 };

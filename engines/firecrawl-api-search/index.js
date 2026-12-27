@@ -1,8 +1,41 @@
 import { SETTINGS_SCHEMA } from "./settings.js";
-import { SEARCH_URL, buildHeaders, buildSearchBody } from "./request.js";
-import { parseResults } from "./parse.js";
+import {
+  SEARCH_URL,
+  buildHeaders,
+  buildSearchBody,
+  parseDomainList,
+} from "./request.js";
+import { extractWebResults, parseResults } from "./parse.js";
 import { fetchCredits } from "./credits.js";
-import { isCountryCode, isPageInRange } from "./const/search.js";
+import {
+  MAX_LOCATION_LENGTH,
+  MAX_PAGE,
+  MAX_QUERY_LENGTH,
+  isCountryCode,
+  isPageInRange,
+} from "./const/search.js";
+
+const failure = (context, status, message, httpStatus) =>
+  context?.engineError?.(status, message, { engine: "Firecrawl", httpStatus }) ??
+  Object.assign(new Error(message), { status, httpStatus });
+
+const statusFor = (httpStatus) => {
+  if (httpStatus === 429) return "rate_limited";
+  if (httpStatus === 408 || httpStatus >= 500) return "network";
+  if (httpStatus === 400) return "parse_error";
+  return "blocked";
+};
+
+const messageFor = (httpStatus) => {
+  if (httpStatus === 401 || httpStatus === 403) return "Firecrawl rejected the API key";
+  if (httpStatus === 402) return "Firecrawl credits exhausted";
+  if (httpStatus === 408) return "Firecrawl search timed out";
+  if (httpStatus === 429) return "Firecrawl rate limit reached";
+  return `Firecrawl returned HTTP ${httpStatus}`;
+};
+
+const capQuery = (query) =>
+  Array.from(String(query ?? "").trim()).slice(0, MAX_QUERY_LENGTH).join("").trim();
 
 export default class FirecrawlApiSearchEngine {
   isClientExposed = false;
@@ -13,6 +46,9 @@ export default class FirecrawlApiSearchEngine {
   apiKey = "";
   safeSearch = false;
   country = "";
+  location = "";
+  includeDomains = [];
+  excludeDomains = [];
 
   routes = [
     {
@@ -61,52 +97,98 @@ export default class FirecrawlApiSearchEngine {
 
   configure(settings) {
     this.apiKey = settings.apiKey || "";
-    this.safeSearch = settings.safeSearch === true;
+    this.safeSearch =
+      settings.safeSearch === true || settings.safeSearch === "true";
     this.country = isCountryCode(settings.country) ? settings.country : "";
+    this.location = String(settings.location ?? "")
+      .trim()
+      .slice(0, MAX_LOCATION_LENGTH);
+    this.includeDomains = parseDomainList(settings.includeDomains);
+    this.excludeDomains = parseDomainList(settings.excludeDomains);
   }
 
-  async executeSearch(query, page = 1, timeFilter, context) {
-    if (!this.apiKey || !query?.trim()) return [];
+  async executeSearch(query, page = 1, timeFilter, context, options = {}) {
+    const q = capQuery(query);
+    if (!q || !this.apiKey) return [];
 
+    context?.pagination?.({ total: MAX_PAGE });
     if (!isPageInRange(page)) return [];
 
-    const doFetch = context?.fetch ?? fetch;
+    const regionCountry = isCountryCode(context?.region)
+      ? context.region.toUpperCase()
+      : "";
+    const configuredCountry = this.country.toUpperCase();
+    const useLocation = !regionCountry || regionCountry === configuredCountry;
 
-    const body = buildSearchBody(query, timeFilter, {
+    const body = buildSearchBody(q, timeFilter, {
       safeSearch: this.safeSearch,
-      country: isCountryCode(context?.region) ? context.region : this.country,
+      country: regionCountry || this.country,
+      location: useLocation ? this.location : "",
+      includeDomains: options?.includeDomains ?? this.includeDomains,
+      excludeDomains: options?.excludeDomains ?? this.excludeDomains,
     });
 
-    try {
-      const response = await doFetch(SEARCH_URL, {
-        method: "POST",
-        headers: buildHeaders(this.apiKey),
-        body: JSON.stringify(body),
-      });
+    const signal = context?.signal;
+    signal?.throwIfAborted();
 
-      if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-          throw new Error(
-            "Clé API Firecrawl invalide ou refusée (HTTP " + response.status + ")"
-          );
-        }
-        if (response.status === 402) {
-          throw new Error("Crédits Firecrawl insuffisants (HTTP 402)");
-        }
-        if (response.status === 408) {
-          throw new Error("Recherche Firecrawl expirée (HTTP 408)");
-        }
-        if (response.status === 429) {
-          throw new Error("Limite de requêtes Firecrawl atteinte (HTTP 429)");
-        }
-        throw new Error("Erreur API Firecrawl : HTTP " + response.status);
-      }
+    const response = await (context?.fetch ?? fetch)(SEARCH_URL, {
+      method: "POST",
+      headers: buildHeaders(this.apiKey),
+      body: JSON.stringify(body),
+      ...(signal ? { signal } : {}),
+    });
 
-      context?.sentinel?.(response, this.name);
-      return parseResults(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
-      return [];
+    signal?.throwIfAborted();
+    context?.sentinel?.(response, this.name);
+
+    if (!response.ok) {
+      throw failure(
+        context,
+        statusFor(response.status),
+        messageFor(response.status),
+        response.status
+      );
     }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (error) {
+      signal?.throwIfAborted();
+      if (error?.name !== "SyntaxError") throw error;
+      throw failure(context, "parse_error", "Firecrawl returned invalid JSON", response.status);
+    }
+
+    if (data?.success === false) {
+      throw failure(
+        context,
+        "parse_error",
+        `Firecrawl error: ${String(data?.error ?? "unknown")}`,
+        response.status
+      );
+    }
+
+    const rows = extractWebResults(data);
+    if (!rows) {
+      throw failure(
+        context,
+        "parse_error",
+        "Firecrawl returned an unexpected search response",
+        response.status
+      );
+    }
+
+    const results = parseResults(data, this.name);
+
+    if (!results.length && rows.length) {
+      throw failure(
+        context,
+        "parse_error",
+        "Firecrawl returned no usable web results",
+        response.status
+      );
+    }
+
+    return results;
   }
 }

@@ -20,6 +20,15 @@ export const SETTINGS_SCHEMA = [
       "`Market` parameter of Staan’s Web Search API, according to the [documentation’s enumeration](https://docs.staan.ai/api/search#search-2).",
   },
   {
+    key: "safesearch",
+    label: "Safe search",
+    type: "select",
+    options: ["off", "strict"],
+    default: "off",
+    description:
+      "`strict` filters unsafe (adult, violent) content from results. Safe searches are served by a dedicated provider, so ranking can differ from `off`. If every result is filtered, the search returns no results; if the filter is unavailable, the request fails instead of returning unfiltered results. The filter is best-effort.",
+  },
+  {
     key: "consoleApiKey",
     label: "Console API Key",
     type: "password",
@@ -63,7 +72,7 @@ export const SETTINGS_SCHEMA = [
     fieldset: "API endpoint information",
     description:
       "**IMPORTANT: this engine exposes an API endpoint, visible in degoog's API playground and usable in the Notification Center plugin, to display remaining credits.**\n\n" +
-      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your remaining searches as an info notification, and you can set an alert value in that plugin's \"staan\" settings to be warned when the remaining allowed searches falls below it.\n\n" +
+      "**A monitor is already preconfigured and enabled in the Notification Center plugin**: it shows your credits left for the month as an info notification, and you can set an alert value in that plugin's \"staan\" settings to be warned when the credits falls below it.\n\n" +
       "If you prefer, you can define a rule to monitor this endpoint in the Notification Center by adding an API monitor with:\n" +
       "**API endpoint:** `/api/engine/poulpor-degoog-stuff-staan-api-search/creditsRemaining`\n" +
       "**JSON path:** `remaining`\n\n" +
