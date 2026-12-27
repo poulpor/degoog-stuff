@@ -82,7 +82,7 @@
 	{
       "path": "engines/kagi-api-search",
       "name": "Kagi",
-      "description": "Kagi web search through their API. Access to this API requires a key.",
+      "description": "Please use the 'Kagi API Search' engine available in the official-extensions repo instead of this one! Kagi web search through their API. Access to this API requires a key.",
       "version": "1.0.1"
     }
   ],
