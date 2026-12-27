@@ -77,7 +77,7 @@
       "path": "engines/staan-api-search",
       "name": "Staan API Search",
       "description": "Staan web search through their API. Access to this API requires a key.",
-      "version": "1.0.7"
+      "version": "1.0.8"
     },
 	{
       "path": "engines/kagi-api-search",
