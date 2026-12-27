@@ -8,7 +8,7 @@ export const BALANCE_URL = "https://api.linkup.so/v1/credits/balance";
 // `deep` n'est pas exposé : 5–30 s et 0,05 $ par appel.
 export const DEPTHS = ["flash", "fast", "standard"];
 
-export const DEFAULT_DEPTH = "standard";
+export const DEFAULT_DEPTH = "fast";
 
 export const DEPTH_LABELS = {
   flash: "Flash — lowest latency (alpha)",
