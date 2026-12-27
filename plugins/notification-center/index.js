@@ -1,3 +1,6 @@
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
 let apiMonitors = [];
 let notificationIcon = "bell-solid";
 
@@ -150,7 +153,7 @@ const DEFAULT_API_MONITORS = [
   },
   {
     label: "Lolcat 4play browser's extension is unreachable.",
-    icon: "fa-solid fa-face-dizzy",
+    icon: "fa-solid fa-shield-cat",
     endpoint:
       "/api/extensions/transports/degoog-org-official-extensions-lolcat-4play-transport/test",
     method: "POST",
@@ -622,7 +625,119 @@ export default {
   },
 };
 
+// ---------------------------------------------------------------------------
+// Store repository refresh coordination
+//
+// Every browser and computer used to refresh the store repositories on its own
+// 4-hour rhythm. The timestamp now lives in a JSON file next to this plugin, so
+// that all sessions share the same schedule and the git hosts (Codeberg...) are
+// not hit more often than necessary.
+// ---------------------------------------------------------------------------
+
+const STORE_REFRESH_FILE = fileURLToPath(
+  new URL("./store-refresh.json", import.meta.url)
+);
+const STORE_REFRESH_INTERVAL_MS = 4 * 60 * 60 * 1000; // after a success
+const STORE_REFRESH_FAILURE_RETRY_MS = 30 * 60 * 1000; // after a failure
+const STORE_REFRESH_CLAIM_HOLD_MS = 10 * 60 * 1000; // refresh in progress
+
+let storeRefreshState = null;
+
+const _loadStoreRefreshState = () => {
+  if (storeRefreshState) return storeRefreshState;
+
+  try {
+    const parsed = JSON.parse(readFileSync(STORE_REFRESH_FILE, "utf8"));
+    storeRefreshState =
+      parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? parsed
+        : {};
+  } catch {
+    storeRefreshState = {};
+  }
+
+  return storeRefreshState;
+};
+
+const _saveStoreRefreshState = (state) => {
+  storeRefreshState = state;
+
+  try {
+    // Temporary file then rename, so that a crash never leaves a truncated file.
+    const temporaryFile = `${STORE_REFRESH_FILE}.tmp`;
+    writeFileSync(temporaryFile, JSON.stringify(state));
+    renameSync(temporaryFile, STORE_REFRESH_FILE);
+  } catch (error) {
+    // The in-memory copy still protects until the next restart.
+    console.warn("[NotificationCenter] could not save store-refresh.json:", error);
+  }
+};
+
+const _storeRefreshResponse = (allowed, state) =>
+  Response.json({
+    allowed,
+    nextAllowedAt: Number(state.nextAllowedAt) || 0,
+    lastSuccessAt: state.lastSuccessAt || null,
+  });
+
+const _storeRefreshClaim = async () => {
+  const state = { ...(_loadStoreRefreshState()) };
+  const now = Date.now();
+
+  if (now < (Number(state.nextAllowedAt) || 0)) {
+    return _storeRefreshResponse(false, state);
+  }
+
+  state.lastAttemptAt = now;
+  state.nextAllowedAt = now + STORE_REFRESH_CLAIM_HOLD_MS;
+  _saveStoreRefreshState(state);
+
+  return _storeRefreshResponse(true, state);
+};
+
+const _storeRefreshSuccess = async () => {
+  const now = Date.now();
+  const state = {
+    ...(_loadStoreRefreshState()),
+    lastSuccessAt: new Date(now).toISOString(),
+    nextAllowedAt: now + STORE_REFRESH_INTERVAL_MS,
+  };
+  _saveStoreRefreshState(state);
+
+  return _storeRefreshResponse(false, state);
+};
+
+const _storeRefreshFailure = async () => {
+  const now = Date.now();
+  const state = {
+    ...(_loadStoreRefreshState()),
+    lastFailureAt: new Date(now).toISOString(),
+    nextAllowedAt: now + STORE_REFRESH_FAILURE_RETRY_MS,
+  };
+  _saveStoreRefreshState(state);
+
+  return _storeRefreshResponse(false, state);
+};
+
 const routes = [
+  {
+    method: "post",
+    path: "/store-refresh/claim",
+    auth: true,
+    handler: _storeRefreshClaim,
+  },
+  {
+    method: "post",
+    path: "/store-refresh/success",
+    auth: true,
+    handler: _storeRefreshSuccess,
+  },
+  {
+    method: "post",
+    path: "/store-refresh/failure",
+    auth: true,
+    handler: _storeRefreshFailure,
+  },
   {
     method: "get",
     path: "/api-monitors",
