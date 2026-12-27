@@ -30,7 +30,8 @@ export const SETTINGS_SCHEMA = [
     type: "info",
     fieldset: "API endpoint information",
     description:
-
+  },
+  {
     type: "info",
     fieldset: "API endpoint information",
     description:
