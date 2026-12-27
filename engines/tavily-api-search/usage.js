@@ -23,6 +23,8 @@ export async function fetchUsage({ apiKey, doFetch = fetch }) {
         Accept: "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
+      signal: AbortSignal.timeout(15000),
+
     });
 
     if (!response.ok) {
