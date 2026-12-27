@@ -47,7 +47,7 @@
       "path": "engines/linkup-api-search",
       "name": "linkup API Search",
       "description": "linkup web search through their API. Access to this API requires a key.",
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "path": "engines/ibou-api-search",
