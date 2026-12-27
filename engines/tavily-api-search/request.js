@@ -7,6 +7,9 @@ import {
   isDepthAllowed,
 } from "./const/search.js";
 
+// safe_search n'est pas pris en charge avec ces profondeurs.
+const NO_SAFE_SEARCH_DEPTHS = new Set(["fast", "ultra-fast"]);
+
 export const buildHeaders = (apiKey) => ({
   Authorization: `Bearer ${apiKey}`,
   Accept: "application/json",
@@ -14,30 +17,32 @@ export const buildHeaders = (apiKey) => ({
 });
 
 export const buildSearchBody = (query, timeFilter, options = {}) => {
+  const depth = isDepthAllowed(options.depth) ? options.depth : DEFAULT_DEPTH;
+
   const body = {
     query,
-    search_depth: isDepthAllowed(options.depth) ? options.depth : DEFAULT_DEPTH,
+    search_depth: depth,
     max_results: PAGE_SIZE,
     include_published_date: true,
     include_favicon: true,
-    // Free to enable: adds usage.credits to the response, useful to verify
-    // the real cost of a search without calling /usage.
+    // Ajoute usage.credits à la réponse : coût réel de la recherche.
     include_usage: true,
   };
 
   if (options.includeImages) body.include_images = true;
 
-  if (options.safeSearch) body.safe_search = true;
+  if (options.safeSearch && !NO_SAFE_SEARCH_DEPTHS.has(depth)) {
+    body.safe_search = true;
+  }
 
   if (options.filterByDate) body.filter_by_published_date = true;
 
-  if (options.language) body.language = options.language;
+  const language = String(options.language ?? "").trim();
+  if (language) body.language = language;
 
-  // Regional boost only: Tavily ranks sources from that country higher
-  // without excluding the rest. Only supported with topic "general",
-  // which is the default.
-  if (isCountryAllowed(options.country)) {
-    body.country = options.country;
+  // Boost régional uniquement (topic "general", le défaut).
+  if (isCountryAllowed(options.country) && options.country) {
+    body.country = options.country.trim().toLowerCase();
   }
 
   const range = TIME_RANGE[timeFilter];
