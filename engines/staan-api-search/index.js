@@ -1,10 +1,33 @@
 import { SETTINGS_SCHEMA } from "./settings.js";
-import { buildHeaders, buildSearchBody, buildSearchUrl } from "./request.js";
+import { buildHeaders, buildSearchUrl } from "./request.js";
 import { parseResults } from "./parse.js";
-import { DEFAULT_MARKET, isPageInRange } from "./const/search.js";
+import {
+  DEFAULT_MARKET,
+  DEFAULT_SAFESEARCH,
+  MAX_PAGE,
+  PAGE_SIZE,
+  SAFESEARCH_VALUES,
+} from "./const/search.js";
 import { currentMonthPeriod, fetchUsage, validatePeriod } from "./usage.js";
 
 const DEFAULT_MONTHLY_CREDITS = 2000;
+
+const failure = (context, status, message, httpStatus) =>
+  context?.engineError?.(status, message, { engine: "Staan", httpStatus }) ??
+  Object.assign(new Error(message), { status, httpStatus });
+
+const statusFor = (httpStatus) => {
+  if (httpStatus === 429) return "rate_limited";
+  if (httpStatus >= 500) return "network";
+  if (httpStatus === 400) return "parse_error";
+  return "blocked";
+};
+
+const messageFor = (httpStatus) => {
+  if (httpStatus === 429) return "Staan rate or monthly quota limit reached";
+  if (httpStatus === 401 || httpStatus === 403) return "Staan rejected the API key";
+  return `Staan returned HTTP ${httpStatus}`;
+};
 
 export default class StaanApiSearchEngine {
   isClientExposed = false;
@@ -14,6 +37,7 @@ export default class StaanApiSearchEngine {
 
   apiKey = "";
   market = DEFAULT_MARKET;
+  safesearch = DEFAULT_SAFESEARCH;
   consoleApiKey = "";
   monthlyCredits = DEFAULT_MONTHLY_CREDITS;
   periodStart = "";
@@ -22,6 +46,9 @@ export default class StaanApiSearchEngine {
   configure(settings) {
     this.apiKey = settings.apiKey || "";
     this.market = settings.market || DEFAULT_MARKET;
+    this.safesearch = SAFESEARCH_VALUES.includes(settings.safesearch)
+      ? settings.safesearch
+      : DEFAULT_SAFESEARCH;
     this.consoleApiKey = settings.consoleApiKey || "";
     this.monthlyCredits =
       Number(settings.monthlyCredits) || DEFAULT_MONTHLY_CREDITS;
@@ -110,39 +137,81 @@ export default class StaanApiSearchEngine {
     },
   ];
 
-  async executeSearch(query, page = 1, timeFilter, context, options = {}) {
-    if (!this.apiKey) return [];
+  async executeSearch(query, page = 1, timeFilter, context) {
+    console.log("staan pagination:", typeof context?.pagination);
 
-    if (!isPageInRange(page)) return [];
+    const q = String(query ?? "").trim();
+    if (!q || !this.apiKey) return [];
 
-    const doFetch = context?.fetch ?? fetch;
-    const url = buildSearchUrl(query, page, timeFilter, context);
-    const body = buildSearchBody(query, page, timeFilter, context, {
-      ...options,
-      market: this.market,
-    });
+    const pageNumber =
+      Number.isSafeInteger(Number(page)) && Number(page) > 0 ? Number(page) : 1;
 
-    try {
-      const response = await doFetch(url, {
-        method: "POST",
-        headers: buildHeaders(this.apiKey),
-        body: JSON.stringify(body),
-      });
-
-      if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-          throw new Error(
-            "Clé API Staan invalide ou refusée (HTTP " + response.status + ")"
-          );
-        }
-        throw new Error("Erreur API Staan : HTTP " + response.status);
-      }
-
-      context?.sentinel?.(response, this.name);
-      return parseResults(await response.json(), this.name);
-    } catch (e) {
-      if (e?.name === "SentinelBreach") throw e;
+    if (pageNumber > MAX_PAGE) {
+      context?.pagination?.({ total: MAX_PAGE });
       return [];
     }
+
+    const url = buildSearchUrl(q, pageNumber, context, {
+      market: this.market,
+      safesearch: this.safesearch,
+    });
+
+    const signal = context?.signal;
+    signal?.throwIfAborted();
+
+    const response = await (context?.fetch ?? fetch)(url, {
+      headers: buildHeaders(this.apiKey),
+      ...(signal ? { signal } : {}),
+    });
+
+    signal?.throwIfAborted();
+    context?.sentinel?.(response, this.name);
+
+    if (!response.ok) {
+      throw failure(
+        context,
+        statusFor(response.status),
+        messageFor(response.status),
+        response.status
+      );
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (error) {
+      signal?.throwIfAborted();
+      if (error?.name !== "SyntaxError") throw error;
+      throw failure(context, "parse_error", "Staan returned invalid JSON", response.status);
+    }
+
+    const rows = data?.web?.results;
+    if (!Array.isArray(rows) || data?.error) {
+      throw failure(
+        context,
+        "parse_error",
+        "Staan returned an unexpected search response",
+        response.status
+      );
+    }
+
+    const results = parseResults(rows, this.name);
+
+    if (rows.length && !results.length) {
+      throw failure(
+        context,
+        "parse_error",
+        "Staan returned no usable web results",
+        response.status
+      );
+    }
+
+    const total =
+      pageNumber < MAX_PAGE && rows.length === PAGE_SIZE
+        ? pageNumber + 1
+        : pageNumber;
+    context?.pagination?.({ total });
+
+    return results;
   }
 }
