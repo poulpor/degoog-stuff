@@ -1,8 +1,9 @@
 #degoog-back-to-top {
   --progress: 0;
+  --dbt-radius: 50%;
   position: fixed;
   right: calc(var(--dbt-right, 24px) + env(safe-area-inset-right, 0px) + 20px);
-#  right: calc(var(--dbt-right, 24px) + env(safe-area-inset-right, 0px));
+  /* right: calc(var(--dbt-right, 24px) + env(safe-area-inset-right, 0px)); */
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 9999;
   width: 40px;
@@ -12,7 +13,7 @@
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--dbt-radius);
   background: conic-gradient(
     var(--text-primary) calc(var(--progress) * 1%),
     rgba(128, 128, 128, 0.35) 0
@@ -30,13 +31,13 @@
   content: "";
   position: absolute;
   inset: 2px;
-  border-radius: 50%;
+  border-radius: var(--dbt-radius);
   background: var(--bg-hover, var(--bg, #fff));
 }
 
 #degoog-back-to-top i {
   position: relative;
-font-size: 18px; /* font awesome size */
+  font-size: 18px; /* font awesome size */
 }
 
 #degoog-back-to-top.is-visible {
@@ -48,8 +49,8 @@ font-size: 18px; /* font awesome size */
 #degoog-back-to-top:hover,
 #degoog-back-to-top:focus-visible {
   filter: brightness(1.2);
-#  outline: 2px solid var(--text-primary);
-#  outline-offset: 2px;
+  /* outline: 2px solid var(--text-primary); */
+  /* outline-offset: 2px; */
 }
 
 @media (prefers-reduced-motion: reduce) {
