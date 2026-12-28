@@ -2,18 +2,25 @@
   "use strict";
 
   const BTN_ID = "degoog-back-to-top";
+  const FADE_ID = "degoog-back-to-top-fade";
   const GEAR_IDS = ["nav-settings-results", "nav-settings-top"];
   const THRESHOLD = 300;
   const SIZE = 40;
   const MARGIN = 24;
-  const GAP = 16;
+  const EXTRA = 20;
+  const GAP = -10;
+  const MIN_EDGE = 8;
+  const PLACE_OUTSIDE = true;
   const OFFSET_X = 0;
   const DEFAULT_ICON = "arrow-up";
   const DEFAULT_RADIUS = 50;
+  const DEFAULT_POSITION = "right";
 
   let scroller = document.scrollingElement || document.documentElement;
   let iconName = DEFAULT_ICON;
   let radius = DEFAULT_RADIUS;
+  let position = DEFAULT_POSITION;
+  let fadeEnabled = false;
   let placeDirty = true;
 
   function isTargetPage() {
@@ -36,6 +43,8 @@
     btn.style.setProperty("--dbt-radius", radius + "%");
     const i = btn.querySelector("i");
     if (i) i.className = "fa-solid fa-" + iconName;
+    placeDirty = true;
+    schedule();
   }
 
   async function loadConfig() {
@@ -54,6 +63,10 @@
       }
       const r = Number(data.borderRadius);
       if (Number.isFinite(r)) radius = Math.min(50, Math.max(0, r));
+      if (["right", "left", "center"].includes(data.position)) {
+        position = data.position;
+      }
+      if (typeof data.fade === "boolean") fadeEnabled = data.fade;
 
       applyConfig();
     } catch (err) {
@@ -86,9 +99,19 @@
     });
 
     document.body.appendChild(btn);
-    applyConfig();
+    btn.style.setProperty("--dbt-radius", radius + "%");
     placeDirty = true;
     return btn;
+  }
+
+  function ensureFade() {
+    let fade = document.getElementById(FADE_ID);
+    if (fade) return fade;
+    fade = document.createElement("div");
+    fade.id = FADE_ID;
+    fade.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fade);
+    return fade;
   }
 
   function findGearRect() {
@@ -101,11 +124,7 @@
     return null;
   }
 
-  function placeButton(btn) {
-    if (!placeDirty) return;
-    placeDirty = false;
-
-    const vw = document.documentElement.clientWidth;
+  function sideOffset(vw) {
     let right = MARGIN;
 
     const gear = findGearRect();
@@ -123,19 +142,81 @@
 
     right = Math.max(0, right + OFFSET_X);
     right = Math.min(right, Math.max(MARGIN, vw - SIZE - MARGIN));
-    btn.style.setProperty("--dbt-right", right + "px");
+    return Math.min(right + EXTRA, Math.max(0, vw - SIZE));
+  }
+
+  // Distance from the window edge so that the button sits outside the header box.
+  function outsideOffset(vw, side) {
+    const header = document.getElementById("results-header");
+    if (!header) return null;
+    const r = header.getBoundingClientRect();
+    if (r.width <= 0) return null;
+
+    const free = side === "left" ? r.left : vw - r.right;
+    const offset = free - GAP - SIZE;
+    return Math.min(Math.max(MIN_EDGE, offset), Math.max(MIN_EDGE, vw - SIZE));
+  }
+
+  function headerCenterLeft(vw) {
+    const header = document.getElementById("results-header");
+    let cx = vw / 2;
+    if (header) {
+      const r = header.getBoundingClientRect();
+      if (r.width > 0) cx = r.left + r.width / 2;
+    }
+    return Math.min(Math.max(0, cx - SIZE / 2), Math.max(0, vw - SIZE));
+  }
+
+  function sidePx(vw, side) {
+    if (PLACE_OUTSIDE) {
+      const o = outsideOffset(vw, side);
+      if (o !== null) return o;
+    }
+    return sideOffset(vw);
+  }
+
+  function placeButton(btn) {
+    if (!placeDirty) return;
+    placeDirty = false;
+
+    const vw = document.documentElement.clientWidth;
+    let left = "auto";
+    let right = "auto";
+
+    if (position === "left") {
+      left = sidePx(vw, "left") + "px";
+    } else if (position === "center") {
+      left = headerCenterLeft(vw) + "px";
+    } else {
+      right = sidePx(vw, "right") + "px";
+    }
+
+    btn.style.setProperty("--dbt-left", left);
+    btn.style.setProperty("--dbt-right", right);
   }
 
   function update() {
     const existing = document.getElementById(BTN_ID);
+    const existingFade = document.getElementById(FADE_ID);
+
     if (!isTargetPage()) {
       if (existing) existing.remove();
+      if (existingFade) existingFade.remove();
       return;
     }
+
     const btn = ensureButton();
+    const visible = scroller.scrollTop > THRESHOLD;
+
     placeButton(btn);
-    btn.classList.toggle("is-visible", scroller.scrollTop > THRESHOLD);
+    btn.classList.toggle("is-visible", visible);
     btn.style.setProperty("--progress", progress().toFixed(1));
+
+    if (fadeEnabled) {
+      ensureFade().classList.toggle("is-visible", visible);
+    } else if (existingFade) {
+      existingFade.remove();
+    }
   }
 
   let ticking = false;
