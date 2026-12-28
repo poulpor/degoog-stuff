@@ -96,7 +96,7 @@ export default {
       type: "number",
       default: DEFAULT_BETWEEN_SHIFT,
       description:
-        "Fine horizontal adjustment for the \"between\" position, from -100 to 100. Negative moves the button left, positive moves it right.",
+        "A special setting for Zeon, happy tinkering :) Fine horizontal adjustment for the \"between\" position, from -100 to 100. Negative moves the button left, positive moves it right.",
     },
     {
       key: "fade",
