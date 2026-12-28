@@ -1,6 +1,6 @@
 const DEFAULT_ICON = "arrow-up";
 const DEFAULT_RADIUS = 50;
-const POSITIONS = ["left", "center", "right"];
+const POSITIONS = ["left", "center", "between", "right"];
 const DEFAULT_POSITION = "right";
 const DEFAULT_FADE = false;
 
@@ -80,7 +80,7 @@ export default {
       options: POSITIONS,
       default: DEFAULT_POSITION,
       description:
-        "right: aligned with the settings gear. left: mirror of the right position. center: centered on the results header.",
+        "right: aligned with the settings gear. left: mirror of the right position. center: centered on the results header. between: in the gap between the results and the right sidebar.",
     },
     {
       key: "fade",
