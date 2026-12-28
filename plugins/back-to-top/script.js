@@ -3,33 +3,34 @@
 
   const BTN_ID = "degoog-back-to-top";
   const FADE_ID = "degoog-back-to-top-fade";
-  const GEAR_IDS = ["nav-settings-results", "nav-settings-top"];
+  const GEAR_ID = "nav-settings-results";
   const THRESHOLD = 300;
   const SIZE = 40;
   const MARGIN = 24;
   const EXTRA = 20;
-  const GAP = -10;
+  const GAP = 16;
   const MIN_EDGE = 8;
-  const BETWEEN_PAD = 0;
-  const BETWEEN_SHIFT = -2;
+  const BETWEEN_PAD = 4;
   const PLACE_OUTSIDE = true;
   const OFFSET_X = 0;
   const DEFAULT_ICON = "arrow-up";
   const DEFAULT_RADIUS = 50;
   const DEFAULT_POSITION = "right";
+  const DEFAULT_BETWEEN_SHIFT = -2;
+  const POSITIONS = ["right", "left", "center", "between"];
 
   let scroller = document.scrollingElement || document.documentElement;
   let iconName = DEFAULT_ICON;
   let radius = DEFAULT_RADIUS;
   let position = DEFAULT_POSITION;
   let fadeEnabled = false;
+  let betweenShift = DEFAULT_BETWEEN_SHIFT;
   let placeDirty = true;
 
   function isTargetPage() {
     return (
       !!document.getElementById("results-page") ||
-      document.body.classList.contains("has-results") ||
-      location.pathname.startsWith("/settings")
+      document.body.classList.contains("has-results")
     );
   }
 
@@ -65,10 +66,10 @@
       }
       const r = Number(data.borderRadius);
       if (Number.isFinite(r)) radius = Math.min(50, Math.max(0, r));
-      if (["right", "left", "center", "between"].includes(data.position)) {
-        position = data.position;
-      }
+      if (POSITIONS.includes(data.position)) position = data.position;
       if (typeof data.fade === "boolean") fadeEnabled = data.fade;
+      const bs = Number(data.betweenShift);
+      if (Number.isFinite(bs)) betweenShift = Math.min(100, Math.max(-100, bs));
 
       applyConfig();
     } catch (err) {
@@ -117,13 +118,14 @@
   }
 
   function findGearRect() {
-    for (const id of GEAR_IDS) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) return r;
-    }
-    return null;
+    const el = document.getElementById(GEAR_ID);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r : null;
+  }
+
+  function headerEl() {
+    return document.getElementById("results-header");
   }
 
   function sideOffset(vw) {
@@ -147,9 +149,8 @@
     return Math.min(right + EXTRA, Math.max(0, vw - SIZE));
   }
 
-  // Distance from the window edge so that the button sits outside the header box.
   function outsideOffset(vw, side) {
-    const header = document.getElementById("results-header");
+    const header = headerEl();
     if (!header) return null;
     const r = header.getBoundingClientRect();
     if (r.width <= 0) return null;
@@ -160,7 +161,7 @@
   }
 
   function headerCenterLeft(vw) {
-    const header = document.getElementById("results-header");
+    const header = headerEl();
     let cx = vw / 2;
     if (header) {
       const r = header.getBoundingClientRect();
@@ -189,10 +190,13 @@
         left = Math.max(left, (m.right + s.left) / 2 - SIZE / 2);
       }
     }
-    left += BETWEEN_SHIFT;
-    return Math.min(Math.max(left, MIN_EDGE), Math.max(MIN_EDGE, vw - SIZE - MIN_EDGE));
-  }
 
+    left += betweenShift;
+    return Math.min(
+      Math.max(left, MIN_EDGE),
+      Math.max(MIN_EDGE, vw - SIZE - MIN_EDGE)
+    );
+  }
 
   function sidePx(vw, side) {
     if (PLACE_OUTSIDE) {
