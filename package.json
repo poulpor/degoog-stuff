@@ -15,7 +15,7 @@
       "path": "plugins/back-to-top",
       "name": "Back to top",
 	  "description": "Adds a floating button to quickly scroll back to the top of the results page.",
-      "version": "1.0.4",
+      "version": "1.0.5",
 	  "minDegoogVersion": "1.0.0",
       "type": "command"
     },
