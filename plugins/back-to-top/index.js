@@ -1,8 +1,9 @@
 const DEFAULT_ICON = "arrow-up";
 const DEFAULT_RADIUS = 50;
-const POSITIONS = ["left", "center", "between", "right"];
+const POSITIONS = ["right", "left", "center", "between"];
 const DEFAULT_POSITION = "right";
 const DEFAULT_FADE = false;
+const DEFAULT_BETWEEN_SHIFT = -2;
 
 const ICONS = [
   "arrow-up",
@@ -25,6 +26,7 @@ let settings = {
   borderRadius: DEFAULT_RADIUS,
   position: DEFAULT_POSITION,
   fade: DEFAULT_FADE,
+  betweenShift: DEFAULT_BETWEEN_SHIFT,
 };
 
 function toBool(value, fallback) {
@@ -46,12 +48,18 @@ function applySettings(saved = {}) {
     : DEFAULT_POSITION;
 
   settings.fade = toBool(saved.fade, DEFAULT_FADE);
+
+  const shift = Number(saved.betweenShift);
+  settings.betweenShift =
+    saved.betweenShift === undefined || saved.betweenShift === "" || !Number.isFinite(shift)
+      ? DEFAULT_BETWEEN_SHIFT
+      : Math.min(100, Math.max(-100, shift));
 }
 
 export default {
   name: "Back to top",
   description:
-    "Adds a floating button with a scroll-progress ring on the results and settings pages. Click it to scroll back to the top. The Font Awesome icon, the corner radius (0 = square, 50 = round), the position (right, left or centered on the header) and an optional background fade behind the button can be set in the settings.",
+    "Adds a floating button with a scroll-progress ring on the results page. Click it to scroll back to the top.",
   trigger: "back-to-top",
   isClientExposed: false,
 
@@ -83,6 +91,14 @@ export default {
         "right: aligned with the settings gear. left: mirror of the right position. center: centered on the results header. between: in the gap between the results and the right sidebar.",
     },
     {
+      key: "betweenShift",
+      label: "Between offset (px)",
+      type: "number",
+      default: DEFAULT_BETWEEN_SHIFT,
+      description:
+        "Fine horizontal adjustment for the \"between\" position, from -100 to 100. Negative moves the button left, positive moves it right.",
+    },
+    {
       key: "fade",
       label: "Fade behind button",
       type: "toggle",
@@ -107,6 +123,7 @@ export default {
             borderRadius: settings.borderRadius,
             position: settings.position,
             fade: settings.fade,
+            betweenShift: settings.betweenShift,
           },
           { headers: { "Cache-Control": "no-store" } }
         ),
