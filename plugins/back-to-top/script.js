@@ -10,6 +10,8 @@
   const EXTRA = 20;
   const GAP = -10;
   const MIN_EDGE = 8;
+  const BETWEEN_PAD = 0;
+  const BETWEEN_SHIFT = -2;
   const PLACE_OUTSIDE = true;
   const OFFSET_X = 0;
   const DEFAULT_ICON = "arrow-up";
@@ -63,7 +65,7 @@
       }
       const r = Number(data.borderRadius);
       if (Number.isFinite(r)) radius = Math.min(50, Math.max(0, r));
-      if (["right", "left", "center"].includes(data.position)) {
+      if (["right", "left", "center", "between"].includes(data.position)) {
         position = data.position;
       }
       if (typeof data.fade === "boolean") fadeEnabled = data.fade;
@@ -167,6 +169,31 @@
     return Math.min(Math.max(0, cx - SIZE / 2), Math.max(0, vw - SIZE));
   }
 
+  function betweenLeft(vw) {
+    const main = document.getElementById("results-main");
+    if (!main) return null;
+    const m = main.getBoundingClientRect();
+    if (m.width <= 0) return null;
+
+    let left = m.right + BETWEEN_PAD;
+
+    const layout = document.getElementById("results-layout");
+    const side =
+      layout &&
+      [...layout.children].find(
+        (c) => c !== main && c.getBoundingClientRect().width > 0
+      );
+    if (side) {
+      const s = side.getBoundingClientRect();
+      if (s.left > m.right) {
+        left = Math.max(left, (m.right + s.left) / 2 - SIZE / 2);
+      }
+    }
+    left += BETWEEN_SHIFT;
+    return Math.min(Math.max(left, MIN_EDGE), Math.max(MIN_EDGE, vw - SIZE - MIN_EDGE));
+  }
+
+
   function sidePx(vw, side) {
     if (PLACE_OUTSIDE) {
       const o = outsideOffset(vw, side);
@@ -187,6 +214,10 @@
       left = sidePx(vw, "left") + "px";
     } else if (position === "center") {
       left = headerCenterLeft(vw) + "px";
+    } else if (position === "between") {
+      const l = betweenLeft(vw);
+      if (l !== null) left = l + "px";
+      else right = sidePx(vw, "right") + "px";
     } else {
       right = sidePx(vw, "right") + "px";
     }
