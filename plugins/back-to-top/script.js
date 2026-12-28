@@ -9,9 +9,11 @@
   const GAP = 16;
   const OFFSET_X = 0;
   const DEFAULT_ICON = "arrow-up";
+  const DEFAULT_RADIUS = 50;
 
   let scroller = document.scrollingElement || document.documentElement;
   let iconName = DEFAULT_ICON;
+  let radius = DEFAULT_RADIUS;
   let placeDirty = true;
 
   function isTargetPage() {
@@ -28,8 +30,11 @@
       : "Back to top";
   }
 
-  function applyIcon() {
-    const i = document.querySelector("#" + BTN_ID + " i");
+  function applyConfig() {
+    const btn = document.getElementById(BTN_ID);
+    if (!btn) return;
+    btn.style.setProperty("--dbt-radius", radius + "%");
+    const i = btn.querySelector("i");
     if (i) i.className = "fa-solid fa-" + iconName;
   }
 
@@ -43,10 +48,14 @@
       });
       if (!res.ok) return;
       const data = await res.json();
+
       if (typeof data.icon === "string" && /^[a-z0-9-]+$/.test(data.icon)) {
         iconName = data.icon;
-        applyIcon();
       }
+      const r = Number(data.borderRadius);
+      if (Number.isFinite(r)) radius = Math.min(50, Math.max(0, r));
+
+      applyConfig();
     } catch (err) {
       console.warn("[BackToTop] config unavailable:", err);
     }
@@ -77,6 +86,7 @@
     });
 
     document.body.appendChild(btn);
+    applyConfig();
     placeDirty = true;
     return btn;
   }
