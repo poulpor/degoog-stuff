@@ -3,7 +3,8 @@ const DEFAULT_RADIUS = 50;
 const POSITIONS = ["right", "left", "center", "between"];
 const DEFAULT_POSITION = "right";
 const DEFAULT_FADE = false;
-const DEFAULT_BETWEEN_SHIFT = -2;
+const DEFAULT_BETWEEN_SHIFT = -6;
+const DEFAULT_THRESHOLD = 1000;
 
 const ICONS = [
   "arrow-up",
@@ -27,6 +28,7 @@ let settings = {
   position: DEFAULT_POSITION,
   fade: DEFAULT_FADE,
   betweenShift: DEFAULT_BETWEEN_SHIFT,
+  threshold: DEFAULT_THRESHOLD,
 };
 
 function toBool(value, fallback) {
@@ -54,6 +56,12 @@ function applySettings(saved = {}) {
     saved.betweenShift === undefined || saved.betweenShift === "" || !Number.isFinite(shift)
       ? DEFAULT_BETWEEN_SHIFT
       : Math.min(100, Math.max(-100, shift));
+
+  const threshold = Number(saved.threshold);
+  settings.threshold =
+    saved.threshold === undefined || saved.threshold === "" || !Number.isFinite(threshold)
+      ? DEFAULT_THRESHOLD
+      : Math.min(10000, Math.max(0, threshold));
 }
 
 export default {
@@ -80,6 +88,14 @@ export default {
       default: DEFAULT_RADIUS,
       description:
         "From 0 (square) to 50 (round). Applied to the button and to its inner disc.",
+    },
+    {
+      key: "threshold",
+      label: "Scroll threshold (px)",
+      type: "number",
+      default: DEFAULT_THRESHOLD,
+      description:
+        "Distance scrolled from the top of the page (0 to 10000) before the button appears. Higher values make it appear further down the page.",
     },
     {
       key: "position",
@@ -124,6 +140,7 @@ export default {
             position: settings.position,
             fade: settings.fade,
             betweenShift: settings.betweenShift,
+            threshold: settings.threshold,
           },
           { headers: { "Cache-Control": "no-store" } }
         ),
