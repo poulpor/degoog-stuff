@@ -4,7 +4,7 @@
   const BTN_ID = "degoog-back-to-top";
   const FADE_ID = "degoog-back-to-top-fade";
   const GEAR_ID = "nav-settings-results";
-  const THRESHOLD = 300;
+  const DEFAULT_THRESHOLD = 1000;
   const SIZE = 40;
   const MARGIN = 24;
   const EXTRA = 20;
@@ -16,7 +16,7 @@
   const DEFAULT_ICON = "arrow-up";
   const DEFAULT_RADIUS = 50;
   const DEFAULT_POSITION = "right";
-  const DEFAULT_BETWEEN_SHIFT = -2;
+  const DEFAULT_BETWEEN_SHIFT = -6;
   const POSITIONS = ["right", "left", "center", "between"];
 
   let scroller = document.scrollingElement || document.documentElement;
@@ -25,6 +25,7 @@
   let position = DEFAULT_POSITION;
   let fadeEnabled = false;
   let betweenShift = DEFAULT_BETWEEN_SHIFT;
+  let threshold = DEFAULT_THRESHOLD;
   let placeDirty = true;
 
   function isTargetPage() {
@@ -70,6 +71,8 @@
       if (typeof data.fade === "boolean") fadeEnabled = data.fade;
       const bs = Number(data.betweenShift);
       if (Number.isFinite(bs)) betweenShift = Math.min(100, Math.max(-100, bs));
+      const th = Number(data.threshold);
+      if (Number.isFinite(th)) threshold = Math.min(10000, Math.max(0, th));
 
       applyConfig();
     } catch (err) {
@@ -241,7 +244,7 @@
     }
 
     const btn = ensureButton();
-    const visible = scroller.scrollTop > THRESHOLD;
+    const visible = scroller.scrollTop > threshold;
 
     placeButton(btn);
     btn.classList.toggle("is-visible", visible);
